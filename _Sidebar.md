@@ -1,5 +1,5 @@
 - [Getting Started With sf](#getting-started-with-sf)
- * [Quick Start](#quick-start)
+  * [Quick Start](#quick-start)
   * [What Is sf?](#what-is-sf-)
   * [How is sf Different From sfdx?](#how-is-sf-different-from-sfdx-)
     + [New and Improved Features and Design](#new-and-improved-features-and-design)
