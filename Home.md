@@ -6,9 +6,9 @@ NOTE: This feature is a Beta Service. Customers may opt to try such Beta Service
 
 Want to dive right in and read the rest of the documentation later? Here you go:
 
-1. Install sf.
-1. Run Through the Dreamhouse Example.
-1. Check the Issues tab for known issues with `sf`, and to enter one yourself if necessary. 
+1. [Install sf](#install-sf).
+1. [Run through the Dreamhouse example](#run-through-the-dreamhouse-example).
+1. Check the [Issues tab](https://github.com/salesforcecli/cli/issues) for known issues with `sf`, and to enter one yourself if necessary. 
 
 ## What Is sf?
 
