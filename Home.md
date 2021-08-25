@@ -1,6 +1,6 @@
 # Get Started With sf
 
-> **NOTE:** This feature is a Beta Service. Customers may opt to try such Beta Service in its sole discretion. Any use of the Beta Service is subject to the applicable Beta Services Terms provided at Agreements and Terms. 
+> **NOTE:** This feature is a Beta Service. Customers may opt to try such Beta Service in its sole discretion. Any use of the Beta Service is subject to the applicable Beta Services Terms provided at [Agreements and Terms](https://www.salesforce.com/company/legal/agreements/). 
 
 ## Quick Start
 
@@ -20,7 +20,7 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 
 ### New and Improved Features and Design
 
-* The `sf` command hierarchy reflects a typical developer's workflow rather than Salesforce brands, products, or features. 
+* [The `sf` command hierarchy](#list-of-sf-commands-with-sfdx-equivalents) reflects a typical developer's workflow rather than Salesforce brands, products, or features. 
 
     For example, the top-level topics include configuring the CLI (`sf config`), logging into environments (`sf login`), deploying and retrieving (`sf deploy` and `sf retrieve`), and managing environments (`sf env`). Later sf releases will add top-level topics for creating scaffolded artifacts, running code, testing, and managing data.  
 
