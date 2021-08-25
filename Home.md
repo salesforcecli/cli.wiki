@@ -38,3 +38,47 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 
 * The command output has been improved for readability and standardized. 
 
+### Look Out: Differences Between `sf` and `sfdx`
+
+* The commands to deploy and retrieve org metadata (`sf deploy|retrieve metadata`) don't yet include source-tracking functionality. If you want to use source-tracking in scratch orgs or sandboxes, keep using the `sfdx force:source:push|pull` commands for now.
+
+* `sf` uses spaces between topics, commands, and subcommands rather than colons. For example, the `sf` command to get a configuration variable is `sf config get`; in `sfdx` it's `sfdx config:get`.
+
+* Where appropriate, we've renamed `sfdx` flags in `sf` to include dashes in its name for better readability. For example, `--apiversion` in `sfdx` is now `--api-version` in `sf`. 
+
+* In `sf`, you have two ways to use flags that take multiple values:
+
+    * Specify the flag multiple times, with each flag taking a different single value. For example:
+
+    ```bash
+    sf deploy metadata --metadata ApexClass \
+                       --metadata CustomObject \
+                       --metadata AnotherCustomObject
+    ```
+    * Specify the flag one time, but separate all the values with a space:
+
+    ```bash
+    sf deploy metadata --metadata ApexClass CustomObject AnotherCustomObject
+    ```
+
+    * In sfdx you specify the flag one time and separate the values with commas:
+
+    ```bash
+    sfdx force:source:deploy --metadata ApexClass,CustomObject,AnotherCustomObject
+    ```
+
+* While equivalent `sf` and `sfdx` commands, such as `sf config set` and `sfdx config:set`, are interoperable and aware of each other, they produce different JSON output. 
+
+### New and Changed Terminology
+
+A quick word about these sf terms:
+
+* **Environments**: A general term for the _thing_ you use the CLI to interact with, such as the org to which you deploy metadata. For beta, we support only environments that are Salesforce orgs. Future releases will include environments to which you deploy Salesforce Functions. 
+
+    Commands for managing environments are grouped under the `sf env` topic, such as `sf env list`, which lists all the environments you've created or logged into.
+
+* **Logging in**: In `sf` you _log into_ an environment, which authorizes the CLI to run other commands that interact with that environment. In `sfdx` we use the term _authorize_. 
+
+* **Flags**: In `sf` we consistently use the term _flag_ in the documentation, such as the `--json` flag of a command. In `sfdx` we use the terms _parameter_, _flag_, and _option_ in the documentation, sometimes interchangeably.
+
+* **Configuration variables**: In `sf`, you use _configuration variables_ to configure aspects of the CLI. In `sfdx` we call them _configuration values_. 
