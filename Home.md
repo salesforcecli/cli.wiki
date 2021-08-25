@@ -82,3 +82,100 @@ A quick word about these sf terms:
 * **Flags**: In `sf` we consistently use the term _flag_ in the documentation, such as the `--json` flag of a command. In `sfdx` we use the terms _parameter_, _flag_, and _option_ in the documentation, sometimes interchangeably.
 
 * **Configuration variables**: In `sf`, you use _configuration variables_ to configure aspects of the CLI. In `sfdx` we call them _configuration values_. 
+
+## How `sf` and `sfdx` Work Together
+
+The `sf` and `sfdx` commands play nicely together.
+
+### Environments
+
+In this beta release, the only environments you can interact with are Salesforce orgs (scratch orgs, Dev Hubs, production orgs, sandboxes, and so on). Org authorizations are interoperable between `sf` and `sfdx`.
+
+In practice this means that when you create a scratch org, authorize an org, or log out of an org with `sfdx`, the `sf` commands respect these actions. The reverse is also true: if you log in or out of an environment in `sf`, the `sfdx` commands respect it.
+
+For example, let's say you create a scratch org with `sfdx force:org:create`. When you run `sf env list` in the same project, the new scratch org is displayed.  
+
+Similarly, if you log into an org with `sf login org,` then run `sfdx force:org:list`, the org you logged into is displayed. 
+
+### Aliases
+
+Aliases are interoperable between `sf` and `sfdx`.  
+
+For example, if you run `sfdx force:org:create --setalias MyScratchOrg`, you can use this alias in `sf`, such as `sf env open --target-env MyScratchOrg`. 
+
+Similarly, if you run `sf login org --alias MyDevHub`, you can use this alias in `sfdx`, such as `sfdx force:org:open --targetusername MyDevHub`. 
+
+### Configuration Variables
+
+Configuration variables are interoperable between `sf` and `sfdx`. But we've made two important name changes:
+
+* `defaultusername` (`sfdx`) has been renamed `target-org` in `sf`. 
+* `defaultdevhubusername` (`sfdx`) has been renamed `target-dev-hub` in `sf`. 
+
+Other than the preceding two configuration variables, the rest of the `sfdx` variables have the same name and work the same way in `sf`. 
+
+Let's run through a few use cases to see how the interoperability works, using `target-org` and `defaultusername` as examples. The same behavior applies to `target-dev-hub` and `defaultdevhubusername`, and the rest. 
+
+Here's the general rule: if you set `target-org` to a value, then `defaultusername` is also automatically set to the same value. And vice versa.   
+
+***
+
+**Action**: Use this `sfdx` command to create a scratch org: 
+
+    `sfdx force:org:create --setdefaultusername -f config/project-scratch-def.json --setalias my-scratch-org`
+
+Then run `sfdx config:list` and `sf config list`.
+
+**Result**: Both `defaultusername` and `target-org` are set to `my-scratch-org`.
+
+***
+
+**Action**: Use this `sf` command to set the `target-org` configuration variable to an org with alias `uat-testing-org`:
+
+    `sf config set target-org=uat-testing-org`
+
+Then run `sfdx config:list` and s`f config list`.
+
+**Result**: Both `defaultusername` and `target-org` are set to `uat-testing-org`.
+
+***
+
+**Action**: Use this `sfdx` command to set the `defaultusername` configuration variable to an org with alias `production-org`:
+
+    `sfdx config:set defaultusername=production-org`
+
+Then run `sfdx config:list` and `sf config list`.
+
+**Result**: Both `defaultusername` and `target-org` are set to `production-org`.
+
+***
+
+**Action**: Use this `sf` command to set `defaultusername`:
+
+    `sf config set defaultusername=other-org`
+
+**Result**: Error, because you can't use `sf` commands to directly set `defaultusername`.
+
+***
+
+**Action**: Use this `sfdx` command to set `target-org`:
+
+    `sfdx config:set target-org=other-org`
+
+**Result**: Error, because you can't use `sfdx` commands to directly set `target-org`.
+
+***
+
+To recap, this table lists all available configuration variables in both sf and sfdx. 
+
+|**sf Configuration Variable**|**Equivalent sfdx Configuration Value**|
+|------------------------|------------------------------------|
+|`apiVersion`|`apiVersion`|
+|`disableTelemetry`|`disableTelemetry`|
+|`instanceUrl`|`instanceUrl`|
+|`maxQueryLimit`|`maxQueryLimit`|
+|`restDeploy`|`restDeploy`|
+|`target-dev-hub`|`defaultdevhubusername`|
+|`target-org`|`defaultusername`|
+
+
