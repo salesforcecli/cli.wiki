@@ -190,4 +190,92 @@ To install using npm, run this command:
 
     npm install @salesforce/cli --global
 
+## Run Through the Dreamhouse Example
+
+The quickest way to get going with `sf` is to clone the dreamhouse-lwc GitHub repo. Use its configuration files and Salesforce application to try out some of the new `sf` commands and see how they work with `sfdx`. 
+
+1. Open a terminal or command prompt window, and clone the dreamhouse-lwc GitHub sample repo using HTTPS or SSH.
+
+    `git clone https://github.com/trailheadapps/dreamhouse-lwc.git`
+    --or--
+    `git clone git@github.com:trailheadapps/dreamhouse-lwc.git`
+
+1. Change to the dreamhouse-lwc project directory.
+
+    `cd dreamhouse-lwc`
+
+1. Log in to your Developer Hub (Dev Hub) org to authorize it to create scratch orgs. Set it as your default Dev Hub and assign it an alias.
+
+    `sf login org --set-default-dev-hub --alias DevHub`
+
+    Enter your Dev Hub org credentials in the browser that opens. After you log in successfully, you can close the browser.
+
+1. Create a scratch org using the `config/project-scratch-def.json` file, set the environment (org) as your default, and assign it an alias.
+
+    `sfdx force:org:create --setdefaultusername -f config/project-scratch-def.json --setalias my-scratch-org`
+
+    The `sfdx` command uses the default Dev Hub you set with the `sf login` command in a previous step. 
+
+1. View the environments (in this case, orgs) that you've either created or logged into.
+
+    `sf env list`
+
+    The displayed tables include the scratch org you created and the Dev Hub you logged into. The right-most Config column indicates the default scratch org and Dev Hub org with the `target-org` and `target-dev-hub` configuration variables, respectively. 
+
+1. Deploy the Salesforce app, whose source is located in the `force-app` directory, to the scratch org.
+
+    `sf deploy metadata --source-dir force-app`
+
+1. Assign the `dreamhouse` permission set to the default user.
+
+    `sfdx force:user:permset:assign -n dreamhouse`
+
+1. Import sample data into the scratch org.
+
+    `sfdx force:data:tree:import -p data/sample-data-plan.json`
+
+1. Run Apex tests.
+
+    `sfdx force:apex:test:run --resultformat human`
+
+1. Open the scratch org and view the pushed metadata under Most Recently Used.
+
+    `sf env open --target-env my-scratch-org`
+
+1. In the Salesforce UI, make a small cosmetic change to an item. For example, update a comment in the `GeocodingServiceTest` Apex class. This step is to later show how you retrieve metadata from an org. 
+
+1. Optionally, in the App Launcher, find and open Dreamhouse.
+
+1. Back in the terminal or command window, retrieve the small change you made in the org to your project. 
+
+    `sf retrieve metadata --source-dir force-app`
+
+    Confirm that the small change you made in your org has been retrieved to your project by viewing the file `force-app/main/default/classes/GeocodingServiceTest.cls`.
+
+## List of `sf` Commands with `sfdx` Equivalents
+
+This table shows the mapping between the currently available `sf` commands and their closest `sfdx` equivalent.
+
+|**sf command**|**Similar sfdx command**|
+|-------------------|---------------|
+|`sf config get`|`sfdx config:get`|
+|`sf config list`|`sfdx config:list`|
+|`sf config set`|`sfdx config:set`|
+|`sf config unset`|`sfdx config:unset`|
+|`sf deploy` (interactive)|No equivalent.|
+|`sf deploy metadata`|`sfdx force:source:deploy`|
+|`sf env open`|`sfdx force:org:open|`
+|`sf env list`|`sfdx force:org:list`, `sfdx auth:list`|
+|`sf env display`|`sfdx force:org:display`|
+|`sf login` (interactive)|No equivalent.|
+|`sf login org`|`sfdx auth:web:login`|
+|`sf login org jwt`|`sfdx auth:jwt:grant`|
+|`sf logout` (interactive)|No equivalent.|
+|`sf logout org`|`sfdx auth:logout`|
+|`sf retrieve metadata`|`sfdx force:source:retrieve`|
+
+## Final Notes
+
+* We reserve the right to change the JSON output of `sf` commands between Beta and GA.  
+
 
