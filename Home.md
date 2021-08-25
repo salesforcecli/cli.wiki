@@ -83,7 +83,7 @@ A quick word about these sf terms:
 
 * **Configuration variables**: In `sf`, you use _configuration variables_ to configure aspects of the CLI. In `sfdx` we call them _configuration values_. 
 
-## How `sf` and `sfdx` Work Together
+## How sf and sfdx Work Together
 
 The `sf` and `sfdx` commands play nicely together.
 
@@ -252,7 +252,7 @@ The quickest way to get going with `sf` is to clone the dreamhouse-lwc GitHub re
 
     Confirm that the small change you made in your org has been retrieved to your project by viewing the file `force-app/main/default/classes/GeocodingServiceTest.cls`.
 
-## List of `sf` Commands with `sfdx` Equivalents
+## List of sf Commands with sfdx Equivalents
 
 This table shows the mapping between the currently available `sf` commands and their closest `sfdx` equivalent.
 
