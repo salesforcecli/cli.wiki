@@ -20,7 +20,7 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 
 ### New and Improved Features and Design
 
-* [The `sf` command hierarchy](#list-of-sf-commands-with-sfdx-equivalents) reflects a typical developer's workflow rather than Salesforce brands, products, or features. 
+* [The `sf` command hierarchy](#command-list) reflects a typical developer's workflow rather than Salesforce brands, products, or features. 
 
     For example, the top-level topics include configuring the CLI (`sf config`), logging into environments (`sf login`), deploying and retrieving (`sf deploy` and `sf retrieve`), and managing environments (`sf env`). Later sf releases will add top-level topics for creating scaffolded artifacts, running code, testing, and managing data.  
 
@@ -34,7 +34,7 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 
     * The short flag descriptions are grouped into logical groups for easier reading, which is especially useful when a command has many flags. 
     * All examples have brief explanations.
-    * The long flag descriptions are displayed at the end of the `--help` output. In `sfdx`, the long flag descriptions don’t display in the `--help` output at all, they’re documented only in the Salesforce CLI Command Reference.
+    * The long flag descriptions are displayed at the end of the `--help` output. In `sfdx`, the long flag descriptions don’t display in the `--help` output at all, they’re documented only in the [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm).
 
 * The command output has been improved for readability and standardized. 
 
@@ -112,7 +112,7 @@ Configuration variables are interoperable between `sf` and `sfdx`. But we've mad
 * `defaultusername` (`sfdx`) has been renamed `target-org` in `sf`. 
 * `defaultdevhubusername` (`sfdx`) has been renamed `target-dev-hub` in `sf`. 
 
-Other than the preceding two configuration variables, the rest of the `sfdx` variables have the same name and work the same way in `sf`. 
+Other than the preceding two configuration variables, [the rest of the `sfdx` variables](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_dev_cli_config_values.htm) have the same name and work the same way in `sf`. 
 
 Let's run through a few use cases to see how the interoperability works, using `target-org` and `defaultusername` as examples. The same behavior applies to `target-dev-hub` and `defaultdevhubusername`, and the rest. 
 
@@ -185,7 +185,7 @@ If you've already installed Salesforce CLI and are currently using `sfdx` comman
 
     sfdx update
 
-If you aren't currently using `sfdx`, install `sf` using operating system-specific installers such as *.pkg on macOS. We've updated all Salesforce CLI installers to include both the `sfdx` and `sf` executables. See Install Salesforce CLI for details. After you install, run `sfdx update` to start using `sf`. 
+If you aren't currently using `sfdx`, install `sf` using operating system-specific installers such as *.pkg on macOS. We've updated all Salesforce CLI installers to include both the `sfdx` and `sf` executables. See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli) for details. After you install, run `sfdx update` to start using `sf`. 
 
 To install using npm, run this command:
 
@@ -196,7 +196,7 @@ To install using npm, run this command:
 
 The quickest way to get going with `sf` is to clone the dreamhouse-lwc GitHub repo. Use its configuration files and Salesforce application to try out some of the new `sf` commands and see how they work with `sfdx`. 
 
-1. Open a terminal or command prompt window, and clone the dreamhouse-lwc GitHub sample repo using HTTPS or SSH.
+1. Open a terminal or command prompt window, and clone the [dreamhouse-lwc GitHub sample repo](https://www.sfdc.co/sfdx-sample-repo) using HTTPS or SSH.
 
     `git clone https://github.com/trailheadapps/dreamhouse-lwc.git`
     --or--
@@ -254,6 +254,7 @@ The quickest way to get going with `sf` is to clone the dreamhouse-lwc GitHub re
 
     Confirm that the small change you made in your org has been retrieved to your project by viewing the file `force-app/main/default/classes/GeocodingServiceTest.cls`.
 
+<a name="command-list"></a>
 ## List of sf Commands with sfdx Equivalents
 
 This table shows the mapping between the currently available `sf` commands and their closest `sfdx` equivalent.
