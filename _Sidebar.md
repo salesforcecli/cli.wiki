@@ -3,7 +3,7 @@
 - [What Is sf?](#what-is-sf)
 - [How Is sf Different from sfdx?](#how-is-sf-different-from-sfdx)
   *  [New and Improved Features and Design](#new-and-improved-features-and-design)
-  *  [Look Out: Differences Between sf and sfdx](#look-out--differences-between-sf-and-sfdx)
+  *  [Look Out: Differences Between sf and sfdx](#look-out-differences-between-sf-and-sfdx)
   *  [New and Changed Terminology](#new-and-changed-terminology)
 - [How sf and sfdx Work Together](#how-sf-and-sfdx-work-together)
   *  [Environments](#environments)
