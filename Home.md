@@ -6,8 +6,8 @@
 
 Want to dive right in and read the rest of the documentation later? Here you go:
 
-1. [Install sf](#install-sf).
-1. [Run through the Dreamhouse example](#run-through-the-dreamhouse-example).
+1. [Install sf](#install).
+1. [Run through the Dreamhouse example](#dreamhouse).
 1. Check the [Issues tab](https://github.com/salesforcecli/cli/issues) for known issues with `sf`, and to enter one yourself if necessary. 
 
 ## What Is sf?
@@ -178,7 +178,7 @@ To recap, this table lists all available configuration variables in both sf and 
 |`target-dev-hub`|`defaultdevhubusername`|
 |`target-org`|`defaultusername`|
 
-## Install sf
+<a name="install"></a>## Install sf
 
 If you've already installed Salesforce CLI and are currently using `sfdx` commands, update to the latest version of `sfdx` and you automatically get the `sf` executable:
 
@@ -190,7 +190,7 @@ To install using npm, run this command:
 
     npm install @salesforce/cli --global
 
-## Run Through the Dreamhouse Example
+<a name="dreamhouse"></a>## Run Through the Dreamhouse Example
 
 The quickest way to get going with `sf` is to clone the dreamhouse-lwc GitHub repo. Use its configuration files and Salesforce application to try out some of the new `sf` commands and see how they work with `sfdx`. 
 
