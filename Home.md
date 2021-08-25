@@ -122,7 +122,7 @@ Here's the general rule: if you set `target-org` to a value, then `defaultuserna
 
 **Action**: Use this `sfdx` command to create a scratch org: 
 
-    `sfdx force:org:create --setdefaultusername -f config/project-scratch-def.json --setalias my-scratch-org`
+    sfdx force:org:create --setdefaultusername -f config/project-scratch-def.json --setalias my-scratch-org
 
 Then run `sfdx config:list` and `sf config list`.
 
@@ -132,7 +132,7 @@ Then run `sfdx config:list` and `sf config list`.
 
 **Action**: Use this `sf` command to set the `target-org` configuration variable to an org with alias `uat-testing-org`:
 
-    `sf config set target-org=uat-testing-org`
+    sf config set target-org=uat-testing-org
 
 Then run `sfdx config:list` and s`f config list`.
 
@@ -142,7 +142,7 @@ Then run `sfdx config:list` and s`f config list`.
 
 **Action**: Use this `sfdx` command to set the `defaultusername` configuration variable to an org with alias `production-org`:
 
-    `sfdx config:set defaultusername=production-org`
+    sfdx config:set defaultusername=production-org
 
 Then run `sfdx config:list` and `sf config list`.
 
@@ -152,7 +152,7 @@ Then run `sfdx config:list` and `sf config list`.
 
 **Action**: Use this `sf` command to set `defaultusername`:
 
-    `sf config set defaultusername=other-org`
+    sf config set defaultusername=other-org
 
 **Result**: Error, because you can't use `sf` commands to directly set `defaultusername`.
 
@@ -160,7 +160,7 @@ Then run `sfdx config:list` and `sf config list`.
 
 **Action**: Use this `sfdx` command to set `target-org`:
 
-    `sfdx config:set target-org=other-org`
+    sfdx config:set target-org=other-org
 
 **Result**: Error, because you can't use `sfdx` commands to directly set `target-org`.
 
@@ -177,5 +177,17 @@ To recap, this table lists all available configuration variables in both sf and 
 |`restDeploy`|`restDeploy`|
 |`target-dev-hub`|`defaultdevhubusername`|
 |`target-org`|`defaultusername`|
+
+## Install sf
+
+If you've already installed Salesforce CLI and are currently using `sfdx` commands, update to the latest version of `sfdx` and you automatically get the `sf` executable:
+
+    sfdx update
+
+If you aren't currently using `sfdx`, install `sf` using operating system-specific installers such as *.pkg on macOS. We've updated all Salesforce CLI installers to include both the `sfdx` and `sf` executables. See Install Salesforce CLI for details. After you install, run `sfdx update` to start using `sf`. 
+
+To install using npm, run this command:
+
+    npm install @salesforce/cli --global
 
 
