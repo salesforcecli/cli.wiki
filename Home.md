@@ -1,4 +1,4 @@
-# Get Started With `sf`
+# Get Started With sf
 
 NOTE: This feature is a Beta Service. Customers may opt to try such Beta Service in its sole discretion. Any use of the Beta Service is subject to the applicable Beta Services Terms provided at Agreements and Terms. 
 
@@ -10,11 +10,11 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 1. Run Through the Dreamhouse Example.
 1. Check the Issues tab for known issues with `sf`, and to enter one yourself if necessary. 
 
-## What Is `sf`?
+## What Is sf?
 
 `sf` is a new Salesforce CLI executable that provides a single set of commands for all Salesforce development. The new executable, `sf`, is bundled with Salesforce CLI so you can keep using the `sfdx` commands you know and love. But you can also start using the new `sf` commands that are designed for cross-cloud app development and deployment. The two executables are fully aware of each other, so, for example, you can start using `sf` commands on orgs you've already created or authorized with `sfdx` commands. 
 
-## How Is `sf` Different from `sfdx`?
+## How Is sf Different from sfdx?
 
 `sf` is similar to `sfdx` in that it's a command-line interface that simplifies Salesforce development and build automation. But it also includes some key new features and design changes. 
 
@@ -38,7 +38,7 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 
 * The command output has been improved for readability and standardized. 
 
-### Look Out: Differences Between `sf` and `sfdx`
+### Look Out: Differences Between sf and sfdx
 
 * The commands to deploy and retrieve org metadata (`sf deploy|retrieve metadata`) don't yet include source-tracking functionality. If you want to use source-tracking in scratch orgs or sandboxes, keep using the `sfdx force:source:push|pull` commands for now.
 
