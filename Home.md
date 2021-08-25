@@ -178,7 +178,8 @@ To recap, this table lists all available configuration variables in both sf and 
 |`target-dev-hub`|`defaultdevhubusername`|
 |`target-org`|`defaultusername`|
 
-<a name="install"></a>## Install sf
+## Install sf
+<a name="install">
 
 If you've already installed Salesforce CLI and are currently using `sfdx` commands, update to the latest version of `sfdx` and you automatically get the `sf` executable:
 
@@ -190,7 +191,8 @@ To install using npm, run this command:
 
     npm install @salesforce/cli --global
 
-<a name="dreamhouse"></a>## Run Through the Dreamhouse Example
+## Run Through the Dreamhouse Example
+<a name="dreamhouse"></a>
 
 The quickest way to get going with `sf` is to clone the dreamhouse-lwc GitHub repo. Use its configuration files and Salesforce application to try out some of the new `sf` commands and see how they work with `sfdx`. 
 
