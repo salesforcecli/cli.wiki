@@ -12,7 +12,11 @@ Want to dive right in and read the rest of the documentation later? Here you go:
 
 ## What Is sf?
 
-`sf` is a new Salesforce CLI executable that provides a single set of commands for all Salesforce development. The new executable, `sf`, is bundled with Salesforce CLI so you can keep using the `sfdx` commands you know and love. But you can also start using the new `sf` commands that are designed for cross-cloud app development and deployment. The two executables are fully aware of each other, so, for example, you can start using `sf` commands on orgs you've already created or authorized with `sfdx` commands. 
+`sf` is a new Salesforce CLI executable that provides a single set of commands designed to develop and deploy applications across all Salesforce clouds. While this beta supports only Salesforce orgs, future `sf` releases will support Salesforce Functions, Mulesoft, Heroku, and more. Our goal: one CLI to rule them all!
+
+Salesforce CLI is now a bundle of two executables: `sf` and `sfdx`. The `sfdx` executable is the one you know and love, and have used to build wonderful applications for the Salesforce Platform. The two executables are aware of each other and some of their commands are interoperable. For example, if you create a scratch org with an `sfdx` command, you can deploy metadata to it with an `sf` command. See [How sf and sfdx Work Together](#sf-sfdx-so-happy-together) for details.
+
+But note that `sf` isn’t an `sfdx` plug-in, and while some _commands_ interoperate between the two executables, the two executables aren’t _generally_ interoperable. For example, if you install a plug-in into `sfdx` and use some of its commands, you don't also see those commands in `sf`. To use the commands in `sf` you must explicitly install the plug-in into `sf`. 
 
 ## How Is sf Different from sfdx?
 
@@ -83,6 +87,7 @@ A quick word about these sf terms:
 
 * **Configuration variables**: In `sf`, you use _configuration variables_ to configure aspects of the CLI. In `sfdx` we call them _configuration values_. 
 
+<a name="sf-sfdx-so-happy-together"></a>
 ## How sf and sfdx Work Together
 
 The `sf` and `sfdx` commands play nicely together.
