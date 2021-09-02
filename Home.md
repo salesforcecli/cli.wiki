@@ -183,6 +183,14 @@ To recap, this table lists all available configuration variables in both sf and 
 |`target-dev-hub`|`defaultdevhubusername`|
 |`target-org`|`defaultusername`|
 
+### Install an sfdx Plug-Ins into sf
+
+Because both `sf` and `sfdx` are built on the [open-source CLI framework (oclif)](https://oclif.io/), you can successfully install and use plug-ins originally built for `sfdx` in `sf`. However, you may notice a few discrepancies if the plug-in hasn't been explicitly updated for `sf`:
+
+* The `--help` content likely assumes you’re running the commands in `sfdx`. So the command examples show using `sfdx` instead of `sf`, use colon separators instead of spaces, and so on. 
+
+* Similarly, the command output reflects the `sfdx` style. For example, if you install the `@oclif/plugin-commands` plug-in and then run `sf commands`, all the commands are correctly listed. However, the commands are displayed with colon separators and their description is the first line of the long command description rather than the short summary. 
+
 <a name="install"></a>
 ## Install sf
 
