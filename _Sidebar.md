@@ -9,6 +9,7 @@
   *  [Environments](#environments)
   *  [Aliases](#aliases)
   *  [Configuration Variables](#configuration-variables)
+  *  [Install an sfdx Plug-in Into sf](#install-an-sfdx-plug-in-into-sf
 - [Install sf](#install-sf)
 - [Run Through the Dreamhouse Example](#run-through-the-dreamhouse-example)
 - [List of sf Commands with sfdx Equivalents](#list-of-sf-commands-with-sfdx-equivalents)
