@@ -183,7 +183,7 @@ To recap, this table lists all available configuration variables in both sf and 
 |`target-dev-hub`|`defaultdevhubusername`|
 |`target-org`|`defaultusername`|
 
-### Install an sfdx Plug-Ins into sf
+### Install an sfdx Plug-In into sf
 
 Because both `sf` and `sfdx` are built on the [open-source CLI framework (oclif)](https://oclif.io/), you can successfully install and use plug-ins originally built for `sfdx` in `sf`. However, you may notice a few discrepancies if the plug-in hasn't been explicitly updated for `sf`:
 
