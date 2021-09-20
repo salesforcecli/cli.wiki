@@ -204,7 +204,7 @@ If you prefer to install `sf` on its own, without `sfdx`, use one of these metho
 
 - npm: `npm install @salesforce/cli --global`
 - macOS installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf.pkg
-- Windows installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-x86.exe
+- Windows installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-x64.exe
 
 <a name="dreamhouse"></a>
 ## Run Through the Dreamhouse Example
