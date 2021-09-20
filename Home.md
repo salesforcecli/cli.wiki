@@ -200,7 +200,7 @@ If you've already installed Salesforce CLI and are currently using `sfdx` comman
 
 We've updated the operating system-specific Salesforce CLI installers to include both the `sfdx` and `sf` executables. So if you haven't ever installed Salesforce CLI, install it now to get both executables. See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli) for details. After you install, run `sfdx update` to start using `sf`. 
 
-If you prefer to install `sf` on its own, without `sfdx`, use one of these methods:
+If get errors using the preceding methods, install `sf` on its own, without `sfdx`:
 
 - npm: `npm install @salesforce/cli --global`
 - macOS installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf.pkg
