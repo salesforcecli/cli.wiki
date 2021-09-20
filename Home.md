@@ -198,12 +198,13 @@ If you've already installed Salesforce CLI and are currently using `sfdx` comman
 
     sfdx update
 
-If you aren't currently using `sfdx`, install `sf` using operating system-specific installers such as *.pkg on macOS. We've updated all Salesforce CLI installers to include both the `sfdx` and `sf` executables. See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli) for details. After you install, run `sfdx update` to start using `sf`. 
+We've updated the operating system-specific Salesforce CLI installers to include both the `sfdx` and `sf` executables. So if you haven't ever installed Salesforce CLI, install it now to get both executables. See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli) for details. After you install, run `sfdx update` to start using `sf`. 
 
-If the above methods did not successfully install `sf`, then you can install `sf` on it's own using one of the following methods:
+If you prefer to install `sf` on its own, without `sfdx`, use one of these methods:
+
 - npm: `npm install @salesforce/cli --global`
-- mac installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf.pkg
-- windows installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-x86.exe
+- macOS installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf.pkg
+- Windows installer: https://developer.salesforce.com/media/salesforce-cli/sf/channels/stable/sf-x86.exe
 
 <a name="dreamhouse"></a>
 ## Run Through the Dreamhouse Example
