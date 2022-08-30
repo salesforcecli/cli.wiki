@@ -1,1 +1,0 @@
-Now that `sf` is GA, we've moved this content to the online documentation site.  See [Get Started with CLI Unification](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_sf_intro.htm).
