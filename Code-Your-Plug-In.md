@@ -175,7 +175,47 @@ export default class World extends SfCommand<HelloWorldResult> {
 
 ```
 
-## Progress Bars and Spinners
+## Spinners
+
+import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
+import { Messages } from '@salesforce/core';
+import { sleep } from '@salesforce/kit';
+
+Messages.importMessagesDirectory(__dirname);
+const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
+  'summary',
+  'description',
+  'examples',
+  'flags.name.description',
+]);
+
+export type HelloWorldResult = {
+  name: string;
+};
+
+export default class World extends SfCommand<HelloWorldResult> {
+  public static readonly summary = messages.getMessage('summary');
+  public static readonly description = messages.getMessage('description');
+  public static readonly examples = messages.getMessages('examples');
+
+  public static flags = {
+    name: Flags.string({
+      char: 'n',
+      description: messages.getMessage('flags.name.description'),
+      default: 'World',
+    }),
+  };
+
+  public async run(): Promise<HelloWorldResult> {
+    const { flags } = await this.parse(World);
+    this.spinner.start('Loading...');
+    await sleep(5000);
+    this.spinner.stop();
+    return { name: flags.name };
+  }
+}
+
+## Progress Bars
 
 ## JSON output
 
