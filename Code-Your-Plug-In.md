@@ -1,0 +1,164 @@
+_Internal note: For now, this is just a list of possible sections, in no particular order, that are related to coding a plugin. Feel free to combine sections to simplify, remove sections that aren’t really needed, add new ones, etc. When we have the final list of sections, we can impose some logical order._
+
+# Use Libraries
+
+We encourage all plugin providers to use npm libraries that already have the functionality you need - no reason to reinvent the wheel.
+
+## Our Libraries
+
+We own and maintain a number of libraries that have functionality you’ll likely find helpful.
+
+[@salesforce/core](https://github.com/forcedotcom/sfdx-core)
+
+* `AuthInfo`, `Org`, and `Connection` classes for interacting with Salesforce Orgs
+* `Messages` class for working with messages in markdown, JSON, or javascript
+* `ConfigFile` class for working with configuration files
+* `SfError` class for throwing errors from your plugin
+* `SfProject` class for working with salesforce project directories
+* `testSetup` utility for writing unit tests
+
+[@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core)
+
+* `SfCommand` class which serves as the base class for every command in sf
+* Salesforce specific command flags, e.g. `salesforceId`, `requiredOrg`, `requiredHub`, `optionalOrg`
+
+[@salesforce/kit](https://forcedotcom.github.io/kit/)
+
+* A collection of commonly needed utilities. It includes high level support for parsing and working with JSON data, interacting with environment variables, a minimal lodash replacement, and support for commonly needed design patterns. See [API docs](https://forcedotcom.github.io/kit/) for more.
+
+[@salesforce/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve)
+
+* Functionality for working with Salesforce metadata. See [API docs](https://forcedotcom.github.io/source-deploy-retrieve/) for more.
+
+[@salesforce/ts-types](https://github.com/forcedotcom/ts-types)
+
+* A collection of commonly used types and type-narrowing convenience functions for writing concise type guards. See [API docs](https://forcedotcom.github.io/sfdx-dev-packages/ts-types/) for more.
+
+[@salesforce/cli-plugins-testkit](https://github.com/salesforcecli/cli-plugins-testkit)
+
+* Testing library that provides utilities to write NUTs (non-unit-tests), like integration, smoke, and e2e style testing. For example, you could write tests to ensure your plugin commands execute properly using an isolated Salesforce project, scratch org, and different Salesforce CLI executables
+
+[@salesforce/ts-sinon](https://github.com/forcedotcom/ts-sinon)
+
+* Library for creating test stubs with [sinon](https://sinonjs.org/). 
+
+[@oclif/core](https://github.com/oclif/core)
+
+This is the underlying framework of the entire CLI and all its plugins. You don’t need to know much about this library in order to develop your plugin, however, here are the [docs](https://oclif.io/) in case you’re curious.
+
+## Third Party Plugins
+
+We also encourage you to use libraries written by other developers in the npm community. However, we do recommend that you do your due diligence to ensure that you are using libraries that are well-maintained by trustworthy developers.
+
+That being said, we have a list of a few libraries we recommend:
+
+* [got](https://www.npmjs.com/package/got) for making http requests
+* [graceful-fs](https://www.npmjs.com/package/graceful-fs) for resilient file system operations
+* [chalk](https://www.npmjs.com/package/chalk) for colorizing output
+* [open](https://www.npmjs.com/package/open) for opening urls in a web browser
+* [change-case](https://www.npmjs.com/package/change-case) for converting strings to particular cases, e.g. camelCase to TitleCase
+* For testing: [sinon](https://www.npmjs.com/package/sinon), [mocha](https://www.npmjs.com/package/mocha), [chai](https://www.npmjs.com/package/chai)
+
+# Common Patterns
+
+Describe these common patterns and show brief examples:
+
+* Make an HTTP request
+    * CLI team uses GOT library for HTTP requests because it handles proxies well.  
+* Use config files 
+* Add a configuration variable
+* Throw an error
+* Produce JSON output
+* More??
+
+_NOTE that I’ve put “work with salesforce orgs” in its own section below.  If you think it should be here, move it._
+
+## Throw an error
+
+To throw an error from your command,
+
+`import { Messages } from '@salesforce/core';`
+
+`Messages.importMessagesDirectory(__dirname);`
+`const messages = Messages.load('@salesforce/my-plugin, 'my.command', [`
+  `'error.InvalidUsername',`
+`]);`
+
+`throw messages.createError('error.InvalidUsername', [username]);`
+
+In this example, `error.InvalidUsername` is an error message defined in `my.command.md`, like so:
+
+`# error.InvalidUsername`
+
+`Invalid Username: %s`
+
+The `%s` represents a string that will be provided in the second argument of `messages.createError`.
+
+## Prompt the User
+
+## Progress Bars and Spinners
+
+## JSON output
+
+## Use a Configuration File
+
+## Add a Configuration Variable
+
+# Linter Rules
+
+* Explain that if you use the plugin generator, you get a bunch of linter rules that enforce many of our good practices. 
+* List some of the most useful/interesting/gotcha linter rules 
+* Point to where these rules are defined
+* Suggestion: install a linter in your IDE so you get all these nice rules as you’re developing
+
+# Define Command Properties
+
+* Point to [oclif.io](https://oclif.io/docs/commands) for reference docs
+* Command properties live in these two files:
+    * https://github.com/salesforcecli/sf-plugins-core/blob/main/src/sfCommand.ts (specific to sf)
+    * https://github.com/oclif/core/blob/main/src/command.ts (oclif)
+* Show example of setting interesting and common command properties
+
+# Add Command Flags
+
+* Point to [oclif.io](https://oclif.io/docs/commands) for reference docs
+* Describe the global flags you get “for free” (--json, –help, -h,  more??)
+* Explain how to define the command flags.  Walk through an [example](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L31), with interesting properties, etc.
+* Point to in code, or list, the full set of data types that a flag can be.
+* Describe important gotchas, things to be aware of, etc.
+* Flag properties are in these two files:
+    * https://github.com/oclif/core/blob/main/src/parser/flags.ts (oclif)
+    * https://github.com/salesforcecli/sf-plugins-core/blob/main/src/flags (sf-specific)
+
+# Write Your Functional Code
+
+_Be careful writing this section!  The CLI team’s “coding best practices” might evolve as more 2pp/3pp create plugins.  We should include only those practices that won’t change.  If there isn’t then much to say, consider not including this topic at all._
+
+* How to structure and organize your code base.
+* All in one file, or in multiple files?
+* Point to good examples in our own plugins.
+
+# Work with Salesforce Orgs
+
+* Describe and point to our libraries that work with Salesforce-specific features, such as:
+    * SDR for deploy/retrieve
+    * Packaging
+    * STL (?)
+    * More??
+* Then point to examples of our own plugins that use these libraries. 
+
+# Logging
+
+* How to add logging to your command
+* different levels, precedence
+* environment variable only at this point, no —-log-level
+* where logs are kept
+
+# Debug Your Salesforce CLI Plug-In
+
+* Point to [VScode debuggers](https://code.visualstudio.com/docs/editor/debugging). 
+
+# Common Errors
+
+* TS Stuff: https://salesforce.quip.com/w820ACfH0QUQ#KNeAAAXTNK5
+* Anything else???
