@@ -61,18 +61,6 @@ That being said, we have a list of a few libraries we recommend:
 
 # Common Patterns
 
-Describe these common patterns and show brief examples:
-
-* Make an HTTP request
-    * CLI team uses GOT library for HTTP requests because it handles proxies well.  
-* Use config files 
-* Add a configuration variable
-* Throw an error
-* Produce JSON output
-* More??
-
-_NOTE that I’ve put “work with salesforce orgs” in its own section below.  If you think it should be here, move it._
-
 ## Throw an error
 
 To throw an error from your command,
@@ -269,9 +257,25 @@ export default class World extends SfCommand<HelloWorldResult> {
 }
 ```
 
-## JSON output
-
 ## Use a Configuration File
+
+You can easily create and use configuration files using the [ConfigFile](https://forcedotcom.github.io/sfdx-core/classes/configfile.html) from `@salesforce/core`. This file is located in the global `.sfdx` folder if `isGlobal` equals `true`; Otherwise it's located in your local salesforce project directory.
+
+```typescript
+import { ConfigFile } from '@salesforce/core';
+
+class MyConfig extends ConfigFile {
+  public static getFileName(): string {
+    return 'myConfigFilename.json';
+  }
+}
+const myConfig = await MyConfig.create({
+  isGlobal: true
+});
+
+myConfig.set('mykey', 'myvalue');
+await myConfig.write();
+```
 
 ## Add a Configuration Variable
 
