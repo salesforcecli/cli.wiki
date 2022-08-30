@@ -77,22 +77,55 @@ _NOTE that I’ve put “work with salesforce orgs” in its own section below. 
 
 To throw an error from your command,
 
-`import { Messages } from '@salesforce/core';`
+Add the error message to your messages file:
 
-`Messages.importMessagesDirectory(__dirname);`
-`const messages = Messages.load('@salesforce/my-plugin, 'my.command', [`
-  `'error.InvalidUsername',`
-`]);`
+```markdown
+# error.InvalidUsername
 
-`throw messages.createError('error.InvalidUsername', [username]);`
+Invalid Username: %s
+```
 
-In this example, `error.InvalidUsername` is an error message defined in `my.command.md`, like so:
+Load the message into your command and throw is using `message.createError`
 
-`# error.InvalidUsername`
+```typescript
+import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
+import { Messages } from '@salesforce/core';
 
-`Invalid Username: %s`
+Messages.importMessagesDirectory(__dirname);
+const messages = Messages.load('@salesforce/plugin-template-sf', 'hello.world', [
+  'summary',
+  'description',
+  'examples',
+  'flags.username.description',
+  'error.InvalidUsername', // load the error from the messages file
+]);
 
-The `%s` represents a string that will be provided in the second argument of `messages.createError`.
+export type HelloWorldResult = {
+  name: string;
+  time: string;
+};
+
+export default class World extends SfCommand<HelloWorldResult> {
+  public static readonly summary = messages.getMessage('summary');
+  public static readonly description = messages.getMessage('description');
+  public static readonly examples = messages.getMessages('examples');
+
+  public static flags = {
+    username: Flags.string({
+      char: 'u',
+      description: messages.getMessage('flags.username.description'),
+      default: 'World',
+    }),
+  };
+
+  public async run(): Promise<HelloWorldResult> {
+    const { flags } = await this.parse(World);
+    // throw an error that's created using the error message defined in the messages file and provide the username to insert into the message.
+    throw messages.createError('error.InvalidUsername', [flags.username]);
+  }
+}
+
+```
 
 ## Prompt the User
 
