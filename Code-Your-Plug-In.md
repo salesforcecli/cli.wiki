@@ -1,4 +1,4 @@
-_Internal note: For now, this is just a list of possible sections, in no particular order, that are related to coding a plugin. Feel free to combine sections to simplify, remove sections that aren’t really needed, add new ones, etc. When we have the final list of sections, we can impose some logical order._
+_THIS DOCUMENT IS IN PROGRESS AND DEFINITELY NOT READY FOR PRIMETIME_
 
 # Use Libraries
 
