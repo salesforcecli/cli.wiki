@@ -279,6 +279,37 @@ await myConfig.write();
 
 ## Add a Configuration Variable
 
+You can define a custom configuration variable that can be managed by the `sf config` commands. To do this, you need to create a new file in your plugin, `configMeta.ts`
+
+```typescript
+import { ConfigValue } from '@salesforce/core';
+
+export enum ConfigVars {
+  DO_AWESOME_THINGS = 'do-awesome-things',
+}
+
+export default [
+  {
+    key: ConfigVars.DO_AWESOME_THINGS,
+    description: 'do awesome things',
+    input: {
+      validator: (value: ConfigValue): boolean => value != null && ['true', 'false'].includes(value.toString()),
+      failedMessage: 'Must provide a boolean value.',
+    },
+  },
+];
+```
+
+Then add this file to the oclif section of your package.json:
+
+```json
+{
+  "oclif": {
+    "configMeta": "./lib/configMeta",
+  }
+}
+```
+
 # Linter Rules
 
 * Explain that if you use the plugin generator, you get a bunch of linter rules that enforce many of our good practices. 
