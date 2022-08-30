@@ -177,6 +177,7 @@ export default class World extends SfCommand<HelloWorldResult> {
 
 ## Spinners
 
+```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 import { sleep } from '@salesforce/kit';
@@ -214,6 +215,7 @@ export default class World extends SfCommand<HelloWorldResult> {
     return { name: flags.name };
   }
 }
+```
 
 ## Progress Bars
 
