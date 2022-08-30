@@ -129,6 +129,52 @@ export default class World extends SfCommand<HelloWorldResult> {
 
 ## Prompt the User
 
+`SfCommand` contains a `prompt` method that encapsulates the [inquirer library](https://www.npmjs.com/package/inquirer). See inquirer's docs for the different questions you can construct.
+
+```typescript
+import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
+import { Messages } from '@salesforce/core';
+
+Messages.importMessagesDirectory(__dirname);
+const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
+  'summary',
+  'description',
+  'examples',
+  'flags.name.description',
+]);
+
+export type HelloWorldResult = {
+  name: string;
+};
+
+export default class World extends SfCommand<HelloWorldResult> {
+  public static readonly summary = messages.getMessage('summary');
+  public static readonly description = messages.getMessage('description');
+  public static readonly examples = messages.getMessages('examples');
+
+  public static flags = {
+    name: Flags.string({
+      char: 'n',
+      description: messages.getMessage('flags.name.description'),
+      default: 'World',
+    }),
+  };
+
+  public async run(): Promise<HelloWorldResult> {
+    const { flags } = await this.parse(World);
+    const answers = await this.prompt<{ confirm: boolean }>({
+      type: 'confirm',
+      name: 'confirm',
+      message: `Hello ${flags.name}! Is that your real name?`,
+    });
+    const message = answers.confirm ? `Hello ${flags.name}` : 'Hello ???';
+    this.log(message);
+    return { name: flags.name };
+  }
+}
+
+```
+
 ## Progress Bars and Spinners
 
 ## JSON output
