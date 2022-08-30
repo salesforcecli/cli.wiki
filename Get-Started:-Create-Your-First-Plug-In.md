@@ -56,7 +56,7 @@ Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to 
 
     You're prompted for information to populate your new plug-in. Your plug-in name must start with `plugin-`, such as `plugin-commerce`. You're also prompted whether you want to extend a core Salesforce CLI command; press Enter to decline. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plug-in's npm package dependencies using `yarn install`.
 
-    When the generate command completes, the new plug-in contains an example `sf hello world` command.  See this section for a description of some of the generated files and artifacts.
+    When the generate command completes, the new plug-in contains an example `sf hello world` command.  See [this section](#tour-the-generated-files) for a description of some of the generated files.
 
 4. Change to the new plug-in directory.
 
