@@ -161,7 +161,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     The `--name` flag specifies the full colon-separated name of the command you want to create.  For example, if you want to create the command `sf do awesome stuff`, set `--name` to `do:awesome:stuff`.  
 
-    The command generates these files, similar to the [files associated with the `hello world` command]((http://numbersapi.com/random/trivia?json)):
+    The command generates these files, similar to the [files associated with the `hello world` command](http://numbersapi.com/random/trivia?json):
 
     * `src/commands/call/external/service.ts`
     * `messages/call.external.service.md`
