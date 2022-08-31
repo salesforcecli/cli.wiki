@@ -114,7 +114,7 @@ Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to 
    The command installs your plug-in in Salesforce CLI by creating a symlink to your `my-plugin` directory. After you link your plug-in, you can run your commands without using `bin/dev`. For example:
 
     ```
-    sf hello world --help
+    sf hello world
     sf hello world -h
     ```
 
