@@ -320,17 +320,40 @@ Then add this file to the oclif section of your package.json:
 If you generate a plugin using our plugin generator, you'll also get our recommend linter rules to help you develop the best possible commands for your users.
 
 ## sf-plugin/command-summary
-## sf-plugin/command-example
-## sf-plugin/no-duplicate-short-characters
-## sf-plugin/no-h-short-car
-## sf-plugin/flag-case
-## sf-plugin/flag-summary
-## sf-plugin/no-hardcoded-messages-flags
-## sf-plugin/no-hardcoded-messages-commands
-## sf-plugin/flag-cross-references
-## sf-plugin/json-flag
-## sf-plugin/flag-min-max-default
 
+This rule requires that you put a static `summary` property on your command class. This is required because the summary is used to produce the help content when the user provides the `-h` or `--help` flags.
+
+## sf-plugin/command-example
+
+This rule suggests that you put a static `examples` property on your command class. This is suggested so that your users understand different ways of using a command.
+
+## sf-plugin/no-duplicate-short-characters
+
+This rule requires that you do not duplicate short characters in your flag definitions.
+
+## sf-plugin/no-h-short-car
+
+This rule requires that you do not use the `-h` short character for flag since that flag is reserved for help.
+
+## sf-plugin/flag-case
+
+This rule requires that you use `snake-case` flag names so that you can be consistent with the rest of the Salesforce CLI.
+
+## sf-plugin/flag-summary
+
+This rule requires that you put a `summary` property on each flag definition so that users understand what the flag is intended for.
+
+## sf-plugin/no-hardcoded-messages-flags
+
+This rule suggests that you use `messages.getMessage` to access the flag's summary and/or description from a markdown file instead of hardcoding it.
+
+## sf-plugin/no-hardcoded-messages-commands
+
+This rule suggests that you use `messages.getMessage` to access the command's summary and/or description from a markdown file instead of hardcoding it.
+
+## sf-plugin/json-flag
+
+This rule requires that you do not use `json` for a flag name, since that flag is already provided by `SfCommand`.
 
 # Define Command Properties
 
