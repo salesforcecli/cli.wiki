@@ -14,23 +14,33 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
 
     To check your Node.js version, run:
 
-    `node --version`
+    ```
+    node --version
+    ```
 
     If your node version is earlier than 8 (or if you don’t have Node.js installed), run this command to install LTS:
 
-    `nvm install –-lts`
+    ```
+    nvm install –-lts
+    ```
 
     Then run this command to ensure nvm always loads the installed LTS version in new terminals:
 
-    `nvm alias "default" "lts/*"`
+    ```
+    nvm alias "default" "lts/*"
+    ```
 
 2. Install the Yarn package manager.
 
-    `npm install -g yarn`
+    ```
+    npm install -g yarn
+    ```
 
 3. Install [TypeScript](https://www.typescriptlang.org/) (target es2017.)
 
-    `npm install -g typescript`
+    ```
+    npm install -g typescript
+    ```
 
     Salesforce CLI plug-ins can use JavaScript instead of TypeScript, but the classes in the Salesforce DX core library are written in TypeScript.
 
@@ -38,7 +48,9 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
 
     If you don’t have Salesforce CLI installed on your computer, see [Install the Salesforce CLI in the Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli) to install both the `sfdx` and `sf` executables. After installing, update Salesforce CLI to ensure you’re on the latest version; this command updates both executables.
 
-    `sfdx update`
+    ```
+    sfdx update
+    ```
 
 5. We recommend you use [Visual Studio Code with Salesforce Extensions](https://developer.salesforce.com/tools/vscode) as your IDE, because it includes tools for developing on the Salesforce platform.
 
@@ -48,49 +60,77 @@ Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to 
 
 1. Install the plugin-dev Salesforce CLI plug-in:
 
-    `sf plugins install @salesforce/plugin-dev`
+    ```
+    sf plugins install @salesforce/plugin-dev
+    ```
 
 2. Change to the top-level directory where you want to generate your plug-in. For example:
 
-    `cd /Users/astro/salesforce-plugins`
+    ```
+    cd /Users/astro/salesforce-plugins
+    ```
 
 3. Run the interactive command:
 
-    `sf dev generate plugin`
+    ```
+    sf dev generate plugin
+    ```
 
-    You're prompted for information to populate your new plug-in. Your plug-in name must start with `plugin-`, such as `plugin-commerce`. You're also prompted whether you want to extend a core Salesforce CLI command; press Enter to decline. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plug-in's npm package dependencies using `yarn install`.
+    You're prompted for information to populate your new plug-in, such as its name, description, author, and percentage of code coverage you want. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plug-in's npm package dependencies using `yarn install`.
 
     When the generate command completes, the new plug-in contains an example `sf hello world` command.  See [this section](#tour-the-generated-files) for a description of some of the generated files.
 
-4. Change to the new plug-in directory.
+4. Change to the new plug-in directory, which is the same as the name you provided.
 
-    `cd plugin-<name>`
+    ```
+    cd my-plugin
+    ```
 
 5. To run the commands in your in-development plug-in from the top-level directory that your code lives in, precede the commands with `bin/dev`. For example, to run the sample `hello world` command:
 
-    `bin/dev hello world`
-    `bin/dev hello world --name Astro`
+    ```
+    bin/dev hello world
+    bin/dev hello world --name Astro
+    ```
 
     To view the `--help` output for the command:
 
-    `bin/dev hello world --help`
+    ```
+    bin/dev hello world --help
+    ```
 
     As you create new commands, test them the same way. For example:
 
-    `bin/dev create webcart`
+    ```
+    bin/dev create webcart
+    ```
 
-5. When you’re ready (see the Tip) to test-drive your plug-in, link your in-development plug-in to Salesforce CLI. From the `plugin-<name>` directory, run this command (be sure to include the period at the end!):
+5. When you’re ready to test-drive your plug-in, link your in-development plug-in to Salesforce CLI. From the top-level plug-in directory, such as `my-plugin`, run this command (be sure to include the period at the end!):
 
-    `sf plugins link .`
+    ```
+    sf plugins link .
+    ```
 
-   The command installs your plug-in in Salesforce CLI by creating a symlink to your `plugin-<name>` directory. After you link your plug-in, you can run your commands without using `bin/dev`. For example:
+   The command installs your plug-in in Salesforce CLI by creating a symlink to your `my-plugin` directory. After you link your plug-in, you can run your commands without using `bin/dev`. For example:
 
-    `sf hello world --help`
-    `sf hello world -h`
+    ```
+    sf hello world --help
+    sf hello world -h
+    ```
 
     The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plug-in.  It's not available when using bin/dev.
 
-    *TIP*:  Save this last step until you're confident that you want to move forward with the plug-in you're working on. If you decide after running `sf plugins link` that you want to uninstall your plug-in, run `sf plugins uninstall plugin-<name>`. If your linked plug-in doesn't compile, `sf plugins uninstall plugin-<name>` will work only after you fix the compilation errors.
+    To unlink the plugin, run:
+
+    ```
+    sf plugins unlink .
+    ```
+
+    To see which plug-ins you've installed or linked, run:
+
+    ```
+    sf plugins --core
+    ``` 
 
 # Tour the Generated Files
 
