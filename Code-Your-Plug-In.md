@@ -317,6 +317,21 @@ Then add this file to the oclif section of your package.json:
 * Point to where these rules are defined
 * Suggestion: install a linter in your IDE so you get all these nice rules as you’re developing
 
+If you generate a plugin using our plugin generator, you'll also get our recommend linter rules to help you develop the best possible commands for your users.
+
+## sf-plugin/command-summary
+## sf-plugin/command-example
+## sf-plugin/no-duplicate-short-characters
+## sf-plugin/no-h-short-car
+## sf-plugin/flag-case
+## sf-plugin/flag-summary
+## sf-plugin/no-hardcoded-messages-flags
+## sf-plugin/no-hardcoded-messages-commands
+## sf-plugin/flag-cross-references
+## sf-plugin/json-flag
+## sf-plugin/flag-min-max-default
+
+
 # Define Command Properties
 
 * Point to [oclif.io](https://oclif.io/docs/commands) for reference docs
