@@ -352,7 +352,7 @@ This rule suggests that you use `messages.getMessage` to access the command's su
 
 This rule requires that you do not use `json` for a flag name, since that flag is already provided by `SfCommand`.
 
-# Define Command Properties
+# Command Properties
 
 If you extend the base [`SfCommand` class](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/sfCommand.ts) you get lots of out-of-the-box functionality to develop highly usable commands.
 
