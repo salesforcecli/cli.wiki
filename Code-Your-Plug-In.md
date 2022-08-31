@@ -354,11 +354,20 @@ This rule requires that you do not use `json` for a flag name, since that flag i
 
 # Define Command Properties
 
-* Point to [oclif.io](https://oclif.io/docs/commands) for reference docs
-* Command properties live in these two files:
-    * https://github.com/salesforcecli/sf-plugins-core/blob/main/src/sfCommand.ts (specific to sf)
-    * https://github.com/oclif/core/blob/main/src/command.ts (oclif)
-* Show example of setting interesting and common command properties
+If you extend the base [`SfCommand` class](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/sfCommand.ts) you get lots of out-of-the-box functionality to develop highly usable commands.
+
+The following is a brief overview of the various class properties you can set to alter the behavior of your command. You can visit `SfCommand` and the [oclif docs](oclif.io) to dig deeper if you'd like.
+
+* `summary` - a string that briefly describes the purpose of the command.
+* `description` - a string that provides a more in-depth explanation of the command.
+* `examples` - an array of strings that provide the user examples of how to use the command. Pro tip: oclif will automatically insert the executable name and command if if you use this inside your example: `<%= config.bin %> <%= command.id %>`
+* `aliases` - an array of strings that describe the different names that this command can be invoked by.
+* `state` - set to `beta` if you want your command to warn users that it's still in development.
+* `hidden` - set to `true` if you want to hide your command from users.
+* `configurationVariablesSection` - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the configuration variables that can be used with this command. Only used for displaying help.
+* `envVariablesSection`  - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the environment variables that can be used with this command. Only used for displaying help.
+* `errorCodes`  - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the error codes that could be returned by the command. Only used for displaying help.
+* `requiresProject` - set to `true` if you want the command to throw an error if the user is not working inside a Salesforce project directory. 
 
 # Add Command Flags
 
