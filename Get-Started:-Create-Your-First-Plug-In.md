@@ -144,11 +144,123 @@ The `sf` plug-In Generator creates many files, some that support the entire plug
 |`test/commands/hello/world.test.ts`|Unit tests. |
 |`test/commands/hello/world.nut.ts`|Complex integration, smoke, and end-to-end tests. Also known as NUTS (non-unit-tests.)|
 
-
-
 # Add More Commands
 
+Saying hello to the world is always fun, but I’m sure you're ready to do more.  Let's add two more commands to your plug-in. 
+
 ## Call an External Service
+
+Let's create a new command `sf call external service` that makes an HTTP request to an [external service](http://numbersapi.com/random/trivia?json) that returns an interesting fact about a number. The command has no flags other than the ones you get for "free" (`--help`, `-h` and `--json`). Note that when you enter the service's URL in your browser, it displays JSON with the interesting fact and some metadata about it. Okay, let's get going!
+
+1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files (AKA scaffolding):
+
+    ```
+    sf dev generate command --name call:external:service
+    ```
+    The command prompts if you want to overwrite the existing `package.json` file, enter `y` so the file is updated with information about the new command. 
+
+    The `--name` flag specifies the full colon-separated name of the command you want to create.  For example, if you want to create the command `sf do awesome stuff`, set `--name` to `do:awesome:stuff`.  
+
+    The command generates these files, similar to the files associated with the `hello world` command:
+
+    * `src/commands/call/external/service.ts`
+    * `messages/call.external.service.md`
+    * `test/command/call/external/service.nut.ts`
+
+    The Typescript files contain `import` statements for the minimum required Salesforce libraries, and scaffold some basic code. The new type names come from the value you passed to the `--name` flag.   
+
+2. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, by running this command:
+
+    ```
+    yarn add got@11.8.5
+    ```
+
+    Because the new command makes HTTP requests, you need an HTTP library. While you can use any library you want, we recommend Got because it’s simple yet full featured.  
+
+3. Open up `src/commands/call/external/service.ts` in your IDE. 
+
+4. Add this `import` statement to the top of the file, just below the copyright header:
+
+    ```
+    import got from 'got';
+    ```
+
+5. Let’s now handle the JSON returned by our new command when a user runs it with the `--json` flag, which all CLI commands have by default.   We want our command to return the JSON provided by the external service’s API.  The underlying CLI framework uses the return type of the command class’ `run` method, which in this case is `CallExternalServiceResult`. So replace the code for `CallExternalServiceResult` to reflect the service’s JSON: 
+
+    ```
+    export type CallExternalServiceResult = {
+      text: string;
+      number: number;
+      found: boolean;
+      type: string;
+    };
+    ```
+
+6. Let’s next work with the command flags. Remember that our command doesn't have any flags beyond the default ones, so remove this code inside the `CallExternalService` class which declares a flag that we no longer need:
+
+    ```
+    public static flags = {
+        name: Flags.string({
+          description: messages.getMessage('flags.name.description'),
+          char: 'n',
+          required: false,
+        }),
+      };
+    ```
+
+    Then remove the `Flags` import from `@salesforce/sf-plugins-core` at the top of the file; the `import` statement should look like this:
+
+    ```
+    import { SfCommand } from '@salesforce/sf-plugins-core';
+    ```
+    
+    Finally, remove `flags.name.summary` from the `Messages.load` method; it should look like this:
+
+    ```
+    const messages = Messages.load('juliet', 'call.external.service', [
+      'summary',
+      'description',
+      'examples',
+    ]);
+    ```
+
+7. The final coding step is to update the `run` method inside the `CallExternalService` class. This method is where you put all of your logic for your command. In our case, we want our command to make an HTTP GET request to the service API and return the result. Replace the  `run` method with this code:
+
+    ```
+     public async run(): Promise<CallExternalServiceResult> {
+        const result = await got<CallExternalServiceResult>(
+          'http://numbersapi.com/random/trivia?json'
+        ).json<CallExternalServiceResult>();
+
+        this.log(result.text);
+
+        return result;
+      }
+    ```
+
+    In the preceding code, note that `this.log` logs the interesting fact to the terminal only if the `–json` flag is _not_ provided. In other words, the underlying CLI framework is smart enough to know whether to log non-JSON output, like strings, to the terminal.
+
+8. We're ready to test! Run the command from the command line using `bin/dev`.  Hopefully you’ll see an interesting fact, like shown below. 
+
+    ```
+    bin/dev call external service
+
+    4200 is the number of standard size of a legion in the Roman Republic.
+    ```
+
+    Let’s try the freebie flags, the ones that are magically available even though you didn't explicitly add them. First get help for the command:
+
+    ```
+    bin/dev call external service --help
+    ```
+
+    The help message isn't very useful yet because you haven't updated the boilerplate content in `messages/call.external.service.md`. We'll show an example of updating the help in the next example. Now let's run the command again but get JSON output instead of the default human-readable:
+
+    ```
+    bin/dev call external service --json
+    ```
+
+Good job adding a new command!  Now let’s create something more Salesforce-y. 
 
 ## Connect to a Salesforce Org
 
