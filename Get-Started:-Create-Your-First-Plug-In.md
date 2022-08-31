@@ -16,9 +16,13 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
 
     `node --version`
 
-    If your node version is earlier than 8 (or if you don’t have Node.js installed), run:
+    If your node version is earlier than 8 (or if you don’t have Node.js installed), run this command to install LTS:
 
-    `nvm install node`
+    `nvm install –-lts`
+
+    Then run this command to ensure nvm always loads the installed LTS version in new terminals:
+
+    `nvm alias "default" "lts/*"`
 
 2. Install the Yarn package manager.
 
