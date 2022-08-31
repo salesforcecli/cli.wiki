@@ -4,7 +4,7 @@ Let’s get started right away!
 
 First set up your computer for Salesforce CLI plug-in generation, and then generate an initial sample plug-in that’s ready for your custom code. Then create a few example commands, just to see how that works, and you’ll be well on your way!
 
-# Set Up Your Development Environment
+# Set Up Your Dev Environment
 
 Before you generate a new Salesforce plug-in, set up these prerequisites.
 
@@ -54,7 +54,7 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
 
 5. We recommend you use [Visual Studio Code with Salesforce Extensions](https://developer.salesforce.com/tools/vscode) as your IDE, because it includes tools for developing on the Salesforce platform.
 
-# Generate Your First Plugin and Run the Hello World Command
+# Generate a Plug-in and Run the Hello World Command
 
 Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to create your own Salesforce CLI  plug-in.
 
@@ -245,7 +245,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
     ```
     bin/dev call external service
 
-    4200 is the number of standard size of a legion in the Roman Republic.
+    54 is the number of countries in Africa.
     ```
 
     Let’s try the freebie flags, the ones that are magically available even though you didn't explicitly add them. First get help for the command:
