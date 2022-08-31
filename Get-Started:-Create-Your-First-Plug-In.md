@@ -134,6 +134,18 @@ Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to 
 
 # Tour the Generated Files
 
+The `sf` plug-In Generator creates many files, some that support the entire plug-in, some for the `hello world` command. This table describes a handful of the important ones which you can use as templates when you start coding your own commands.
+
+|**File**|**Description**|
+|----------|-----------|
+|`package.json`|Npm file that describes package dependencies and versions. |
+|`src/commands/hello/world.ts`|Main TypeScript file that contains the code for the hello world command. The command imports and extends classes from [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core). When you add your own commands, you use the  [SfCommand abstract class](https://github.com/salesforcecli/sf-plugins-core#sfcommand-abstract-class).|
+|`messages/hello.world.md`|Markdown file that contains the messages that make up the command help and errors. |
+|`test/commands/hello/world.test.ts`|Unit tests. |
+|`test/commands/hello/world.nut.ts`|Complex integration, smoke, and end-to-end tests. Also known as NUTS (non-unit-tests.)|
+
+
+
 # Add More Commands
 
 ## Call an External Service
