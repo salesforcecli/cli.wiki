@@ -312,12 +312,9 @@ Then add this file to the oclif section of your package.json:
 
 # Linter Rules
 
-* Explain that if you use the plugin generator, you get a bunch of linter rules that enforce many of our good practices. 
-* List some of the most useful/interesting/gotcha linter rules 
-* Point to where these rules are defined
-* Suggestion: install a linter in your IDE so you get all these nice rules as you’re developing
+If you generate a plugin using our plugin generator, you'll also get our recommend linter rules to help you develop the best possible commands for your users. You can see these rules defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
 
-If you generate a plugin using our plugin generator, you'll also get our recommend linter rules to help you develop the best possible commands for your users.
+To get the most out of this we recommend that you install the [eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) in VS Code so that you can get this feedback in real time as you're developing.
 
 ## sf-plugin/command-summary
 
