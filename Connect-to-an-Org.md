@@ -90,19 +90,20 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
    Having to log into an org before you work with it is standard Salesforce CLI practice. Think about `sf deploy metadata`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it. 
 
-8. Test your new command with `bin/dev`; use your username instead of `<your-org-username>`. Hopefully you'll see output similar to this (the org IDs have been truncated for security):
+8. Test your new command with `bin/dev`; use your username instead of `<your-org-username>`. Hopefully you'll see output similar to this (the record IDs have been truncated for security):
 
     ```
     bin/dev connect org --username <your-org-username>
+
     Connecting to <your-org-username>...
     Connected to <your-org-username> (<your-org-id>) with API version 56.0
     Found the following Accounts:
       • Acme: 001B...
       • salesforce.com: 001B...
-      • Global Media: 001B000000RSM1HIAX
-      • TestAccount: 001B000001M07u1IAB
-      • xyz: 001B000000vmGJzIAM
-      • Test1: 001B000001AQtROIA1
+      • Global Media: 001B...
+      • TestAccount: 001B...
+      • xyz: 001B...
+      • Test1: 001B...
     ```
 
 Pretty cool, huh. 
