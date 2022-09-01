@@ -59,15 +59,11 @@ Let's create a new command `sf call external service` that makes an HTTP request
         }),
       };
     ```
-
     Then remove the `Flags` import from `@salesforce/sf-plugins-core` at the top of the file; the `import` statement should look like this:
-
     ```
     import { SfCommand } from '@salesforce/sf-plugins-core';
-    ```
-    
+    ```    
     Finally, remove `flags.name.summary` from the `Messages.load` method; it should look like this:
-
     ```
     const messages = Messages.load('juliet', 'call.external.service', [
       'summary',
@@ -96,9 +92,10 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     ```
     bin/dev call external service
-
-    54 is the number of countries in Africa.
     ```
+    Hopefully you’ll see an interesting fact like this:
+ 
+    `54 is the number of countries in Africa.`
 
     Let’s try the freebie flags, the ones that are magically available even though you didn't explicitly add them. First get help for the command:
 
@@ -208,16 +205,20 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
    Having to log into an org before you work with it is standard Salesforce CLI practice. Think about `sf deploy metadata`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it. 
 
-8. Test your new command with `bin/dev`; use your username instead of `<your-org-username>`. Hopefully you'll see output similar to this (the record IDs have been truncated for security):
+8. Test your new command with `bin/dev`; use your username instead of `<your-org-username>`:
 
     ```
     bin/dev connect org --username <your-org-username>
+    ```
 
+    Hopefully you'll see output similar to this (the record IDs have been truncated for security):
+
+    ```
     Connecting to <your-org-username>...
     Connected to <your-org-username> (<your-org-id>) with API version 56.0
-    Found the following Accounts:
-      • Acme: 001B...
-      • salesforce.com: 001B...
+    Found the following Accounts:`
+      • Acme: 001B...`
+      • salesforce.com: 001B...`
       • Global Media: 001B...
       • TestAccount: 001B...
       • xyz: 001B...
