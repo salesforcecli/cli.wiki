@@ -583,13 +583,13 @@ class MyCommand extends SfCommand {
 
 Below is a list of commonly used properties you can use when defining a new flag.
 
-- `summary`
-- `description`
-- `char`
-- `multiple`
-- `required`
-- `default`
-- `hidden`
+- `summary` - a brief overview of the flag's purpose.
+- `description` - a more in-depth explanation of the flag.
+- `char` - the short character that the user can use instead of the full flag name.
+- `multiple` - set to `true` if the user can provide the flag multiple times in the same command execution, e.g. `sf do awesome things -i 1 -i 2 -i 3`
+- `required` - set to `true` if the user is required to provide this flag on every command execution.
+- `default` - provide the default value for a flag if it is not provided by the user.
+- `hidden` - set to `true` if you want to hide the flag from the user.
 
 See [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/exported.ts#L24) and the [oclif docs](https://oclif.io/docs/flags) for more.
 
