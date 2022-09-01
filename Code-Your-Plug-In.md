@@ -368,17 +368,230 @@ The following is a brief overview of the various class properties you can set to
 * `envVariablesSection`  - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the environment variables that can be used with this command. Only used for displaying help.
 * `errorCodes`  - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the error codes that could be returned by the command. Only used for displaying help.
 * `requiresProject` - set to `true` if you want the command to throw an error if the user is not working inside a Salesforce project directory. 
+* `enableJsonFlag` - set to `false` to disable the `--json` flag for your command.
 
-# Add Command Flags
+# Command Flags
 
-* Point to [oclif.io](https://oclif.io/docs/commands) for reference docs
-* Describe the global flags you get “for free” (--json, –help, -h,  more??)
-* Explain how to define the command flags.  Walk through an [example](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L31), with interesting properties, etc.
-* Point to in code, or list, the full set of data types that a flag can be.
-* Describe important gotchas, things to be aware of, etc.
-* Flag properties are in these two files:
-    * https://github.com/oclif/core/blob/main/src/parser/flags.ts (oclif)
-    * https://github.com/salesforcecli/sf-plugins-core/blob/main/src/flags (sf-specific)
+## "Free" Flags
+
+All commands will automatically support the `--help` and `-h` flags. And if your command extends the base `SfCommand` class, it will also support the `--json` by default.
+
+## Flag Types
+
+### `boolean`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.boolean({
+      summary: 'a flag that expects a true/false value', 
+    }),
+  }
+}
+```
+
+### `string`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.string({
+      summary: 'a flag that expects a string value', 
+    }),
+  }
+}
+```
+
+### `integer`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.integer({
+      summary: 'a flag that expects a number', 
+      min: 0, // optionally set the minimum acceptable number
+      max: 100 // optionally set the maximum acceptable number
+    }),
+  }
+}
+```
+
+### `enum`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+enum MyEnum {
+  'A' = 'A',
+  'B' = 'B',
+  'C' = 'C',
+}
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.enum<MyEnum>({
+      summary: 'a flag that expects a specific value defined by an enum',
+      options: Object.values(MyEnum),
+    }),
+  }
+}
+```
+
+### `url`
+
+This flag takes the input value and converts it to a [URL](https://nodejs.org/api/url.html)
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.url({
+      summary: 'a flag that expects a url that can be parsed by node's URL class', 
+    }),
+  }
+}
+```
+
+### `directory`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.directory({
+      summary: 'a flag that expects a string that points to a directory', 
+      exists: true, // optionally require the directory to exist
+    }),
+  }
+}
+```
+
+### `file`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.file({
+      summary: 'a flag that expects a string that points to a file', 
+      exists: true, // optionally require the file to exist
+    }),
+  }
+}
+```
+
+
+### `duration`
+
+This flag takes the input value and converts it to a [Duration](https://forcedotcom.github.io/kit/classes/duration.html)
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.duration({
+      summary: 'a flag that expects a string that can be converted to a Duration', 
+      unit: 'minutes',
+    }),
+  }
+}
+```
+
+### `salesforceId`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.salesforceId({
+      summary: 'a flag that expects a Salesforce id', 
+      length: 18, // optionally set the length of the id
+      startsWith: '00D', // optionally set the string that the id must start with
+    }),
+  }
+}
+```
+
+### `orgApiVersion`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.orgApiVersion({
+      summary: 'a flag that expects a valid Salesforce api version', 
+    }),
+  }
+}
+```
+
+### `requiredOrg`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.requiredOrg({
+      summary: 'a flag that expects a username of an org that you have authorized', 
+    }),
+  }
+}
+```
+
+### `requiredHub`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.requiredOrg({
+      summary: 'a flag that expects a username of a devhub org that you have authorized', 
+    }),
+  }
+}
+```
+
+### `optionalOrg`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-flag': Flags.requiredOrg({
+      summary: 'a flag that expects a username of an org that you may or may not have authorized', 
+    }),
+  }
+}
+```
+
+## Flag options
+
+Below is a list of commonly used properties you can use when defining a new flag.
+
+- `summary`
+- `description`
+- `char`
+- `multiple`
+- `required`
+- `default`
+- `hidden`
+
+See [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/exported.ts#L24) and the [oclif docs](https://oclif.io/docs/flags) for more.
 
 # Write Your Functional Code
 
