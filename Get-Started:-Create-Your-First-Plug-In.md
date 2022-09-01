@@ -149,3 +149,14 @@ The `sf` plug-In Generator creates many files, some that support the entire plug
 See this doc: [Add More Commands](https://github.com/salesforcecli/cli/wiki/Add-More-Commands)
 
 # Next Steps
+
+Congratulations!  You've successfully generated a Salesforce CLI plug-in and added a few commands.  Now it's time to customize it for your specific purpose.  Here are the next steps on this exciting journey:
+
+_Add links when content is available and organized_
+
+* [Read more about what Salesforce CLI](XX) is all about and its architecture. 
+* If you want to just dive right in, first read how to [design the commands](XX) in your plug-in, and which flags you want.  Then follow [our naming guidelines](XX) so your commands and flags feel and work similarly to the core Salesforce CLI ones.
+* [Code your business logic.](XX) This is the "real" development work to implement your new commands and flags.  You'll also want to:
+    * [Write useful messages, such as --help and errors.](XX)
+    * [Create a great user interface.](XX)
+* [Write robust tests.](XX)
