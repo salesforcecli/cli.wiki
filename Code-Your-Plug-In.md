@@ -21,6 +21,7 @@ We own and maintain a number of libraries that have functionality you’ll likel
 
 * `SfCommand` class which serves as the base class for every command in sf
 * Salesforce specific command flags, e.g. `salesforceId`, `requiredOrg`, `requiredHub`, `optionalOrg`
+* See [API Docs](https://salesforcecli.github.io/sf-plugins-core/)
 
 [@salesforce/kit](https://forcedotcom.github.io/kit/)
 
