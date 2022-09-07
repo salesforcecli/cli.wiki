@@ -355,7 +355,7 @@ This rule requires that you do not use `json` for a flag name, since that flag i
 
 # Command Properties
 
-If you extend the base [`SfCommand` class](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/sfCommand.ts) you get lots of out-of-the-box functionality to develop highly usable commands.
+If you extend the base [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) you get lots of out-of-the-box functionality to develop highly usable commands.
 
 The following is a brief overview of the various class properties you can set to alter the behavior of your command. You can visit `SfCommand` and the [oclif docs](oclif.io) to dig deeper if you'd like.
 
@@ -592,7 +592,7 @@ Below is a list of commonly used properties you can use when defining a new flag
 - `default` - provide the default value for a flag if it is not provided by the user.
 - `hidden` - set to `true` if you want to hide the flag from the user.
 
-See [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/exported.ts#L24) and the [oclif docs](https://oclif.io/docs/flags) for more.
+See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for more.
 
 # Write Your Functional Code
 
