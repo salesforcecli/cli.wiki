@@ -322,7 +322,7 @@ Then add this file to the oclif section of your package.json:
 
 # Use Our Linter Rules to Improve Your Code
 
-Linters help you improve your code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. The rules are defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
+Linters help you write awesome code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. The rules are defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
 
 We recommend that you install the [eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) in VS Code so that you get feedback in real time as you're developing.
 
@@ -348,9 +348,9 @@ Here's a list of our linter rules, and what they require or suggest you do:
 
 # Command Properties
 
-If you extend the base [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) you get lots of out-of-the-box functionality to develop highly usable commands.
+If you extend the base [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) you get lots of out-of-the-box functionality to develop highly usable commands.  When you use our command generator (`sf dev generate command`), the generated Typescript class for your new command automatically extends `SfCommand`.
 
-The following is a brief overview of the various class properties you can set to alter the behavior of your command. You can visit `SfCommand` and the [oclif docs](oclif.io) to dig deeper if you'd like.
+Here's a brief overview of the various class properties you can set to alter the behavior of your command. Check out [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) and the [oclif docs](oclif.io) to dig a little deeper.  And to see many of these properties in action, take a look at the [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L25), which implements the `sf deploy metadata` core command in Salesforce CLI. 
 
 * `summary` - a string that briefly describes the purpose of the command.
 * `description` - a string that provides a more in-depth explanation of the command.
