@@ -18,6 +18,7 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 * `SfError` class to throw errors from your plugin.
 * `SfProject` class to work with Salesforce project directories.
 * `testSetup` utility to write unit tests.
+* See [API docs](https://forcedotcom.github.io/sfdx-core/) for details.
 
 [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core)
 
@@ -43,6 +44,7 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 [@salesforce/cli-plugins-testkit](https://github.com/salesforcecli/cli-plugins-testkit)
 
 * Testing library that provides utilities to write NUTs (non-unit-tests), such as integration, smoke, and e2e style testing. For example, you could write tests to ensure your plugin commands execute properly using an isolated Salesforce project, scratch org, and different Salesforce CLI executables
+* See [docs](https://github.com/salesforcecli/cli-plugins-testkit#readme) and [examples](https://github.com/salesforcecli/cli-plugins-testkit/blob/main/SAMPLES.md) for details.
 
 [@salesforce/ts-sinon](https://github.com/forcedotcom/ts-sinon)
 
@@ -50,22 +52,24 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 
 [@oclif/core](https://github.com/oclif/core)
 
-* The underlying framework of the entire Salesforce CLI and all its plugins. You don’t need to know much about this library in order to develop your plugin. But in case you're curious, here are the [docs](https://oclif.io/).
+* The underlying framework of the entire Salesforce CLI and all its plugins. 
+* You don’t need to know much about this library in order to develop your plugin. But in case you're curious, here are the [docs](https://oclif.io/).
 
 ## Third Party Plugins
 
-We also encourage you to use libraries written by other developers in the npm community. However, we do recommend that you do your due diligence to ensure that you are using libraries that are well-maintained by trustworthy developers.
+We encourage you to use libraries written by other developers in the npm community. Be sure, however, that you do your due diligence to ensure that you're using libraries that are well-maintained by trustworthy developers.
 
-That being said, we have a list of a few libraries we recommend:
+Here are a few libraries that we recommend:
 
-* [got](https://www.npmjs.com/package/got) for making http requests
-* [graceful-fs](https://www.npmjs.com/package/graceful-fs) for resilient file system operations
-* [chalk](https://www.npmjs.com/package/chalk) for colorizing output
-* [open](https://www.npmjs.com/package/open) for opening urls in a web browser
-* [change-case](https://www.npmjs.com/package/change-case) for converting strings to particular cases, e.g. camelCase to TitleCase
-* For testing: [sinon](https://www.npmjs.com/package/sinon), [mocha](https://www.npmjs.com/package/mocha), [chai](https://www.npmjs.com/package/chai)
+* [got](https://www.npmjs.com/package/got) to make HTTP requests.
+* [graceful-fs](https://www.npmjs.com/package/graceful-fs) for resilient file system operations.
+* [chalk](https://www.npmjs.com/package/chalk) to colorize output.
+* [open](https://www.npmjs.com/package/open) to open URLs in a web browser.
+* [change-case](https://www.npmjs.com/package/change-case) to convert strings between different cases, such as camelCase to TitleCase.
+* [sinon](https://www.npmjs.com/package/sinon), [mocha](https://www.npmjs.com/package/mocha), and [chai](https://www.npmjs.com/package/chai) to test your plugin.
 
-# Common Patterns
+# Common Coding Patterns
+
 
 ## Throw an error
 
