@@ -320,47 +320,31 @@ Then add this file to the oclif section of your package.json:
 }
 ```
 
-# Linter Rules
+# Use Our Linter Rules to Improve Your Code
 
-If you generate a plugin using our plugin generator, you'll also get our recommend linter rules to help you develop the best possible commands for your users. You can see these rules defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
+Linters help you improve your code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. The rules are defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
 
-To get the most out of this we recommend that you install the [eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) in VS Code so that you can get this feedback in real time as you're developing.
+We recommend that you install the [eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) in VS Code so that you get feedback in real time as you're developing.
 
-## sf-plugin/command-summary
+Here's a list of our linter rules, and what they require or suggest you do:
 
-This rule requires that you put a static `summary` property on your command class. This is required because the summary is used to produce the help content when the user provides the `-h` or `--help` flags.
+* **sf-plugin/command-summary**: Requires that you put a static `summary` property on your command class. We require this property because the summary is used to produce the help content when the user provides the `-h` or `--help` flags.
 
-## sf-plugin/command-example
+* **sf-plugin/command-example**: Suggests that you put a static `examples` property on your command class. The examples become part of the long help content, outputted when using the `--help` flag. We highly recommend you provide a few examples, with brief descriptions, so your users understand different ways of using a command.
 
-This rule suggests that you put a static `examples` property on your command class. This is suggested so that your users understand different ways of using a command.
+* **sf-plugin/no-duplicate-short-characters**: Prevents you from duplicating short characters in your flag definitions.
 
-## sf-plugin/no-duplicate-short-characters
+* **ssf-plugin/no-h-short-car**: Prevents you from using the `-h` short character for a flag because it's reserved for help.
 
-This rule requires that you do not duplicate short characters in your flag definitions.
+* **ssf-plugin/flag-case**: Requires that you use `snake-case` flag names to be consistent with other commands in Salesforce CLI.
 
-## sf-plugin/no-h-short-car
+* **ssf-plugin/flag-summary**: Requires that you put a `summary` property on each flag definition so that users understand what the flag is intended for.
 
-This rule requires that you do not use the `-h` short character for flag since that flag is reserved for help.
+* **ssf-plugin/no-hardcoded-messages-flags**: Suggests that you use `messages.getMessage` to access the flag's summary, and optional description, from a Markdown file in the `messages` directory instead of hardcoding it.
 
-## sf-plugin/flag-case
+* **ssf-plugin/no-hardcoded-messages-commands**: Suggests that you use `messages.getMessage` to access the command's summary, and optional description, from a Markdown file in the `messages` instead of hardcoding it.
 
-This rule requires that you use `snake-case` flag names so that you can be consistent with the rest of the Salesforce CLI.
-
-## sf-plugin/flag-summary
-
-This rule requires that you put a `summary` property on each flag definition so that users understand what the flag is intended for.
-
-## sf-plugin/no-hardcoded-messages-flags
-
-This rule suggests that you use `messages.getMessage` to access the flag's summary and/or description from a markdown file instead of hardcoding it.
-
-## sf-plugin/no-hardcoded-messages-commands
-
-This rule suggests that you use `messages.getMessage` to access the command's summary and/or description from a markdown file instead of hardcoding it.
-
-## sf-plugin/json-flag
-
-This rule requires that you do not use `json` for a flag name, since that flag is already provided by `SfCommand`.
+* **ssf-plugin/json-flag**: Requires that you not use `json` for a flag name, because that flag is already provided by `SfCommand`.
 
 # Command Properties
 
