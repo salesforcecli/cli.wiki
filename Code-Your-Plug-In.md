@@ -1,43 +1,48 @@
 _THIS DOCUMENT IS IN PROGRESS AND DEFINITELY NOT READY FOR PRIMETIME_
 
+This section provides reference information for customizing your plugin.  
+
 # Use Libraries
 
-We encourage all plugin providers to use npm libraries that already have the functionality you need - no reason to reinvent the wheel.
+We encourage plugin developers to use existing npm libraries that already have the functionality you need; there's no reason to reinvent the wheel.
 
-## Our Libraries
+## Salesforce Libraries
 
-We own and maintain a number of libraries that have functionality you’ll likely find helpful.
+Salesforce owns and maintains these npm libraries to implement common and useful functionality in your plugin.
 
 [@salesforce/core](https://github.com/forcedotcom/sfdx-core)
 
-* `AuthInfo`, `Org`, and `Connection` classes for interacting with Salesforce Orgs
-* `Messages` class for working with messages in markdown, JSON, or javascript
-* `ConfigFile` class for working with configuration files
-* `SfError` class for throwing errors from your plugin
-* `SfProject` class for working with salesforce project directories
-* `testSetup` utility for writing unit tests
+* `AuthInfo`, `Org`, and `Connection` classes to interact with Salesforce orgs.
+* `Messages` class to work with messages in Markdown, JSON, or JavaScript.
+* `ConfigFile` class to work with configuration files.
+* `SfError` class to throw errors from your plugin.
+* `SfProject` class to work with Salesforce project directories.
+* `testSetup` utility to write unit tests.
 
 [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core)
 
-* `SfCommand` class which serves as the base class for every command in sf
-* Salesforce specific command flags, e.g. `salesforceId`, `requiredOrg`, `requiredHub`, `optionalOrg`
-* See [API Docs](https://salesforcecli.github.io/sf-plugins-core/)
+* `SfCommand` class, the base class for every `sf` command.
+* Salesforce specific command flags, such as `salesforceId`, `requiredOrg`, `requiredHub`, and `optionalOrg`.
+* See [API Docs](https://salesforcecli.github.io/sf-plugins-core/) for details.
 
 [@salesforce/kit](https://forcedotcom.github.io/kit/)
 
-* A collection of commonly needed utilities. It includes high level support for parsing and working with JSON data, interacting with environment variables, a minimal lodash replacement, and support for commonly needed design patterns. See [API docs](https://forcedotcom.github.io/kit/) for more.
+* A collection of commonly needed utilities. It includes high level support for parsing and working with JSON data, interacting with environment variables, a minimal lodash replacement, and support for common design patterns. 
+* See [API docs](https://forcedotcom.github.io/kit/) for details.
 
 [@salesforce/source-deploy-retrieve](https://github.com/forcedotcom/source-deploy-retrieve)
 
-* Functionality for working with Salesforce metadata. See [API docs](https://forcedotcom.github.io/source-deploy-retrieve/) for more.
+* Functionality for working with Salesforce metadata. 
+* See [API docs](https://forcedotcom.github.io/source-deploy-retrieve/) for details.
 
 [@salesforce/ts-types](https://github.com/forcedotcom/ts-types)
 
-* A collection of commonly used types and type-narrowing convenience functions for writing concise type guards. See [API docs](https://forcedotcom.github.io/sfdx-dev-packages/ts-types/) for more.
+* A collection of commonly used types and type-narrowing convenience functions for writing concise type guards. 
+* See [API docs](https://forcedotcom.github.io/sfdx-dev-packages/ts-types/) for details.
 
 [@salesforce/cli-plugins-testkit](https://github.com/salesforcecli/cli-plugins-testkit)
 
-* Testing library that provides utilities to write NUTs (non-unit-tests), like integration, smoke, and e2e style testing. For example, you could write tests to ensure your plugin commands execute properly using an isolated Salesforce project, scratch org, and different Salesforce CLI executables
+* Testing library that provides utilities to write NUTs (non-unit-tests), such as integration, smoke, and e2e style testing. For example, you could write tests to ensure your plugin commands execute properly using an isolated Salesforce project, scratch org, and different Salesforce CLI executables
 
 [@salesforce/ts-sinon](https://github.com/forcedotcom/ts-sinon)
 
@@ -45,7 +50,7 @@ We own and maintain a number of libraries that have functionality you’ll likel
 
 [@oclif/core](https://github.com/oclif/core)
 
-This is the underlying framework of the entire CLI and all its plugins. You don’t need to know much about this library in order to develop your plugin, however, here are the [docs](https://oclif.io/) in case you’re curious.
+* The underlying framework of the entire Salesforce CLI and all its plugins. You don’t need to know much about this library in order to develop your plugin. But in case you're curious, here are the [docs](https://oclif.io/).
 
 ## Third Party Plugins
 
