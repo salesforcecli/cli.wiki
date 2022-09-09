@@ -1,5 +1,4 @@
-# template 
-# * [XX](yy)
+** sf Plugin Developer Guide**
 
 * [Get Started](Get-Started-And-Create-Your-First-Plug-In)
     * [Set Up Your Dev Environment](Get-Started-And-Create-Your-First-Plug-In#set-up-your-dev-environment)
