@@ -17,5 +17,7 @@
     - [Logging](Code-Your-Plug-In#logging)
     - [Debug Your Salesforce CLI Plug-In](Code-Your-Plug-In#debug-your-salesforce-cli-plug-in)
     - [Common Errors](Code-Your-Plug-In#common-errors)
-- [Maintain Your Plugin](Maintain-Your-Plugin)
+- [Naming Guidelines](Naming-Guidelines)
+- [Write Useful Messages](Write-Useful-Messages)
 - [Test Your Plugin](Test-Your-Plugin)
+- [Maintain Your Plugin](Maintain-Your-Plugin)
