@@ -1,1 +1,1 @@
-[Get Started](./Get-Started:-Create-Your-First-Plug-In.md)
+[Get Started](./Get-Started:-Create-Your-First-Plug-In)
