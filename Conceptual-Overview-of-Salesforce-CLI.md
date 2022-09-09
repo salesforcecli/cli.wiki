@@ -30,18 +30,30 @@ Building a Salesforce CLI plugin requires different knowledge and skills than mo
 * [Yarn](https://classic.yarnpkg.com/lang/en/)
 * [Salesforce Platform APIs](https://trailhead.salesforce.com/en/content/learn/modules/api_basics)
 
-# Open Source Repositories
+# Salesforce CLI Architecture
+
+The `sf` executable of Salesforce CLI is an npm package called `@salesforce/cli`. You run it on your local machine or continuous integration (CI) system. It supports the installation of custom plugins. Most of the core functionality that Salesforce provides comes from plugins.
+Use Salesforce CLI for many of your development tasks, such as authorizing to any type of org, creating scratch orgs, synchronizing source code between your scratch orgs and VCS, and running tests.
+
+All Salesforce CLI commands in the `sf` executable start with `sf`. To see which core and installed plugin version you're using, run `sf plugins --core`. To see the available sets of commands—also known top-level topics—run `sf --help`. To see a list of all available commands in an easy-to-read format, run `sf commands`.
+
+## Core Salesforce CLI Plugins
+
+The core `sf` commands are provided by a set of core Salesforce-provided plugins that are installed by default when you install Salesforce CLI.
+
+These core plugins contain commands in a hierarchy that reflect a typical developer's workflow. For example, the top-level topics include configuring the CLI (sf config), logging into environments (sf login), deploying and retrieving (sf deploy and sf retrieve), and managing environments (sf env). You can choose to add your commands into this hierarchy, or you can create your own top-level topics to contain your commands.  It's up to you!  See the [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_unified.htm), which is also organized into this command hierarchy. 
+
+See the [Salesforce CLI Status](https://github.com/salesforcecli/status) page for a list of all the core CLI plugins, their GitHub repos, and their status. The status page includes GitHub repos for both `sf` and `sfdx` plugins.
+
+## Open Source Repositories
 
 All the code that makes up the core Salesforce CLI is open sourced in GitHub repositories, from the [top-level cli](https://github.com/salesforcecli/cli) package to the individual plugins, such as [plugin-deploy-retrieve](https://github.com/salesforcecli/plugin-deploy-retrieve) and [plugin-login](https://github.com/salesforcecli/plugin-login). We highly recommend that you study this code to learn the best practices of Salesforce CLI plugin development.
 
-# Salesforce CLI Architecture
+## Open CLI Framework (oclif)
 
-To be written.  Some bullet points:
-* CLI is open source.
-* CLI itself is an npm package
-* CLI comes with a bunch of “core” plugins, review some of them (env, login, config)
-* Core CLI has a command hierarchy that mimics a developer’s workflow. You can choose to add your commands into this hierarchy, or you can do your own thing.  Briefly describe this hierarchy ( env, login/logout, deploy/retrieve, generate, run…) then point to [CLI Ref.](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_unified.htm)
-* Uses oclif as the base CLI framework
+oclif is an open-source CLI framework developed by Heroku and maintained by Salesforce. It powers Heroku CLI, the core Salesforce-provided plugins, and Salesforce Plugin Generator. The plugins that you generate with Salesforce Plugin Generator use the oclif format and can take advantage of the many features that the framework offers. In addition to enabling plugin creation, this framework enables developers to create their own standalone CLI applications.
+
+For details about oclif, see [https://oclif.io/](https://oclif.io/). For information about the features that oclif offers, see [https://oclif.io/docs/features](https://oclif.io/docs/features). For the oclif API reference, see [https://oclif.io/docs/commands](https://oclif.io/docs/commands).
 
 # How “sf” and “sfdx” Plugin Development Differs
 
