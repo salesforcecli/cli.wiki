@@ -55,7 +55,7 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 * The underlying framework of the entire Salesforce CLI and all its plugins. 
 * You don’t need to know much about this library in order to develop your plugin. But in case you're curious, here are the [docs](https://oclif.io/).
 
-## Third Party Plugins
+## Third-Party Libraries
 
 We encourage you to use libraries written by other developers in the npm community. Be sure, however, that you do your due diligence to ensure that you're using libraries that are well-maintained by trustworthy developers.
 
@@ -70,20 +70,17 @@ Here are a few libraries that we recommend:
 
 # Common Coding Patterns
 
+## Throw an Error
 
-## Throw an error
-
-To throw an error from your command,
-
-Add the error message to your messages file:
+To throw an error from your command, first add the error message to your messages Markdown file. Use a H1 header for the error name. We suggest you follow the [Salesforce CLI style convention](Write-Useful-Messages) of prefacing error names with `error` and warnings with `warning`. For example:
 
 ```markdown
 # error.InvalidUsername
 
-Invalid Username: %s
+Invalid Username: %s. 
 ```
 
-Load the message into your command and throw is using `message.createError`
+Load the message into your command with the `Messages.load` method and throw it using `message.createError`:
 
 ```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
@@ -122,8 +119,13 @@ export default class World extends SfCommand<HelloWorldResult> {
     throw messages.createError('error.InvalidUsername', [flags.username]);
   }
 }
-
 ```
+
+When a user runs the command and runs into the error, it's automatically prefaced with `Error: `, such as:
+
+`Error: Invalid Username: doesnt@work.org`
+
+The [`Messages`](https://github.com/forcedotcom/sfdx-core/blob/main/src/messages.ts) class also contains the `createWarning` and `createInfo` methods for warnings and informational output. 
 
 ## Prompt the User
 
