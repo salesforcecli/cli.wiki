@@ -55,20 +55,14 @@ oclif is an open-source CLI framework developed by Heroku and maintained by Sale
 
 For details about oclif, see [https://oclif.io/](https://oclif.io/). For information about the features that oclif offers, see [https://oclif.io/docs/features](https://oclif.io/docs/features). For the oclif API reference, see [https://oclif.io/docs/commands](https://oclif.io/docs/commands).
 
-# How “sf” and “sfdx” Plugin Development Differs
+# How sf and sfdx Plugin Development Differs
 
-To be written.
+Many of you might be familiar with the existing [Salesforce CLI Plugin Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_plugins.meta/sfdx_cli_plugins/cli_plugins.htm), which describes how to create an `sfdx` plugin.  Creating an `sf` plugin is very similar. For example, you still use Typescript or Javascript as the programming language, and the underlying framework is still oclif. But there are a few key differences:
 
-Audience is existing “sfdx” plugin developers.
-
-Differences:
- * Markdown files for messages
- * Style and UX requirements (list a few)
- * sfdx commands use the SfdxCommand base class whereas sf commands use the SfCommand base class. Both of these classes offer developers different sets of freebies (ask MikeD for a short list of these freebies)
- * sf-specific linting in sf plugins (e.g. don't camelCase flags, etc...)
- * bundled plugins are required to generate JSON schema for all their commands which we use to ensure we don't release breaking changes
-
-Commonalities
-
-* oclif
-* Typescript or Javascript
+ * Help and error messages are stored in Markdown files rather than JSON or JavaScript.  
+ * The style of help messages and user experience (UX) design is different.  A few examples include:
+    * In `sf`, we capitalize the beginning of command and flag descriptions, and use ending punctuation. In `sfdx` we kept descriptions lower-case and didn't use punctuation.
+    * The human-readable table output looks different in `sf`.
+ * `sfdx` commands use the `SfdxCommand` base class whereas `sf` commands use the `SfCommand` base class. Both of these classes offer developers different types of functionality. 
+ * `sf` plugins have `sf`-specific linting rules, such as don't camelCase flags.
+ * Plugins that are bundled in Salesforce CLI are required to generate JSON schema for all their commands. This requirement isn't enforced for non-bundled plugins, although it's recommended. 
