@@ -76,7 +76,7 @@ Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to 
     sf dev generate plugin
     ```
 
-    You're prompted for information to populate your new plug-in, such as its name, description, author, and percentage of code coverage you want. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plug-in's npm package dependencies using `yarn install`.
+    You're first prompted whether you're an internal Salesforce developer; we often use this tool to create our plugins too! But you should answer `n` so you're not subject to our internal requirements. You're next prompted for information to populate your new plug-in, such as its name, description, author, and percentage of code coverage you want. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plug-in's npm package dependencies using `yarn install`.
 
     When the generate command completes, the new plug-in contains an example `sf hello world` command.  See [this section](#tour-the-generated-files) for a description of some of the generated files.
 
@@ -118,7 +118,7 @@ Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to 
     sf hello world -h
     ```
 
-    The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plug-in.  It's not available when using bin/dev.
+    The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plug-in.  It's not available when using `bin/dev`.
 
     To unlink the plugin, run:
 
@@ -152,7 +152,15 @@ Saying hello to the world is always fun, but I’m sure you're ready to do more.
 
 Let's create a new command `sf call external service` that makes an HTTP request to an [external service](http://numbersapi.com/random/trivia?json) that returns an interesting fact about a number. The command has no flags other than the ones you get for "free" (`--help`, `-h` and `--json`). Note that when you enter the service's URL in your browser, it displays JSON with the interesting fact and some metadata about it. Okay, let's get going!
 
-1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files (AKA scaffolding):
+1. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, by running this command:
+
+    ```
+    yarn add got@11.8.5
+    ```
+
+    Because the new command makes HTTP requests, you need an HTTP library. While you can use any library you want, we recommend Got because it’s simple yet full featured.  
+
+2. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files (AKA scaffolding):
 
     ```
     sf dev generate command --name call:external:service
@@ -168,14 +176,6 @@ Let's create a new command `sf call external service` that makes an HTTP request
     * `test/command/call/external/service.nut.ts`
 
     The Typescript files contain `import` statements for the minimum required Salesforce libraries, and scaffold some basic code. The new type names come from the value you passed to the `--name` flag.   
-
-2. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, by running this command:
-
-    ```
-    yarn add got@11.8.5
-    ```
-
-    Because the new command makes HTTP requests, you need an HTTP library. While you can use any library you want, we recommend Got because it’s simple yet full featured.  
 
 3. Open up `src/commands/call/external/service.ts` in your IDE. 
 
@@ -236,7 +236,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     In the preceding code, note that `this.log` logs the interesting fact to the terminal only if the `–json` flag is _not_ provided. In other words, the underlying CLI framework is smart enough to know whether to log non-JSON output, like strings, to the terminal.
 
-8. We're ready to test! Run the command from the command line using `bin/dev`.  Hopefully you’ll see an interesting fact, like shown below. 
+8. We're ready to test! Run the command from the command line using `bin/dev`.  
 
     ```
     bin/dev call external service
@@ -263,7 +263,7 @@ Good job adding a new command!  Now let’s create something more Salesforce-y.
 
 Let's next work on a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--username`, for specifying the username of an org you’ve previously logged into with the `sf login org` command. 
 
-1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files; answer `Y` to overwrite the `package.json` file:
+1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files; answer `y` to overwrite the `package.json` file:
 
     ```
     sf dev generate command --name connect:org
@@ -271,8 +271,8 @@ Let's next work on a more complex command that connects to a Salesforce org and 
     Here's the list of generated files:
 
     * `src/commands/connect/org.ts`
-    * messages/connect.org.md`
-    * test/command/connect/org.nut.ts`
+    * `messages/connect.org.md`
+    * `test/command/connect/org.nut.ts`
 
 2. Open `src/commands/connect/org.ts` in your IDE. Let's  tackle the new flag first. 
 
@@ -283,14 +283,14 @@ Let's next work on a more complex command that connects to a Salesforce org and 
         username: Flags.string({
           summary: messages.getMessage('flags.username.summary'),
           char: 'u',
-          required:true,
+          required: true,
         }),
       };
     ```
     After you make the code change, your IDE will likely complain about `flags.username.summary` with an error similar to this:
 
  
-    `Argument of type '"flags.username.summary"' is not assignable to parameter of type '"summary" | "description" | "examples" | "flags.name.description"'.ts(2345)`
+    `Argument of type '"flags.username.summary"' is not assignable to parameter of type '"summary" | "description" | "examples" | "flags.name.summary"'.ts(2345)`
 
     Don't worry!  The error tells you that the messages file associated with this command (`messages/connect.org.md`) doesn’t contain a message for `flags.username.summary`. We'll fix the problem in the next step.
 
@@ -302,7 +302,7 @@ Let's next work on a more complex command that connects to a Salesforce org and 
     Login username of the Salesforce org you want to connect to.
     ```
 
-4. Back in the `org.ts` file, update the  `Messages.load` call near the top of the file by replacing `flags.name.description` with `flags.username.summary`. It should look something like this (remember to change `<plugin-name>` to your actual plug-in name!):
+4. Back in the `org.ts` file, update the  `Messages.load` call near the top of the file by replacing `flags.name.summary` with `flags.username.summary`. It should look something like this (remember to change `<plugin-name>` to your actual plug-in name!):
 
     ```
     const messages = Messages.load('<plugin-name>', 'connect.org', [
