@@ -20,7 +20,7 @@ One Trailblazer plugin that’s included in the core Salesforce CLI but was deve
 
 Because so much Salesforce functionality is surfaced in APIs, the sky's the limit as to what you can build. With Salesforce Plugin Generator, the [@salesforce/sf-plugins-core](https://github.com/salesforcecli/sf-plugins-core) and [@salesforce/core](https://github.com/forcedotcom/sfdx-core/tree/v3) libraries, and more, you have the tools you need to get started with Salesforce CLI plugin development.
 
-# Knowledge and Skills for Salesforce CLI Plugin Development
+# Required Knowledge and Skills
 
 Building a Salesforce CLI plugin requires different knowledge and skills than most Salesforce development. Before you dive too deeply into plugin development, familiarize yourself with these areas.
 
