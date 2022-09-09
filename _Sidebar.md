@@ -3,7 +3,8 @@
 - [Get Started](Get-Started-And-Create-Your-First-Plug-In)
     - [Set Up Your Dev Environment](Get-Started-And-Create-Your-First-Plug-In#set-up-your-dev-environment)
     - [Generate a Plug-in and Run the Hello World Command](Get-Started-And-Create-Your-First-Plug-In#generate-a-plug-in-and-run-the-hello-world-command)
-- [Code Your Plugin](Code-Your-Plug-In)
+<details>
+   <summary markdown="span">Code Your Plugin</summary>
     - [Use Libraries](Code-Your-Plug-In#use-libraries)
     - [Common Coding Patterns](Code-Your-Plug-In#common-coding-patterns)
     - [Use Our Linter Rules to Improve Your Code](Code-Your-Plug-In#use-our-linter-rules-to-improve-your-code)
@@ -14,5 +15,6 @@
     - [Logging](Code-Your-Plug-In#logging)
     - [Debug Your Salesforce CLI Plug-In](Code-Your-Plug-In#debug-your-salesforce-cli-plug-in)
     - [Common Errors](Code-Your-Plug-In#common-errors)
+</details>
 - [Maintain Your Plugin](Maintain-Your-Plugin)
 - [Test Your Plugin](Test-Your-Plugin)
