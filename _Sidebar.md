@@ -26,6 +26,5 @@
     - [What Is a Salesforce CLI Plugin?](Conceptual-Overview-of-Salesforce-CLI#what-is-a-salesforce-cli-plugin)
     - [Why Create a Salesforce CLI Plugin?](Conceptual-Overview-of-Salesforce-CLI#why-create-a-salesforce-cli-plugin)
     - [Knowledge and Skills for Salesforce CLI Plugin Development](Conceptual-Overview-of-Salesforce-CLI#knowledge-and-skills-for-salesforce-cli-plugin-development)
-    - [Open Source Repositories](Conceptual-Overview-of-Salesforce-CLI#open-source-repositories)
     - [Salesforce CLI Architecture](Conceptual-Overview-of-Salesforce-CLI#salesforce-cli-architecture)
-    - [How “sf” and “sfdx” Plugin Development Differs](Conceptual-Overview-of-Salesforce-CLI#how-sf-and-sfdx-plugin-development-differs)
+    - [How sf and sfdx Plugin Development Differs](Conceptual-Overview-of-Salesforce-CLI#how-sf-and-sfdx-plugin-development-differs)
