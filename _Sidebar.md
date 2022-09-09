@@ -1,5 +1,6 @@
 # "sf" Plugin Developer Guide
 
+- [Quick Intro to Developing sf Plugins](Quick-Introduction-to-Developing-sf-Plugins)
 - [Get Started: Create Your First Plugin](Get-Started-And-Create-Your-First-Plug-In)
     - [Set Up Your Dev Environment](Get-Started-And-Create-Your-First-Plug-In#set-up-your-dev-environment)
     - [Generate a Plug-in and Run the Hello World Command](Get-Started-And-Create-Your-First-Plug-In#generate-a-plug-in-and-run-the-hello-world-command)
