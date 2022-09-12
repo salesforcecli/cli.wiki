@@ -4,7 +4,7 @@ This guide focuses on how to develop `sf` plugins.  See [this guide](https://dev
 
 # What Is a Salesforce CLI Plugin?
 
-A plugin adds commands or features to Salesforce CLI. For example, the [plugin-deploy-retrieve](https://github.com/salesforcecli/plugin-deploy-retrieve) plugin provides commands to deploy and retrieve metadata to and from an org.
+A Salesforce plugin is a set of commands that are grouped together. For example, the [plugin-deploy-retrieve](https://github.com/salesforcecli/plugin-deploy-retrieve) plugin provides commands to deploy and retrieve metadata to and from an org.  Salesforce CLI is itself a plugin. 
 
 Salesforce CLI plugins are npm (Node.js package manager) packages. Node.js is a JavaScript runtime environment that supports execution outside of a browser. If you prefer strongly typed languages, don’t worry: We recommend that you use TypeScript, which transpiles to JavaScript. Salesforce Plugin Generator’s sample plugin uses TypeScript.
 
