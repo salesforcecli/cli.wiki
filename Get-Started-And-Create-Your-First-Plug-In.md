@@ -181,13 +181,13 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
 4. Add this `import` statement to the top of the file, just below the copyright header:
 
-    ```
+    ```ts
     import got from 'got';
     ```
 
 5. Let’s now handle the JSON returned by our new command when a user runs it with the `--json` flag, which all CLI commands have by default.   We want our command to return the JSON provided by the external service’s API.  The underlying CLI framework uses the return type of the command class’ `run` method, which in this case is `CallExternalServiceResult`. So replace the code for `CallExternalServiceResult` to reflect the service’s JSON: 
 
-    ```
+    ```ts
     export type CallExternalServiceResult = {
       text: string;
       number: number;
@@ -198,7 +198,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
 6. Let’s next work with the command flags. Remember that our command doesn't have any flags beyond the default ones, so remove this code inside the `CallExternalService` class which declares a flag that we no longer need:
 
-    ```
+    ```ts
     public static flags = {
         name: Flags.string({
           description: messages.getMessage('flags.name.description'),
@@ -208,11 +208,11 @@ Let's create a new command `sf call external service` that makes an HTTP request
       };
     ```
     Then remove the `Flags` import from `@salesforce/sf-plugins-core` at the top of the file; the `import` statement should look like this:
-    ```
+    ```ts
     import { SfCommand } from '@salesforce/sf-plugins-core';
     ```    
     Finally, remove `flags.name.summary` from the `Messages.load` method; it should look like this:
-    ```
+    ```ts
     const messages = Messages.load('juliet', 'call.external.service', [
       'summary',
       'description',
@@ -222,8 +222,8 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
 7. The final coding step is to update the `run` method inside the `CallExternalService` class. This method is where you put all of your logic for your command. In our case, we want our command to make an HTTP GET request to the service API and return the result. Replace the  `run` method with this code:
 
-    ```
-     public async run(): Promise<CallExternalServiceResult> {
+    ```ts
+    public async run(): Promise<CallExternalServiceResult> {
         const result = await got<CallExternalServiceResult>(
           'http://numbersapi.com/random/trivia?json'
         ).json<CallExternalServiceResult>();
@@ -231,7 +231,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
         this.log(result.text);
 
         return result;
-      }
+    }
     ```
 
     In the preceding code, note that `this.log` logs the interesting fact to the terminal only if the `–json` flag is _not_ provided. In other words, the underlying CLI framework is smart enough to know whether to log non-JSON output, like strings, to the terminal.
@@ -278,14 +278,14 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
 3. Replace the generated code that defines the flags with this code, which defines a new `--username` flag with short name `-u`.  
 
-    ```
-     public static flags = {
+    ```ts
+    public static flags = {
         username: Flags.string({
           summary: messages.getMessage('flags.username.summary'),
           char: 'u',
           required: true,
         }),
-      };
+    };
     ```
     After you make the code change, your IDE will likely complain about `flags.username.summary` with an error similar to this:
 
@@ -296,7 +296,7 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
 3. Open `messages/connect.org.md` in your IDE and add a new message by adding a new H1 Markdown header to the file, like this:
 
-    ```
+    ```markdown
     # flags.username.summary
 
     Login username of the Salesforce org you want to connect to.
@@ -304,7 +304,7 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
 4. Back in the `org.ts` file, update the  `Messages.load` call near the top of the file by replacing `flags.name.summary` with `flags.username.summary`. It should look something like this (remember to change `<plugin-name>` to your actual plug-in name!):
 
-    ```
+    ```ts
     const messages = Messages.load('<plugin-name>', 'connect.org', [
       'summary',
       'description',
@@ -316,19 +316,19 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
 4. Update your `import` statements so they import the [@salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/v3/src/exported.ts) and [jsforce](https://github.com/jsforce/jsforce) exports that you’ll use in the `run` method:
 
-    ```
+    ```ts
     import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
     import { Messages, AuthInfo, Connection } from '@salesforce/core';
     import { QueryResult } from 'jsforce';
     ```
 5. Update the command’s return type (`ConnectOrgResult`) with this code:
 
-    ```
+    ```ts
     export type ConnectOrgResult = QueryResult<{ Name: string; Id: string }>;
     ```
 6. Update the `run` method with this code:
 
-    ```
+    ```ts
      public async run(): Promise<ConnectOrgResult> {
         const { flags } = await this.parse(ConnectOrg);
         this.log(`Connecting to ${flags.username}...`);
