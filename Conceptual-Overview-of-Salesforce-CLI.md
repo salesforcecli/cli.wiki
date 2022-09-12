@@ -59,10 +59,11 @@ For details about oclif, see [https://oclif.io/](https://oclif.io/). For informa
 
 Many of you might be familiar with the existing [Salesforce CLI Plugin Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_plugins.meta/sfdx_cli_plugins/cli_plugins.htm), which describes how to create an `sfdx` plugin.  Creating an `sf` plugin is very similar. For example, you still use Typescript or Javascript as the programming language, and the underlying framework is still oclif. But there are a few key differences:
 
+ * `sfdx` commands use the `SfdxCommand` base class whereas `sf` commands use the `SfCommand` base class. Both of these classes offer developers different types of functionality. For example:
+    * **MikeD**: please add the most interesting/important things here. Maybe 3 or 4?  Up to you how many to list.
  * Help and error messages are stored in Markdown files rather than JSON or JavaScript.  
  * The style of help messages and user experience (UX) design is different.  A few examples include:
     * In `sf`, we capitalize the beginning of command and flag descriptions, and use ending punctuation. In `sfdx` we kept descriptions lower-case and didn't use punctuation.
     * The human-readable table output looks different in `sf`.
- * `sfdx` commands use the `SfdxCommand` base class whereas `sf` commands use the `SfCommand` base class. Both of these classes offer developers different types of functionality. 
- * `sf` plugins have `sf`-specific linting rules, such as don't camelCase flags.
+ * `sf` plugins have `sf`-specific linting rules, such as use dashes instead of camelCase in long flag names.
  * Plugins that are bundled in Salesforce CLI are required to generate JSON schema for all their commands. This requirement isn't enforced for non-bundled plugins, although it's recommended. 
