@@ -5,13 +5,13 @@ We (the Salesforce CLI dev team) use two types of tests to ensure the quality of
 1. Unit tests
 2. [Non-unit-tests (NUTs)](https://github.com/salesforcecli/cli-plugins-testkit/)
 
-We generally use unit tests to test library-level code and NUTs to test command-level code. For example, unit tests ensure the functionality of the classes and functions consumed by a command, and then NUTs ensure that the command itself works as expected.
+We generally use unit tests to test library-level code and NUTs to test command-level code. With this philosophy, unit tests ensure the functionality of the classes and functions consumed by a command, and then NUTs ensure that the command itself works as expected.
 
-You can of course test your plugin however you want.  But we recommend you follow our philosophy. These sections describe in more detail how we use NUTs and unit tests.
+You can of course test your plugin however you want, although we recommend you give our philosophy a try. The next sections describe in more detail how we use NUTs and unit tests.
 
 # Unit Tests
 
-For library-level code, we like to write unit tests using the [mocha](https://www.npmjs.com/package/nyc) to run the tests and [nyc](https://www.npmjs.com/package/nyc) for test coverage. You're not limited to this framework - you're free to use whatever NodeJS-compatible testing framework works best for you, such as [jest](https://jestjs.io/).
+For library-level code, we like to write unit tests using [mocha](https://www.npmjs.com/package/nyc) to run the tests and [nyc](https://www.npmjs.com/package/nyc) for test coverage. You're not limited to this framework - you're free to use whatever NodeJS-compatible testing framework works best for you, such as [jest](https://jestjs.io/).
 
 Here are some examples of how we leverage unit tests across our codebases:
 
