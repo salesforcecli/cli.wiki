@@ -1,17 +1,17 @@
 # Our Testing Philosophy
 
-We like to employ two types of tests to test the quality of our plugins.
+We use two types of tests to ensure the quality of our plugins:
 
 1. Unit tests
 2. [Non-unit-tests (NUTs)](https://github.com/salesforcecli/cli-plugins-testkit/)
 
-Generally speaking we use unit tests to test library level code and we use NUTs to test command level code. For example, we'll use unit tests to ensure the functionality of the classes and functions consumed by our commands and we'll use NUTs to ensure that the command works as expected.
+We generally use unit tests to test library-level code and NUTs to test command-level code. For example, unit tests ensure the functionality of the classes and functions consumed by a command, and then NUTs ensure that the command itself works as expected.
 
 # Non-Unit-Tests (NUTs)
 
-As mentioned above, we like to use non-unit-tests, known as NUTs, for command level testing. Non-unit-tests are just that, any automated test that is not a unit test. These would include integration tests, functional tests, UI tests, smoke tests, etc., that typically require any system outside your code to accomplish the test.
+We use non-unit-tests, known as NUTs, for command-level testing. NUTs include integration tests, functional tests, UI tests, smoke tests, and more. They typically require any system outside your code to accomplish the test.
 
-This style of testing allow you to use an isolated Salesforce project and file system against production Salesforce instances. Because of this, you're able to write tests that mimic customer's environments as closely as possible. It also means that you don't have to write and maintain mocked API responses anymore! 
+This style of testing allows you to use an isolated Salesforce project and file system against production Salesforce instances. Because of this, you're able to write tests that mimic customer's environments as closely as possible. It also means that you don't have to write and maintain mocked API responses anymore! 
 
 You can see a list of our examples in the [@salesforce/cli-plugins-testkit repo](https://github.com/salesforcecli/cli-plugins-testkit).
 
