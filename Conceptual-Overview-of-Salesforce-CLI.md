@@ -1,4 +1,4 @@
-Salesforce CLI is a bundle of two executables: `sf` and `sfdx`. We first launched `sfdx` to develop and test your apps more easily on Salesforce Platform. With `sf`, we're bringing together a cross-cloud set of commands that streamline how you build and deploy across all Salesforce.
+Salesforce CLI is a bundle of two executables: `sf` and `sfdx`. We first launched `sfdx` to develop and test your apps more easily on Salesforce Platform. With `sf`, we're bringing together a set of cross-cloud commands that streamline how you build and deploy across all Salesforce.
 
 This guide focuses on how to develop `sf` plugins.  See [this guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_plugins.meta/sfdx_cli_plugins/cli_plugins.htm) for info on `sfdx` plugins.
 
