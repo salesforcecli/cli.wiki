@@ -1,11 +1,11 @@
-You're free to maintain your plugin in whatever way suits you. However, we do have a couple of recommendations for you to get started:
+How to maintain your plugin, and even what it _means_ to maintain a plugin, is completely up to you. However, we have a few recommendations to get you started, based on what the Salesforce CLI team does. 
 
-## Dependabot 
+## Dependencies
 
-We like to use the [dependabot](https://github.com/dependabot/dependabot-core) Github integration. Dependabot will automatically create PRs to bump dependency versions in your package. This is an easy way to make sure that you're keeping your dependency tree up to date. 
+It's important to keep your dependency tree up to date. We use the [dependabot](https://github.com/dependabot/dependabot-core) Github integration, which automatically creates PRs to bump package dependency versions. 
 
-You can see example of how we configure dependabot here: https://github.com/salesforcecli/cli/blob/main/.github/dependabot.yml
+Here's an example of how we configure dependabot on our top-level `@salesforce/cli` repo: https://github.com/salesforcecli/cli/blob/main/.github/dependabot.yml
 
 ## Snyk
 
-We use [snyk code checker](https://snyk.io/lp/snyk-code-checker/) to scan pull requests for security and quality issues.
+We use the [snyk code checker](https://snyk.io/lp/snyk-code-checker/) to scan pull requests for security and quality issues.
