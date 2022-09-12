@@ -11,7 +11,7 @@ You can of course test your plugin however you want.  But we recommend you follo
 
 # Unit Tests
 
-For library-level code, we like to write unit tests using the [mocha](https://www.npmjs.com/package/nyc) to run the tests and [nyc](https://www.npmjs.com/package/nyc) for test coverage. You're not limited to this framework - you're free to use whatever NodeJS-compatible testing framework works best for you, such as .
+For library-level code, we like to write unit tests using the [mocha](https://www.npmjs.com/package/nyc) to run the tests and [nyc](https://www.npmjs.com/package/nyc) for test coverage. You're not limited to this framework - you're free to use whatever NodeJS-compatible testing framework works best for you, such as [jest](https://jestjs.io/).
 
 Here are some examples of how we leverage unit tests across our codebases:
 
