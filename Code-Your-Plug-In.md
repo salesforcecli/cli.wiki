@@ -608,10 +608,114 @@ _Be careful writing this section!  The CLI team’s “coding best practices” 
 
 # Logging
 
-* How to add logging to your command
-* different levels, precedence
-* environment variable only at this point, no —-log-level
-* where logs are kept
+You can add logging to your plugin using the [`Logger`](https://forcedotcom.github.io/sfdx-core/classes/logger.html) class from `@salesforce/core`.
+
+## Add logging to a command
+
+Let's add logging to the `hello world` command from the generated plug-in:
+
+1. Open `src/commands/hello/world.ts` and update the import from `@salesforce/core` to include the `Logger` class:
+```typescript
+import { Messages, Logger } from '@salesforce/core';
+```
+
+2. Now create  child logger instance. The `Logger` class creates a root logger with some defaults, then other code like a command or library should create a child logger using the `Logger.child()` method. Replace the `run` method with this code: 
+
+
+```typescript
+public async run(): Promise<HelloWorldResult> {
+  const log = await Logger.child(this.ctor.name);
+
+  const { flags } = await this.parse(World);
+  const time = new Date().toDateString();
+  const message = `Hello ${flags.name} at ${time}`;
+
+  log.debug(`Time: ${time} | Name: ${flags.name}`);
+
+  this.log(message);
+  return {
+    name: flags.name,
+    time,
+  };
+}
+```
+
+The first argument passed to `Logger.child` is the name of the child logger. In the example above we set it to `this.ctor.name` which is the name of the command class, but it can be anything you want, we will see how it is used in the next steps.
+
+3. Let's make the logger print records to the terminal. For this you need to set the `DEBUG` environment variable, set it to `*` to see all log records or to `sf:LoggerName` to filter records by logger.
+This time we want to see only logs from the `hello world` command so let's set `DEBUG` to `sf:World`:
+
+bash/zsh:
+```bash
+export DEBUG='sf:World'
+```
+
+PowerShell:
+```powershell
+$Env:DEBUG = 'sf:World'
+```
+
+4. Run the hello world command using `bin/dev`, you should see log and command output:
+
+```
+./bin/dev hello world --name Astro
+sf:World DEBUG Time: Wed Sep 7 2022 | Name: Astro +0ms
+Hello Astro at Wed Sep 7 2022
+```
+
+5. After you are done make sure to unset the `DEBUG` environment variable:
+
+bash/zsh:
+```bash
+unset DEBUG
+```
+
+PowerShell:
+```powershell
+$Env:DEBUG = ''
+```
+
+## Logging levels
+The `Logger` class wraps [`Bunyan`](https://github.com/trentm/node-bunyan), which already set log levels, see [node-bunyan#levels](https://github.com/trentm/node-bunyan#levels) for more info.
+If you need to specify a log level in your code use the [`LoggerLevel`](https://forcedotcom.github.io/sfdx-core/enums/LoggerLevel.html) enum from `@salesforce/core`:
+
+```typescript
+import { Messages, Logger, LoggerLevel } from '@salesforce/core';
+...
+const log = await Logger.child('test', {
+  level: LoggerLevel.DEBUG // sets log level to 20.
+})
+...
+```
+
+## Log storage
+Logs are saved to a file in the global `.sf` folder unless the environment variable `SFDX_DISABLE_LOG_FILE` is set to `true` and are rotated every 24hs or the rotation period specified in the `SF_LOG_ROTATION_PERIOD` environment variable (see: [node-bunyan#stream-type-rotating-file](https://github.com/trentm/node-bunyan#stream-type-rotating-file) for more details about the rotation period format).
+
+Log records are only saved to a log file if the log level method used is the **same level or higher** than the level set in the logger instance.
+By default the root logger sets the level to `warn`, in the example below we call both `debug` and `warn` methods but only the `warn` record will be saved to log file:
+
+```typescript
+log.debug('test1'); // log level: 20, below 40 so don't save it.
+log.warn('test2');  // log level: 40, same level as the logger instance so record goes to file.
+log.error('test3'); // log level: 50, above `warn` so it's saved to a file too.
+```
+
+If you want to set another log level other than `warn` you can do that while creating a child logger by passing the `level` key in an object as a second argument to `Logger.child`:
+
+```typescript
+import { Messages, Logger, LoggerLevel } from '@salesforce/core';
+
+...
+
+const log = await Logger.child(this.ctor.name, {
+  level: LoggerLevel.DEBUG // sets log level to 20.
+})
+
+log.debug('test1'); // log level: 20, same level as the logger instance so record goes to file.
+log.warn('test2');  // log level: 40, above `debug` so it's saved to a file too.
+log.error('test3'); // log level: 50, above `debug` so it's saved to a file too.
+...
+```
 
 # Debug Your Salesforce CLI Plug-In
 
