@@ -70,6 +70,8 @@ Here are a few libraries that we recommend:
 
 # Common Coding Patterns
 
+The following sections describe common coding patterns that you'll likely use in your plugin, along with a code sample.  Where possible, we also provide a link to one of our plugins as an additional example. 
+
 ## Throw an Error
 
 To throw an error from your command, first add the error message to your messages Markdown file. Use a H1 header for the error name. We suggest you follow the [Salesforce CLI style convention](Write-Useful-Messages) of prefacing error names with `error` and warnings with `warning`. For example:
@@ -80,18 +82,18 @@ To throw an error from your command, first add the error message to your message
 Invalid Username: %s. 
 ```
 
-Load the message into your command with the `Messages.load` method and throw it using `message.createError`:
+Load the message into your command with the `Messages.load` method and throw it using `message.createError`.  This code example builds on the sample `hello world` command. 
 
 ```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 
 Messages.importMessagesDirectory(__dirname);
-const messages = Messages.load('@salesforce/plugin-template-sf', 'hello.world', [
+const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
   'summary',
   'description',
   'examples',
-  'flags.username.description',
+  'flags.username.summary',
   'error.InvalidUsername', // load the error from the messages file
 ]);
 
@@ -108,7 +110,7 @@ export default class World extends SfCommand<HelloWorldResult> {
   public static flags = {
     username: Flags.string({
       char: 'u',
-      description: messages.getMessage('flags.username.description'),
+      description: messages.getMessage('flags.username.summary'),
       default: 'World',
     }),
   };
@@ -129,7 +131,9 @@ The [`Messages`](https://github.com/forcedotcom/sfdx-core/blob/main/src/messages
 
 ## Prompt the User
 
-`SfCommand` contains a `prompt` method that encapsulates the [inquirer library](https://www.npmjs.com/package/inquirer). See inquirer's docs for the different questions you can construct.
+`SfCommand` contains a `prompt` method that encapsulates the [inquirer library](https://www.npmjs.com/package/inquirer). See the [inquirer's documentation](https://www.npmjs.com/package/inquirer#documentation) for different types of questions you can construct.
+
+This code example show how to change the `run()` method in the sample `hello world` command to ask the user a question and change the output based on the answer. 
 
 ```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
@@ -140,7 +144,7 @@ const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
   'summary',
   'description',
   'examples',
-  'flags.name.description',
+  'flags.name.summary',
 ]);
 
 export type HelloWorldResult = {
@@ -155,7 +159,7 @@ export default class World extends SfCommand<HelloWorldResult> {
   public static flags = {
     name: Flags.string({
       char: 'n',
-      description: messages.getMessage('flags.name.description'),
+      description: messages.getMessage('flags.name.summary'),
       default: 'World',
     }),
   };
@@ -177,7 +181,9 @@ export default class World extends SfCommand<HelloWorldResult> {
 
 ## Spinners
 
-`SfCommand` exposes a `spinner` class that you can use to put spinners on the terminal. These spinners are automatically suppressed if the `--json` flag is present.
+`SfCommand` exposes a `spinner` class that you can use to put spinners on the terminal if your command takes a while to complete. These spinners are automatically suppressed if the `--json` flag is present.
+
+This code example show how to change the `run()` method in the sample `hello world` command to sleep for a short time, but display the word `Loading...` and a spinner while it sleeps. 
 
 ```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
@@ -189,7 +195,7 @@ const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
   'summary',
   'description',
   'examples',
-  'flags.name.description',
+  'flags.name.summary',
 ]);
 
 export type HelloWorldResult = {
@@ -204,7 +210,7 @@ export default class World extends SfCommand<HelloWorldResult> {
   public static flags = {
     name: Flags.string({
       char: 'n',
-      description: messages.getMessage('flags.name.description'),
+      description: messages.getMessage('flags.name.summary'),
       default: 'World',
     }),
   };
@@ -223,6 +229,8 @@ export default class World extends SfCommand<HelloWorldResult> {
 
 `SfCommand` exposes a `progress` class that you can use to put progress bars on the terminal. These progress bars are automatically suppressed if the `--json` flag is present.
 
+This code example show how to change the `run()` method in the sample `hello world` command to sleep for a short time, but display the words `Hello World Progress` and a progress bar while it sleeps.
+
 ```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
@@ -233,7 +241,7 @@ const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
   'summary',
   'description',
   'examples',
-  'flags.name.description',
+  'flags.name.summary',
 ]);
 
 export type HelloWorldResult = {
@@ -248,7 +256,7 @@ export default class World extends SfCommand<HelloWorldResult> {
   public static flags = {
     name: Flags.string({
       char: 'n',
-      description: messages.getMessage('flags.name.description'),
+      description: messages.getMessage('flags.name.summary'),
       default: 'World',
     }),
   };
@@ -271,7 +279,9 @@ export default class World extends SfCommand<HelloWorldResult> {
 
 ## Use a Configuration File
 
-You can easily create and use configuration files using the [ConfigFile](https://forcedotcom.github.io/sfdx-core/classes/configfile.html) from `@salesforce/core`. This file is located in the global `.sfdx` folder if `isGlobal` equals `true`; Otherwise it's located in your local salesforce project directory.
+You can easily create and use configuration files using the [ConfigFile class](https://forcedotcom.github.io/sfdx-core/classes/configfile.html) from `@salesforce/core`. The configuration file is located in the global `.sfdx` directory if `isGlobal` equals `true`. Otherwise it's located in your local project directory.
+
+This code sample shows how to create a global configuration file called `myConfigFilename.json`, located in the global `.sfdx` directory. The example then shows how to set a key called `myKey` to the value `myvalue`. 
 
 ```typescript
 import { ConfigFile } from '@salesforce/core';
@@ -291,7 +301,9 @@ await myConfig.write();
 
 ## Add a Configuration Variable
 
-You can define a custom configuration variable that can be managed by the `sf config` commands. To do this, you need to create a new file in your plugin, `configMeta.ts`
+`sf` uses configuration variables to set CLI defaults, such as your default org (`target-org`) or the API version you want the CLI to use (`org-api-version`). You set and get configuration variables with the `sf config set|get` commands. You can define your own custom configuration variable that is also managed by the `sf config` commands. 
+
+First create a file in your plugin called `configMeta.ts` with code like this:
 
 ```typescript
 import { ConfigValue } from '@salesforce/core';
