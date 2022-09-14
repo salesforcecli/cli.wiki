@@ -303,7 +303,7 @@ await myConfig.write();
 
 `sf` uses configuration variables to set CLI defaults, such as your default org (`target-org`) or the API version you want the CLI to use (`org-api-version`). You set and get configuration variables with the `sf config set|get` commands. You can define your own custom configuration variable that is also managed by the `sf config` commands. 
 
-First create a file in your plugin called `configMeta.ts` with code like this:
+This example adds a configuration variable called `do-awesome-things`.  First create a file in your plugin called `configMeta.ts` with code similar to this:
 
 ```typescript
 import { ConfigValue } from '@salesforce/core';
@@ -324,7 +324,7 @@ export default [
 ];
 ```
 
-Then add this file to the oclif section of your package.json:
+Then update the `package.json` file in the top-level directory of your plugin and add a `configMeta` property to the `oclif` section, like this:
 
 ```json
 {
