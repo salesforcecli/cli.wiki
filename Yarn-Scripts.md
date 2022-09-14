@@ -7,7 +7,7 @@ The generated plugin comes with a number of `yarn` scripts that help with develo
 | `yarn clean-all` | runs `yarn clean` and removes `node_modules` |
 | `yarn clean:lib` | deletes the compiled source code (`lib/`) |
 | `yarn compile` | complies source code into `lib/` |
-| `yarn docs` | generate documentation for your plug-in |
+| `yarn docs` | generate documentation for your plug-in. Requires that you add a [`typedoc.json` configuration](https://typedoc.org/guides/installation/#json-configuration) which is not included in the generated plug-in |
 | `yarn format` | prettify your source code |
 | `yarn lint` | lint your source code |
 | `yarn build` | runs `yarn clean`, `yarn compile` and `yarn lint` |
