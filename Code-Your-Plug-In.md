@@ -368,21 +368,21 @@ Here's a list of our linter rules, and what they require or suggest you do:
 
 # Command Properties
 
-If you extend the base [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) you get lots of out-of-the-box functionality to develop highly usable commands.  When you use our command generator (`sf dev generate command`), the generated Typescript class for your new command automatically extends `SfCommand`.
+If you extend the base [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html), you get lots of out-of-the-box functionality to develop highly usable commands.  Our command generator (`sf dev generate command`) creates a Typescript class for your new command that automatically extends `SfCommand`.
 
-Here's a brief overview of the various class properties you can set to alter the behavior of your command. Check out [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) and the [oclif docs](oclif.io) to dig a little deeper.  And to see many of these properties in action, take a look at the [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L25), which implements the `sf deploy metadata` core command in Salesforce CLI. 
+Here's a brief overview of the various class properties you can set to alter the behavior of your command. Check out [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) and the [oclif docs](oclif.io) to dig a little deeper. To see many of these properties in action, take a look at the [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L25), which implements the `sf deploy metadata` core Salesforce CLI command. 
 
-* `summary` - a string that briefly describes the purpose of the command.
-* `description` - a string that provides a more in-depth explanation of the command.
-* `examples` - an array of strings that provide the user examples of how to use the command. Pro tip: oclif will automatically insert the executable name and command if if you use this inside your example: `<%= config.bin %> <%= command.id %>`
-* `aliases` - an array of strings that describe the different names that this command can be invoked by.
-* `state` - set to `beta` if you want your command to warn users that it's still in development.
-* `hidden` - set to `true` if you want to hide your command from users.
-* `configurationVariablesSection` - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the configuration variables that can be used with this command. Only used for displaying help.
-* `envVariablesSection`  - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the environment variables that can be used with this command. Only used for displaying help.
-* `errorCodes`  - a [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the error codes that could be returned by the command. Only used for displaying help.
-* `requiresProject` - set to `true` if you want the command to throw an error if the user is not working inside a Salesforce project directory. 
-* `enableJsonFlag` - set to `false` to disable the `--json` flag for your command.
+* `summary` - String that briefly describes the purpose of the command. Displayed with the `--help | -h` flags. 
+* `description` - String that provides a more in-depth explanation of the command. Displayed with the `--help` flag. 
+* `examples` - Array of strings that provide examples of how to use the command. Displayed with the `--help` flag. Pro tip: Rather than "hard code" the CLI command name in the corresponding messages Markdown file, such as `sf hello world`, use the string `<%= config.bin %> <%= command.id %>` instead. The CLI framework automatically inserts the command. 
+* `aliases` - Array of strings that describe the different names that this command can be invoked by.
+* `state` - Set to `beta` if you want your command to warn users that it's still in development.
+* `hidden` - Set to `true` if you want to hide your command from users.
+* `configurationVariablesSection` - [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the configuration variables that can be used with this command. Only used for displaying help with the `--help` flag.
+* `envVariablesSection`  - [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the environment variables that can be used with this command. Only used for displaying help with the `--help` flag.
+* `errorCodes`  - [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the error codes that could be returned by the command. Only used for displaying help with the `--help` flag.
+* `requiresProject` - Set to `true` if you want the command to throw an error if the user isn't running the command from inside a Salesforce project directory. 
+* `enableJsonFlag` - Set to `false` to disable the `--json` flag for your command.
 
 # Command Flags
 
