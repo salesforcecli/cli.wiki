@@ -411,7 +411,7 @@ class MyCommand extends SfCommand {
   }
 }
 ```
-The flag doesn't accept a value. Sample user input:
+The flag doesn't accept an actual value; simply specifying it at the command line sets it to `true`. Sample user input:
 
 `--my-boolean-flag`
 
@@ -422,12 +422,15 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.string({
+    'my-string-flag': Flags.string({
       summary: 'a flag that expects a string value', 
     }),
   }
 }
 ```
+Sample user input:
+
+`--my-string-flag "awesome string value"`
 
 ### `integer`
 
@@ -436,7 +439,7 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.integer({
+    'my-integer-flag': Flags.integer({
       summary: 'a flag that expects a number', 
       min: 0, // optionally set the minimum acceptable number
       max: 100 // optionally set the maximum acceptable number
@@ -444,6 +447,11 @@ class MyCommand extends SfCommand {
   }
 }
 ```
+
+Sample user input:
+
+`--my-integer-flag 42`
+
 
 ### `enum`
 
@@ -458,13 +466,16 @@ enum MyEnum {
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.enum<MyEnum>({
+    'my-enum-flag': Flags.enum<MyEnum>({
       summary: 'a flag that expects a specific value defined by an enum',
       options: Object.values(MyEnum),
     }),
   }
 }
 ```
+Sample user input:
+
+`--my-enum-flag B`
 
 ### `url`
 
@@ -475,12 +486,15 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.url({
+    'my-url-flag': Flags.url({
       summary: 'a flag that expects a url that can be parsed by node's URL class', 
     }),
   }
 }
 ```
+Sample user input:
+
+`--my-url-flag https://developer.salesforce.com/docs`
 
 ### `directory`
 
@@ -489,13 +503,17 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.directory({
+    'my-dir-flag': Flags.directory({
       summary: 'a flag that expects a string that points to a directory', 
       exists: true, // optionally require the directory to exist
     }),
   }
 }
 ```
+
+Sample user input:
+
+`--my-dir-flag /Users/romeo/sfdx-projects`
 
 ### `file`
 
@@ -504,18 +522,21 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.file({
+    'my-file-flag': Flags.file({
       summary: 'a flag that expects a string that points to a file', 
       exists: true, // optionally require the file to exist
     }),
   }
 }
 ```
+Sample user input:
+
+`--my-file-flag /Users/romeo/sfdx-projects/list.json`
 
 
 ### `duration`
 
-This flag takes the input value and converts it to a [Duration](https://forcedotcom.github.io/kit/classes/duration.html)
+This flag takes the input value and converts it to a [Duration](https://forcedotcom.github.io/kit/classes/duration.html).
 
 ```typescript
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
