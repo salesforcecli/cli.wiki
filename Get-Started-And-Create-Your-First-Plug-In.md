@@ -146,7 +146,10 @@ The `sf` plug-In Generator creates many files, some that support the entire plug
 
 # Add More Commands
 
-Saying hello to the world is always fun, but I’m sure you're ready to do more.  Let's add two more commands to your plug-in. 
+Saying hello to the world is always fun, but I’m sure you're ready to do more.  Let's add these two commands to your plug-in
+
+* [Call an External Service](#call-an-external-service) (`sf call external service`)
+* [Connect to a Salesforce Org](#connect-to-a-salesforce-org) (`sf connect org`)
 
 ## Call an External Service
 
@@ -259,7 +262,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
 Good job adding a new command!  Now let’s create something more Salesforce-y. 
 
-## Connect to an Org
+## Connect to a Salesforce Org
 
 Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--username`, with short name `-u`, for specifying the username of an org you’ve previously logged into (AKA authorized) with the `sf login org` command. 
 
