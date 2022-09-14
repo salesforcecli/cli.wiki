@@ -543,13 +543,17 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.duration({
+    'my-duration-flag': Flags.duration({
       summary: 'a flag that expects a string that can be converted to a Duration', 
       unit: 'minutes',
     }),
   }
 }
 ```
+
+Sample user input:
+
+`--my-duration-flag 33`
 
 ### `salesforceId`
 
@@ -558,14 +562,18 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.salesforceId({
-      summary: 'a flag that expects a Salesforce id', 
+    'my-sfid-flag': Flags.salesforceId({
+      summary: 'a flag that expects a Salesforce ID', 
       length: 18, // optionally set the length of the id
       startsWith: '00D', // optionally set the string that the id must start with
     }),
   }
 }
 ```
+
+Sample user input:
+
+`--my-sfid-flag 04t001122334455ABC`
 
 ### `orgApiVersion`
 
@@ -574,12 +582,15 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.orgApiVersion({
-      summary: 'a flag that expects a valid Salesforce api version', 
+    'my-apiversion-flag': Flags.orgApiVersion({
+      summary: 'a flag that expects a valid Salesforce API version', 
     }),
   }
 }
 ```
+Sample user input:
+
+`--my-apiversion-flag 56.0`
 
 ### `requiredOrg`
 
@@ -588,12 +599,15 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.requiredOrg({
+    'my-username-flag': Flags.requiredOrg({
       summary: 'a flag that expects a username of an org that you have authorized', 
     }),
   }
 }
 ```
+Sample user input:
+
+`--my-username-flag test-wvkpnfm5z113@example.com`
 
 ### `requiredHub`
 
@@ -602,12 +616,17 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.requiredOrg({
+    'my-devhub-flag': Flags.requiredOrg({
       summary: 'a flag that expects a username of a devhub org that you have authorized', 
     }),
   }
 }
 ```
+
+Sample user input:
+
+`--my-devhub-flag devhub@example.com`
+
 
 ### `optionalOrg`
 
@@ -616,26 +635,31 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.requiredOrg({
+    'my-optional-username-flag': Flags.requiredOrg({
       summary: 'a flag that expects a username of an org that you may or may not have authorized', 
     }),
   }
 }
 ```
 
-## Flag options
+Sample user input:
 
-Below is a list of commonly used properties you can use when defining a new flag.
+`--my-optional-username-flag test-wvkpnfm5z113@example.com`
 
-- `summary` - a brief overview of the flag's purpose.
-- `description` - a more in-depth explanation of the flag.
-- `char` - the short character that the user can use instead of the full flag name.
+## Flag Properties
+
+Here's a list of of the most common flag properties you can use when defining a new flag. See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for the full list.
+
+
+- `summary` - Brief overview of the flag's purpose. Displayed with the `--help | -h` flags. 
+- `description` - More in-depth explanation of the flag. Displayed only with the `--help` flag. 
+- `char` - Short character that the user can use instead of the full flag name, such as `-p` instead of `--package-name`.
 - `multiple` - set to `true` if the user can provide the flag multiple times in the same command execution, e.g. `sf do awesome things -i 1 -i 2 -i 3`
 - `required` - set to `true` if the user is required to provide this flag on every command execution.
 - `default` - provide the default value for a flag if it is not provided by the user.
 - `hidden` - set to `true` if you want to hide the flag from the user.
 
-See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for more.
+
 
 # Write Your Functional Code
 
