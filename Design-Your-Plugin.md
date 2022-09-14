@@ -28,7 +28,6 @@ Use common Salesforce, software development, and CLI terms.
 - Abbreviate only when necessary, such as:
   - When a term is exceptionally long or the short name is more common than the long name. 
   - The abbreviation is a common, well-known Salesforce term, such as org.
-  - See XREF for a list of accepted abbreviations. 
 - Consider Salesforce newbies and non-native English speakers and use simple and direct naming.
 
 ## Respect the user's intuition.
