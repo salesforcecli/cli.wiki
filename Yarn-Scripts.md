@@ -15,6 +15,6 @@ The generated plugin comes with a number of `yarn` scripts that help with develo
 | `yarn posttest` | Runs `yarn lint` after `yarn test` completes successfully. |
 | `yarn prepack` | Runs `yarn build` and generates `oclif.manifest.json` file. This will be run automatically during the release if you use our release config. |
 | `yarn pretest` | Compiles your test files. |
-| `yarn test` | Runs unit tests (files that match `*.test.ts` pattern. |
-| `yarn test:nuts` | Runs NUT tests (files that match `*.nut.ts` pattern. |
+| `yarn test` | Runs unit tests (files that match `*.test.ts` pattern). |
+| `yarn test:nuts` | Runs NUT tests (files that match `*.nut.ts` pattern). |
 | `yarn version` | Updates README with latest commands. This will be run automatically during the release if you use our release config. |
