@@ -56,9 +56,9 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
 
 # Generate a Plug-in and Run the Hello World Command
 
-Use the interactive Salesforce Plug-In Generator, which is itself a plug-in, to create your own Salesforce CLI  plug-in.
+Use the interactive plugin generator, which is itself a plug-in, to create your own Salesforce CLI  plug-in.
 
-1. Install the plugin-dev Salesforce CLI plug-in:
+1. Install the `plugin-dev` Salesforce CLI plug-in, which contains commands for generating plugins, commands, flags, and more:
 
     ```
     sf plugins install @salesforce/plugin-dev
@@ -152,7 +152,7 @@ Saying hello to the world is always fun, but I’m sure you're ready to do more.
 
 Let's create a new command `sf call external service` that makes an HTTP request to an [external service](http://numbersapi.com/random/trivia?json) that returns an interesting fact about a number. The command has no flags other than the ones you get for "free" (`--help`, `-h` and `--json`). Note that when you enter the service's URL in your browser, it displays JSON with the interesting fact and some metadata about it. Okay, let's get going!
 
-1. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, by running this command:
+1. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, into your plugin by running this command:
 
     ```
     yarn add got@11.8.5
@@ -261,9 +261,9 @@ Good job adding a new command!  Now let’s create something more Salesforce-y.
 
 ## Connect to an Org
 
-Let's next work on a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--username`, for specifying the username of an org you’ve previously logged into with the `sf login org` command. 
+Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--username`, with short name `-u`, for specifying the username of an org you’ve previously logged into (AKA authorized) with the `sf login org` command. 
 
-1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files; answer `y` to overwrite the `package.json` file:
+1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial command files; answer `y` to overwrite the `package.json` file:
 
     ```
     sf dev generate command --name connect:org
@@ -274,45 +274,29 @@ Let's next work on a more complex command that connects to a Salesforce org and 
     * `messages/connect.org.md`
     * `test/command/connect/org.nut.ts`
 
-2. Open `src/commands/connect/org.ts` in your IDE. Let's  tackle the new flag first. 
+2. Run this interactive command to generate a flag. In this context, "generate" means update the existing command files with the required information for the new `--username` flag:
 
-3. Replace the generated code that defines the flags with this code, which defines a new `--username` flag with short name `-u`.  
-
-    ```ts
-    public static flags = {
-        username: Flags.string({
-          summary: messages.getMessage('flags.username.summary'),
-          char: 'u',
-          required: true,
-        }),
-    };
     ```
-    After you make the code change, your IDE will likely complain about `flags.username.summary` with an error similar to this:
-
- 
-    `Argument of type '"flags.username.summary"' is not assignable to parameter of type '"summary" | "description" | "examples" | "flags.name.summary"'.ts(2345)`
-
-    Don't worry!  The error tells you that the messages file associated with this command (`messages/connect.org.md`) doesn’t contain a message for `flags.username.summary`. We'll fix the problem in the next step.
-
-3. Open `messages/connect.org.md` in your IDE and add a new message by adding a new H1 Markdown header to the file, like this:
-
-    ```markdown
-    # flags.username.summary
-
-    Login username of the Salesforce org you want to connect to.
+    sf dev generate flag
     ```
 
-4. Back in the `org.ts` file, update the  `Messages.load` call near the top of the file by replacing `flags.name.summary` with `flags.username.summary`. It should look something like this (remember to change `<plugin-name>` to your actual plug-in name!):
+    Be sure you specify these properties of the new flag when prompted:
 
-    ```ts
-    const messages = Messages.load('<plugin-name>', 'connect.org', [
-      'summary',
-      'description',
-      'examples',
-      'flags.username.summary',
-    ]);
-    ```
-    Okay, the new flag is ready to go!  Next, let’s work on the actual logic of the command. 
+    * Command to add a new flag: `connect org`
+    * Type: `string`
+    * Flag name: `username`
+    * Short description (summary): `Login username of the Salesforce org you want to connect to.` 
+    * Short name: `u`
+    * Required: `Y`
+    * Multiple times: `N`
+
+    The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.  
+
+2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--username` flag. Pretty cool, huh!
+
+    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove `flags.name.summary` from the `Messages.load()` method and the `name` entry in `public static flags`.  
+
+   The new flag is ready! Let's now code the command functionality. 
 
 4. Update your `import` statements so they import the [@salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/v3/src/exported.ts) and [jsforce](https://github.com/jsforce/jsforce) exports that you’ll use in the `run` method:
 
@@ -363,7 +347,7 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
    Having to log into an org before you work with it is standard Salesforce CLI practice. Think about `sf deploy metadata`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it. 
 
-8. Test your new command with `bin/dev`; use your username instead of `<your-org-username>`:
+8. Test your new command with `bin/dev`; replace `<your-org-username>` with your full Salesforce username (not an alias):
 
     ```
     bin/dev connect org --username <your-org-username>
@@ -381,6 +365,12 @@ Let's next work on a more complex command that connects to a Salesforce org and 
       • TestAccount: 001B...
       • xyz: 001B...
       • Test1: 001B...
+    ```
+    
+    Make sure that the short flag name works too!
+
+    ```
+    bin/dev connect org -u <your-org-username>
     ```
 
 Pretty cool, huh. 
