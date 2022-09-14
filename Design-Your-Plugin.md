@@ -36,6 +36,30 @@ Use common Salesforce, software development, and CLI terms.
 Names should be predictable and memorable.
 Tailor to your user and their role: Salesforce admin or developer, ISV, subscriber, or even general DevOps with no Salesforce experience.
 
+# Flag Guidelines
+
+We highly discourage flags that branch the behavior of the command based on a value. For simplicity and ease of use, every command should perform one distinct task. The command’s flags can modify how that task executes, but the flags shouldn’t change the command’s fundamental nature.
+
+When creating a flag that accepts multiple values, design the flag so that users specify it multiple times rather than once with a comma-separated list of the values. For example, --metadata accepts multiple values. Users run the command this way:
+  * `sf deploy metadata --metadata ApexClass:MyClass --metadata ApexClass:MyOtherClass`
+  * And not this way:
+  * `sf deploy metadata --metadata ApexClass:MyClass,ApexClass:MyOtherClass`
+
+As far as naming is concerned, we recommend that all flag names are lower cased and use kebab-case (as opposed to camelCase or PascalCase) so that your commands are consistent with the rest of the Salesforce CLI.
+
+We recommend using short names for any required flags to reduce the amount of typing the user has to do. Generally speaking, the short name should be the first letter of the flag name or the most dominant consonant in the name, e.g. `-i` for `--id` and `-c` for `--ignore-conflicts`.
+
+Reserved flag names and short names:
+- `--help` and `-h`
+- `--version` and `-v`
+- `--json`
+
+# Argument Guidelines
+
+In the Salesforce CLI we generally avoid the usage of positional arguments and instead opt for flags which are more specific and don't depend on the user providing them in the right order.
+
+You, however, are free to use arguments if they suit your needs. Our only recommendation is that you avoid using too many arguments in a single command since it can become burdensome on the user to provide the arguments in the right order.
+
 # Guidelines for Implementing Interactivity
 
 The base `SfCommand` class exposes a [`prompt` method](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html#prompt) that allows you to prompt users for information.
