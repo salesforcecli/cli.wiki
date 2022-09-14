@@ -330,12 +330,22 @@ Let's next work on a more complex command that connects to a Salesforce org and 
 
     ```ts
      public async run(): Promise<ConnectOrgResult> {
+        // parse the provided flags
         const { flags } = await this.parse(ConnectOrg);
+
         this.log(`Connecting to ${flags.username}...`);
+
+        // Initialize the authorization for the provided username
         const authInfo = await AuthInfo.create({ username: flags.username });
+
+        // Create a connection to the org
         const connection = await Connection.create({ authInfo });
         this.log(`Connected to ${flags.username} (${authInfo.getFields().orgId}) with API version ${connection.version}`);
+
+        // Use the connection to execute a SOQL query against the org
         const result = await connection.query<{ Name: string; Id: string }>('SELECT Id, Name FROM Account');
+
+        // Log the results
         if (result.records.length > 0) {
           this.log('Found the following Accounts:');
           for (const record of result.records) {
