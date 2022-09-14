@@ -420,15 +420,17 @@ Here's a brief overview of the various class properties you can set to alter the
 
 # Command Flags
 
+Add flags to your commands to allow user input to modify the behavior of the command.  
+
 ## "Free" Flags
 
-All commands will automatically support the `--help` and `-h` flags. And if your command extends the base `SfCommand` class, it will also support the `--json` by default.
+All commands automatically support the `--help` and `-h` flags for displaying long and short command help, respectively. If your command extends the base `SfCommand` class, it also supports the `--json` flag by default.
 
 ## Flag Types
 
 Choose a flag type based on the behavior you want that flag to cause. Using a specific flag type helps you validate the format of the flag value that your user supplies.
 
-You can add flags that have these Salesforce CLI flag types.  Each section includes a code snippet that shows an example of declaring the flag in your command Typescript file; see the `summary` for a description of the type.  
+This section lists the types you can choose for your new flag. Each section includes a code snippet that shows an example of declaring the flag in your command Typescript file; see the `summary` for a description of the type.  
 
 See [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L32) for the flags defined for the `sf deploy metadata` core Salesforce CLI command.
 
@@ -449,34 +451,16 @@ The flag doesn't accept an actual value; simply specifying it at the command lin
 
 `--my-boolean-flag`
 
-### `string`
+### `directory`
 
 ```typescript
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-string-flag': Flags.string({
-      summary: 'a flag that expects a string value', 
-    }),
-  }
-}
-```
-Sample user input:
-
-`--my-string-flag "awesome string value"`
-
-### `integer`
-
-```typescript
-import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
-
-class MyCommand extends SfCommand {
-  public static flags = {
-    'my-integer-flag': Flags.integer({
-      summary: 'a flag that expects a number', 
-      min: 0, // optionally set the minimum acceptable number
-      max: 100 // optionally set the maximum acceptable number
+    'my-dir-flag': Flags.directory({
+      summary: 'a flag that expects a string that points to a directory', 
+      exists: true, // optionally require the directory to exist
     }),
   }
 }
@@ -484,8 +468,28 @@ class MyCommand extends SfCommand {
 
 Sample user input:
 
-`--my-integer-flag 42`
+`--my-dir-flag /Users/romeo/sfdx-projects`
 
+### `duration`
+
+This flag takes the input value and converts it to a [Duration](https://forcedotcom.github.io/kit/classes/duration.html).
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-duration-flag': Flags.duration({
+      summary: 'a flag that expects a string that can be converted to a Duration', 
+      unit: 'minutes',
+    }),
+  }
+}
+```
+
+Sample user input:
+
+`--my-duration-flag 33`
 
 ### `enum`
 
@@ -511,44 +515,6 @@ Sample user input:
 
 `--my-enum-flag B`
 
-### `url`
-
-This flag takes the input value and converts it to a [URL](https://nodejs.org/api/url.html)
-
-```typescript
-import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
-
-class MyCommand extends SfCommand {
-  public static flags = {
-    'my-url-flag': Flags.url({
-      summary: 'a flag that expects a url that can be parsed by node's URL class', 
-    }),
-  }
-}
-```
-Sample user input:
-
-`--my-url-flag https://developer.salesforce.com/docs`
-
-### `directory`
-
-```typescript
-import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
-
-class MyCommand extends SfCommand {
-  public static flags = {
-    'my-dir-flag': Flags.directory({
-      summary: 'a flag that expects a string that points to a directory', 
-      exists: true, // optionally require the directory to exist
-    }),
-  }
-}
-```
-
-Sample user input:
-
-`--my-dir-flag /Users/romeo/sfdx-projects`
-
 ### `file`
 
 ```typescript
@@ -567,19 +533,17 @@ Sample user input:
 
 `--my-file-flag /Users/romeo/sfdx-projects/list.json`
 
-
-### `duration`
-
-This flag takes the input value and converts it to a [Duration](https://forcedotcom.github.io/kit/classes/duration.html).
+### `integer`
 
 ```typescript
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-duration-flag': Flags.duration({
-      summary: 'a flag that expects a string that can be converted to a Duration', 
-      unit: 'minutes',
+    'my-integer-flag': Flags.integer({
+      summary: 'a flag that expects a number', 
+      min: 0, // optionally set the minimum acceptable number
+      max: 100 // optionally set the maximum acceptable number
     }),
   }
 }
@@ -587,7 +551,94 @@ class MyCommand extends SfCommand {
 
 Sample user input:
 
-`--my-duration-flag 33`
+`--my-integer-flag 42`
+
+### `string`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-string-flag': Flags.string({
+      summary: 'a flag that expects a string value', 
+    }),
+  }
+}
+```
+Sample user input:
+
+`--my-string-flag "awesome string value"`
+
+### `orgApiVersion`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-apiversion-flag': Flags.orgApiVersion({
+      summary: 'a flag that expects a valid Salesforce API version', 
+    }),
+  }
+}
+```
+Sample user input:
+
+`--my-apiversion-flag 56.0`
+
+### `requiredHub`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-devhub-flag': Flags.requiredOrg({
+      summary: 'a flag that expects a username of a devhub org that you have authorized', 
+    }),
+  }
+}
+```
+
+Sample user input:
+
+`--my-devhub-flag devhub@example.com`
+
+### `requiredOrg`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-username-flag': Flags.requiredOrg({
+      summary: 'a flag that expects a username of an org that you have authorized', 
+    }),
+  }
+}
+```
+Sample user input:
+
+`--my-username-flag test-wvkpnfm5z113@example.com`
+
+### `optionalOrg`
+
+```typescript
+import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
+
+class MyCommand extends SfCommand {
+  public static flags = {
+    'my-optional-username-flag': Flags.requiredOrg({
+      summary: 'a flag that expects a username of an org that you may or may not have authorized', 
+    }),
+  }
+}
+```
+
+Sample user input:
+
+`--my-optional-username-flag test-wvkpnfm5z113@example.com`
 
 ### `salesforceId`
 
@@ -609,76 +660,24 @@ Sample user input:
 
 `--my-sfid-flag 04t001122334455ABC`
 
-### `orgApiVersion`
+### `url`
+
+This flag takes the input value and converts it to a [URL](https://nodejs.org/api/url.html)
 
 ```typescript
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-apiversion-flag': Flags.orgApiVersion({
-      summary: 'a flag that expects a valid Salesforce API version', 
+    'my-url-flag': Flags.url({
+      summary: 'a flag that expects a url that can be parsed by node's URL class', 
     }),
   }
 }
 ```
 Sample user input:
 
-`--my-apiversion-flag 56.0`
-
-### `requiredOrg`
-
-```typescript
-import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
-
-class MyCommand extends SfCommand {
-  public static flags = {
-    'my-username-flag': Flags.requiredOrg({
-      summary: 'a flag that expects a username of an org that you have authorized', 
-    }),
-  }
-}
-```
-Sample user input:
-
-`--my-username-flag test-wvkpnfm5z113@example.com`
-
-### `requiredHub`
-
-```typescript
-import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
-
-class MyCommand extends SfCommand {
-  public static flags = {
-    'my-devhub-flag': Flags.requiredOrg({
-      summary: 'a flag that expects a username of a devhub org that you have authorized', 
-    }),
-  }
-}
-```
-
-Sample user input:
-
-`--my-devhub-flag devhub@example.com`
-
-
-### `optionalOrg`
-
-```typescript
-import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
-
-class MyCommand extends SfCommand {
-  public static flags = {
-    'my-optional-username-flag': Flags.requiredOrg({
-      summary: 'a flag that expects a username of an org that you may or may not have authorized', 
-    }),
-  }
-}
-```
-
-Sample user input:
-
-`--my-optional-username-flag test-wvkpnfm5z113@example.com`
+`--my-url-flag https://developer.salesforce.com/docs`
 
 ## Flag Properties
 
