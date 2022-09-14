@@ -392,6 +392,12 @@ All commands will automatically support the `--help` and `-h` flags. And if your
 
 ## Flag Types
 
+Choose a flag type based on the behavior you want that flag to cause. Using a specific flag type helps you validate the format of the flag value that your user supplies.
+
+You can add flags that have these Salesforce CLI flag types.  Each section includes a code snippet that shows an example of declaring the flag in your command Typescript file; see the `summary` for a description of the type.  
+
+See [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L32) for the flags defined for the `sf deploy metadata` core Salesforce CLI command.
+
 ### `boolean`
 
 ```typescript
@@ -399,12 +405,15 @@ import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 
 class MyCommand extends SfCommand {
   public static flags = {
-    'my-flag': Flags.boolean({
+    'my-boolean-flag': Flags.boolean({
       summary: 'a flag that expects a true/false value', 
     }),
   }
 }
 ```
+The flag doesn't accept a value. Sample user input:
+
+`--my-boolean-flag`
 
 ### `string`
 
