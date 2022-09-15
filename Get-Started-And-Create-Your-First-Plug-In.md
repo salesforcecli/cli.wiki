@@ -146,10 +146,7 @@ The `sf` plug-In Generator creates many files, some that support the entire plug
 
 # Add More Commands
 
-Saying hello to the world is always fun, but I’m sure you're ready to do more.  Let's add these two commands to your plug-in
-
-* [Call an external service](#call-an-external-service) ( `sf call external service` )
-* [Connect to a Salesforce org and run a SOQL query](#connect-to-a-salesforce-org) ( `sf connect org` )
+Saying hello to the world is always fun, but I’m sure you're ready to do more.  Let's add two more commands to your plugin.
 
 ## Call an External Service
 
