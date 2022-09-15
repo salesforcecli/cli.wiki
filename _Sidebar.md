@@ -3,7 +3,7 @@
 - [Quick Intro to Developing sf Plugins](Quick-Introduction-to-Developing-sf-Plugins)
 - [Get Started: Create Your First Plugin](Get-Started-And-Create-Your-First-Plug-In)
   - [Set Up Your Dev Environment](Get-Started-And-Create-Your-First-Plug-In#set-up-your-dev-environment)
-  - [Generate a Plug-in and Run the Hello World Command](Get-Started-And-Create-Your-First-Plug-In#generate-a-plug-in-and-run-the-hello-world-command)
+  - [Generate a Plug-in and Run the Hello World Command](Get-Started-And-Create-Your-First-Plug-In#generate-a-plugin-and-run-the-hello-world-command)
   - [Tour the Generated Files](Get-Started-And-Create-Your-First-Plug-In#tour-the-generated-files)
   - [Add More Commands](Get-Started-And-Create-Your-First-Plug-In#add-more-commands)
     - [Call an External Service](Get-Started-And-Create-Your-First-Plug-In#call-an-external-service)
