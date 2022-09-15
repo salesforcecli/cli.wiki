@@ -1,31 +1,89 @@
 It’s never too early to start thinking about the messages you display for your users. Messages include:
 
-* Required summaries for every command and flag
-* Optional longer descriptions for commands or flags
+* Command summary and description 
+* Flag summaries and descriptions
 * Examples
 * Error messages
 * Interactive prompts
 
-While you're free to write your messages in any style you want, we recommend that you follow these writing guidelines so that your commands feel similar to the core Salesforce CLI commands.
 
-# Implement Messages
+# Two Flags for Different Levels of Help
 
-TBD.  Bullet points:
+Because the full help for `sf` commands can be long, we provide two flags to control how much of the content is displayed:
 
-* diff between `--help` and `-h`
-* markdown files in messages dir
-* h1 for message name.  List our conventions for naming (`summary`, `flags.<name>.summary`, etc).  Not necessary, but conventions are nice.
-* examples: 
-    * to nicely render, use "-" for explanation and then indent with two spaces
-    * use `<%= config.bin %> <%= command.id %>`
-* errors:
-    * errors/warning/info messages are pre-pended at runtime with `Error: `, etc.
-    * Nice to have an action.
-* package.json: topic descriptions
+* `--help`: Displays all the content.   
+* `-h` :  Displays a short form of the content  Output includes just the command summary, and the USAGE and FLAGS sections.  It doesn’t include the long command description, examples, and long flag descriptions.
+
+# Implementation Guidelines
+
+Every `sf` command has a corresponding message file that contains all messages related to that command. Message files live in the top-level [messages](https://github.com/salesforcecli/plugin-deploy-retrieve/tree/main/messages) directory of the plug-in. 
+
+Message files use Markdown format and end in .`md`. Name your file to reflect the corresponding command. For example, the filename for the `sf deploy metadata preview` is called `deploy.metadata.preview.md`. 
+
+In the Markdown file, each H1 heading is a key that’s referenced in the command's code. The text after the H1 heading is displayed in the `--help` output. 
+
+Here's an example of loading messages from the Markdown file `hello.world.md` in the awesome plugin:
+
+```Typescript
+import { Messages } from '@salesforce/core';
+
+Messages.importMessagesDirectory(__dirname);
+const messages = Messages.load('awesome', 'hello.world', [
+  'summary',
+  'description',
+  'examples',
+  'flags.name.summary',
+  'flags.name.description',
+]);
+```
+The `summary`, `description`, and `examples` keys correspond to help for the command itself. Use the `Messages.getMessage()` method to reference them in your command class:
+
+```Typescript
+  public static readonly summary = messages.getMessage('summary');
+  public static readonly description = messages.getMessage('description');
+  public static readonly examples = messages.getMessages('examples');
+```
+
+The `flags.name.*` keys correspond to help for the `--name` flag. Here's how to reference them in the flag definition:
+
+```Typescript
+  public static flags = {
+    name: Flags.string({
+      char: 'n',
+      summary: messages.getMessage('flags.name.summary'),
+      description: messages.getMessage('flags.name.description'),
+      default: 'World',
+    }),
+  };
+
+## Key Names
+
+Here are the H1 key names we usually use in the core Salesforce CLI command messages, although we sometimes veer from this convention. See the [messages for `sf deploy metadata`](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for an example and the [writing guidelines] for tips about writing these messages.
+
+    * `summary` : Required. The short sentence that’s immediately displayed when you run `--help` or `-h`. 
+    * `description` : Optional.  Longer command description displayed in the *DESCRIPTION* section.
+    * `examples` : Required.  Displayed in the *EXAMPLES* section. Each example must have a brief explanation. 
+    * `flags.<flagname>.summary` : Required. Short description that’s displayed in the top *FLAGS* sections.
+    * `flags.<flagname>.description` : Optional.  Longer flag description displayed in the *FLAG DESCRIPTIONS* section. 
+    * `error.<errorname>` : Required. The error message.  
+    * `error.<errorname>.actions` : Optional. The suggested action that the user can take to fix the problem. 
+
+## Displayed Error Messages
+
+The CLI framework automatically prepends the word `Error: ` (or `Warning` or `Info`) before the text.  For example, if your Markdown file has this:
+        
+```Markdown
+# error.SandboxNameLength
+        
+The sandbox name "%s" should be 10 or fewer characters.
+```
+At runtime, the resulting error looks like this:
+        
+`*Error:* The sandbox name "mysandboxnameisreallylong" should be 10 or fewer characters.`
 
 # Writing Guidelines
 
-These writing guidelines ensure that the CLI messages for all commands are similar in style.
+While you're free to write your messages in any style you want, we recommend that you follow these guidelines so that your commands feel similar to the core Salesforce CLI commands.
 
 ## Commands
 
