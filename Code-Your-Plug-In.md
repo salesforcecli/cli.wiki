@@ -4,7 +4,15 @@ This section provides reference information for customizing your plugin.
 
 # Generate Stuff
 
-We provide a number of commands to generate plugins, commands, flags, and more.  See the [Get Started](Get-Started-And-Create-Your-First-Plug-In#generate-a-plug-in-and-run-the-hello-world-command) section for examples of some of them. Here's the full list:
+We provide a number of commands in the [plugin-dev](https://github.com/salesforcecli/plugin-dev) plugin to generate your own plugin, commands, flags, and more.  See the [Get Started](Get-Started-And-Create-Your-First-Plug-In#generate-a-plug-in-and-run-the-hello-world-command) section for some example. 
+
+First install the plugin:
+
+```
+sf plugins install @salesforce/plugin-dev
+```
+
+Here's the full list of commands:
 
 * `sf dev generate plugin`: Generate the files for a plugin. Includes a sample `hello world` command.
 * `sf dev generate command`: Generate the initial files for a new command. 
@@ -12,7 +20,7 @@ We provide a number of commands to generate plugins, commands, flags, and more. 
 * `sf dev generate hook`: Generate the initial files for a hook into a core Salesforce CLI command. 
 * `sf dev generate library`: Generate initial files for a library that multiple CLI commands can call. 
 
-Run the command with `--help` to see more information.
+Run a command with `--help` to see more information.
 
 # Yarn Scripts
 
