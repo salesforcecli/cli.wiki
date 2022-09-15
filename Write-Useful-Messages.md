@@ -24,7 +24,7 @@ In the Markdown file, each H1 heading is a key that’s referenced in the comman
 
 Here's an example of loading messages from the Markdown file `hello.world.md` in the awesome plugin:
 
-```Typescript
+```typescript
 import { Messages } from '@salesforce/core';
 
 Messages.importMessagesDirectory(__dirname);
@@ -38,7 +38,7 @@ const messages = Messages.load('awesome', 'hello.world', [
 ```
 The `summary`, `description`, and `examples` keys correspond to help for the command itself. Use the `Messages.getMessage()` method to reference them in your command class:
 
-```Typescript
+```typescript
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
   public static readonly examples = messages.getMessages('examples');
@@ -46,7 +46,7 @@ The `summary`, `description`, and `examples` keys correspond to help for the com
 
 The `flags.name.*` keys correspond to help for the `--name` flag. Here's how to reference them in the flag definition:
 
-```Typescript
+```typescript
   public static flags = {
     name: Flags.string({
       char: 'n',
@@ -55,35 +55,36 @@ The `flags.name.*` keys correspond to help for the `--name` flag. Here's how to 
       default: 'World',
     }),
   };
+```
 
 ## Key Names
 
-Here are the H1 key names we usually use in the core Salesforce CLI command messages, although we sometimes veer from this convention. See the [messages for `sf deploy metadata`](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for an example and the [writing guidelines] for tips about writing these messages.
+Here are the H1 key names we usually use in the core Salesforce CLI command messages, although we sometimes veer from this convention. See the [message file](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for the `sf deploy metadata` command for an example. See the [writing guidelines](Writing-Guidelines) for tips about writing these messages.
 
-    * `summary` : Required. The short sentence that’s immediately displayed when you run `--help` or `-h`. 
-    * `description` : Optional.  Longer command description displayed in the *DESCRIPTION* section.
-    * `examples` : Required.  Displayed in the *EXAMPLES* section. Each example must have a brief explanation. 
-    * `flags.<flagname>.summary` : Required. Short description that’s displayed in the top *FLAGS* sections.
-    * `flags.<flagname>.description` : Optional.  Longer flag description displayed in the *FLAG DESCRIPTIONS* section. 
-    * `error.<errorname>` : Required. The error message.  
-    * `error.<errorname>.actions` : Optional. The suggested action that the user can take to fix the problem. 
+* `summary` : Required. The short sentence that’s immediately displayed when you run `--help` or `-h`. 
+* `description` : Optional.  Longer command description displayed in the **DESCRIPTION** help section.
+* `examples` : Required.  Displayed in the **EXAMPLES** help section. Each example must have a brief explanation. 
+* `flags.<flagname>.summary` : Required. Short description that’s displayed in the top **FLAGS** help section.
+* `flags.<flagname>.description` : Optional.  Longer flag description displayed in the **FLAG DESCRIPTIONS** help section. 
+* `error.<errorname>` : Required. The error message. 
+* `error.<errorname>.actions` : Optional. The suggested action that the user can take to fix the problem. 
 
 ## Displayed Error Messages
 
 The CLI framework automatically prepends the word `Error: ` (or `Warning` or `Info`) before the text.  For example, if your Markdown file has this:
         
-```Markdown
+```markdown
 # error.SandboxNameLength
         
 The sandbox name "%s" should be 10 or fewer characters.
 ```
 At runtime, the resulting error looks like this:
         
-`*Error:* The sandbox name "mysandboxnameisreallylong" should be 10 or fewer characters.`
+`Error: The sandbox name "mysandboxnameisreallylong" should be 10 or fewer characters.`
 
 # Writing Guidelines
 
-While you're free to write your messages in any style you want, we recommend that you follow these guidelines so that your commands feel similar to the core Salesforce CLI commands.
+While you're free to write your messages in any style you want, we recommend that you follow these guidelines so that your commands feel similar to the core Salesforce CLI commands. See the [message file](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for the `sf deploy metadata` command for an example.
 
 ## Commands
 
