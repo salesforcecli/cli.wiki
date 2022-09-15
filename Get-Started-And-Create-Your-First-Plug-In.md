@@ -295,7 +295,7 @@ Let's next create a more complex command that connects to a Salesforce org and d
 
     The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.  
 
-2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--username` flag. Pretty cool, huh!
+2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--username` flag. Magic!
 
     Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove `flags.name.summary` from the `Messages.load()` method and the `name` entry in `public static flags`.  
 
