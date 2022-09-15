@@ -92,7 +92,7 @@ Use clear, concise descriptions so that users can easily understand what your co
 
 ### Summary
 
-* Summaries start with an imperative verb. 
+* Command summaries start with an imperative verb. 
     * For example, a good summary for the `sf deploy metadata` command is `Deploy metadata to an org from your local project.`
 * Summaries are mandatory for each command. 
 * The summary is the first message that displays when users run `--help` or `-h` for a specific command. The summary is also displayed as the first sentence in the *DESCRIPTION* section when using `--help`. It's also the message that’s displayed when using `--help` to list a group of commands.
@@ -138,13 +138,21 @@ Use clear, concise descriptions so that users can easily understand what the com
 
 Examples are the best way to help a user understand what a command does.  
 
-* Examples are optional, but highly encouraged. They are displayed in the *EXAMPLES* section of the `--help` output. They aren't displayed in the `-h` output.
-* For each example, provide a brief explanation. If it's helpful, also provide the context in which it runs, and the expected outcome. Don’t show the actual output, just a brief description of what it should be.
+* Examples are required. They are displayed in the **EXAMPLES** section of the `--help` output. They aren't displayed in the `-h` output.
+* For each example, provide a brief explanation. Start with an imperative and end with a colon. For example:
+    * `Deploy the source files in a directory: `
+* If required, provide the context in which the example runs, and the expected outcome. Don’t show the actual output, just a brief description of what it should be.  But be judicious and brief. 
 * If you provide multiple examples, note how they differ and when to use one over another. 
-* Don’t duplicate information in examples that’s already in your description values.
-* If necessary, provide any prerequisites to help users run their own examples. Warn users of any “gotchas” they might encounter.
-* To keep the examples operating-system agnostic, use `<%= config.bin %> <%= command.id %>` instead of `sf your-command`. The CLI converts this string to the appropriate OS prompt and command name at runtime. 
+* Don’t duplicate information in examples that’s already in your command and flag descriptions.
+* If necessary, provide any prerequisites to help users run their own examples. Warn users of any “gotchas” they might encounter. But again, be judicious and brief.
+* To keep the examples operating-system agnostic, use `<%= config.bin %> <%= command.id %>` instead of `sf your-command`. The CLI converts this string to the appropriate OS prompt and command name at runtime. See [this example](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md#examples). 
+* For correct formatting in the `--help` output, precede the explanation in the Markdown file with "-" and the example itself with two spaces.  For example:
 
+    ```markdown
+    - Deploy the source files in a directory:
+
+      <%= config.bin %> <%= command.id %>  --source-dir path/to/source
+    ```
 ## Error Messages
 
 Mistakes happen.  But on the bright side, they’re opportunities to expand our users' knowledge of the CLI by providing them an excellent error message. 
@@ -157,5 +165,3 @@ Mistakes happen.  But on the bright side, they’re opportunities to expand our 
 * Two short sentences are usually better than one long one. However, rather than first stating the problem and then the solution you can sometimes easily imply the problem in the solution. When possible, say what users can do instead of what they can’t.
 * A good error message helps users move on rather than making them feel bad.
 * Error messages use proper punctuation and capitalization and are complete sentences.
-
-
