@@ -4,7 +4,7 @@ This section provides reference information for customizing your plugin.
 
 # Generate Stuff
 
-We provide a number of commands to generate plugins, commands, flags, and more.  See the [Get Started](Get-Started-And-Create-Your-First-Plug-In) section for examples of some of them. Here's the full list:
+We provide a number of commands to generate plugins, commands, flags, and more.  See the [Get Started](Get-Started-And-Create-Your-First-Plug-In#generate-a-plug-in-and-run-the-hello-world-command) section for examples of some of them. Here's the full list:
 
 * `sf dev generate plugin`: Generate the files for a plugin. Includes a sample `hello world` command.
 * `sf dev generate command`: Generate the initial files for a new command. 
