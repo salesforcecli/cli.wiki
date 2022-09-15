@@ -2,15 +2,15 @@ _THIS DOCUMENT IS IN PROGRESS AND DEFINITELY NOT READY FOR PRIMETIME_
 
 Let’s get started right away!
 
-First set up your computer for Salesforce CLI plug-in generation, and then generate an initial sample plug-in that’s ready for your custom code. Then create a few example commands, just to see how that works, and you’ll be well on your way!
+First set up your computer for Salesforce CLI plugin generation, and then generate an initial sample plugin that’s ready for your custom code. Then create a few example commands, just to see how that works, and you’ll be well on your way!
 
 # Set Up Your Dev Environment
 
-Before you generate a new Salesforce plug-in, set up these prerequisites.
+Before you generate a new Salesforce plugin, set up these prerequisites.
 
 1. Install or update Node.js.
 
-    To build a Salesforce CLI plug-in, you need the[ latest long-term support (LTS) version of Node.js](https://nodejs.org/en/download/). If you’re new to Node.js development, we suggest that you use nvm (Node Version Manager) to install Node.js. See [this installation script](https://github.com/nvm-sh/nvm#install-script) to install or update nvm.
+    To build a Salesforce CLI plugin, you need the[ latest long-term support (LTS) version of Node.js](https://nodejs.org/en/download/). If you’re new to Node.js development, we suggest that you use nvm (Node Version Manager) to install Node.js. See [this installation script](https://github.com/nvm-sh/nvm#install-script) to install or update nvm.
 
     To check your Node.js version, run:
 
@@ -42,7 +42,7 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
     npm install -g typescript
     ```
 
-    Salesforce CLI plug-ins can use JavaScript instead of TypeScript, but the classes in the Salesforce DX core library are written in TypeScript.
+    Salesforce CLI plugins can use JavaScript instead of TypeScript, but the classes in the Salesforce DX core library are written in TypeScript.
 
 4. Install or update Salesforce CLI.
 
@@ -54,17 +54,17 @@ Before you generate a new Salesforce plug-in, set up these prerequisites.
 
 5. We recommend you use [Visual Studio Code with Salesforce Extensions](https://developer.salesforce.com/tools/vscode) as your IDE, because it includes tools for developing on the Salesforce platform.
 
-# Generate a Plug-in and Run the Hello World Command
+# Generate a Plugin and Run the Hello World Command
 
-Use the interactive plugin generator, which is itself a plug-in, to create your own Salesforce CLI  plug-in.
+Use the interactive plugin generator, which is itself a plugin, to create your own Salesforce CLI  plugin.
 
-1. Install the `plugin-dev` Salesforce CLI plug-in, which contains commands for generating plugins, commands, flags, and more:
+1. Install the `plugin-dev` Salesforce CLI plugin, which contains commands for generating plugins, commands, flags, and more:
 
     ```
     sf plugins install @salesforce/plugin-dev
     ```
 
-2. Change to the top-level directory where you want to generate your plug-in. For example:
+2. Change to the top-level directory where you want to generate your plugin. For example:
 
     ```
     cd /Users/astro/salesforce-plugins
@@ -76,17 +76,17 @@ Use the interactive plugin generator, which is itself a plug-in, to create your 
     sf dev generate plugin
     ```
 
-    You're first prompted whether you're an internal Salesforce developer; we often use this tool to create our plugins too! But you should answer `n` so you're not subject to our internal requirements. You're next prompted for information to populate your new plug-in, such as its name, description, author, and percentage of code coverage you want. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plug-in's npm package dependencies using `yarn install`.
+    You're first prompted whether you're an internal Salesforce developer; we often use this tool to create our plugins too! But you should answer `n` so you're not subject to our internal requirements. You're next prompted for information to populate your new plugin, such as its name, description, author, and percentage of code coverage you want. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plugin's npm package dependencies using `yarn install`.
 
-    When the generate command completes, the new plug-in contains an example `sf hello world` command.  See [this section](#tour-the-generated-files) for a description of some of the generated files.
+    When the generate command completes, the new plugin contains an example `sf hello world` command.  See [this section](#tour-the-generated-files) for a description of some of the generated files.
 
-4. Change to the new plug-in directory, which is the same as the name you provided.
+4. Change to the new plugin directory, which is the same as the name you provided.
 
     ```
     cd my-plugin
     ```
 
-5. To run the commands in your in-development plug-in from the top-level directory that your code lives in, precede the commands with `bin/dev`. For example, to run the sample `hello world` command:
+5. To run the commands in your in-development plugin from the top-level directory that your code lives in, precede the commands with `bin/dev`. For example, to run the sample `hello world` command:
 
     ```
     bin/dev hello world
@@ -105,20 +105,20 @@ Use the interactive plugin generator, which is itself a plug-in, to create your 
     bin/dev create webcart
     ```
 
-5. When you’re ready to test-drive your plug-in, link your in-development plug-in to Salesforce CLI. From the top-level plug-in directory, such as `my-plugin`, run this command (be sure to include the period at the end!):
+5. When you’re ready to test-drive your plugin, link your in-development plugin to Salesforce CLI. From the top-level plugin directory, such as `my-plugin`, run this command (be sure to include the period at the end!):
 
     ```
     sf plugins link .
     ```
 
-   The command installs your plug-in in Salesforce CLI by creating a symlink to your `my-plugin` directory. After you link your plug-in, you can run your commands without using `bin/dev`. For example:
+   The command installs your plugin in Salesforce CLI by creating a symlink to your `my-plugin` directory. After you link your plugin, you can run your commands without using `bin/dev`. For example:
 
     ```
     sf hello world
     sf hello world -h
     ```
 
-    The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plug-in.  It's not available when using `bin/dev`.
+    The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plugin.  It's not available when using `bin/dev`.
 
     To unlink the plugin, run:
 
@@ -126,15 +126,15 @@ Use the interactive plugin generator, which is itself a plug-in, to create your 
     sf plugins unlink .
     ```
 
-    To see which plug-ins you've installed or linked, run:
+    To see which plugins you've installed or linked, run:
 
     ```
     sf plugins --core
-    ``` 
+    ```
 
 # Tour the Generated Files
 
-The `sf` plug-In Generator creates many files, some that support the entire plug-in, some for the `hello world` command. This table describes a handful of the important ones which you can use as templates when you start coding your own commands.
+The `sf` plug-In Generator creates many files, some that support the entire plugin, some for the `hello world` command. This table describes a handful of the important ones which you can use as templates when you start coding your own commands.
 
 |**File**|**Description**|
 |----------|-----------|
@@ -158,16 +158,16 @@ Let's create a new command `sf call external service` that makes an HTTP request
     yarn add got@11.8.5
     ```
 
-    Because the new command makes HTTP requests, you need an HTTP library. While you can use any library you want, we recommend Got because it’s simple yet full featured.  
+    Because the new command makes HTTP requests, you need an HTTP library. While you can use any library you want, we recommend Got because it’s simple yet full featured.
 
-2. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial files (AKA scaffolding):
+2. In a terminal, change to the top-level directory of your plugin and run this command to generate the initial files (AKA scaffolding):
 
     ```
     sf dev generate command --name call:external:service
     ```
-    The command prompts if you want to overwrite the existing `package.json` file, enter `y` so the file is updated with information about the new command. 
+    The command prompts if you want to overwrite the existing `package.json` file, enter `y` so the file is updated with information about the new command.
 
-    The `--name` flag specifies the full colon-separated name of the command you want to create.  For example, if you want to create the command `sf do awesome stuff`, set `--name` to `do:awesome:stuff`.  
+    The `--name` flag specifies the full colon-separated name of the command you want to create.  For example, if you want to create the command `sf do awesome stuff`, set `--name` to `do:awesome:stuff`.
 
     The command generates these files, similar to the [files associated with the `hello world` command](#tour-the-generated-files):
 
@@ -175,9 +175,9 @@ Let's create a new command `sf call external service` that makes an HTTP request
     * `messages/call.external.service.md`
     * `test/command/call/external/service.nut.ts`
 
-    The Typescript files contain `import` statements for the minimum required Salesforce libraries, and scaffold some basic code. The new type names come from the value you passed to the `--name` flag.   
+    The Typescript files contain `import` statements for the minimum required Salesforce libraries, and scaffold some basic code. The new type names come from the value you passed to the `--name` flag.
 
-3. Open up `src/commands/call/external/service.ts` in your IDE. 
+3. Open up `src/commands/call/external/service.ts` in your IDE.
 
 4. Add this `import` statement to the top of the file, just below the copyright header:
 
@@ -185,7 +185,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
     import got from 'got';
     ```
 
-5. Let’s now handle the JSON returned by our new command when a user runs it with the `--json` flag, which all CLI commands have by default.   We want our command to return the JSON provided by the external service’s API.  The underlying CLI framework uses the return type of the command class’ `run` method, which in this case is `CallExternalServiceResult`. So replace the code for `CallExternalServiceResult` to reflect the service’s JSON: 
+5. Let’s now handle the JSON returned by our new command when a user runs it with the `--json` flag, which all CLI commands have by default.   We want our command to return the JSON provided by the external service’s API.  The underlying CLI framework uses the return type of the command class’ `run` method, which in this case is `CallExternalServiceResult`. So replace the code for `CallExternalServiceResult` to reflect the service’s JSON:
 
     ```ts
     export type CallExternalServiceResult = {
@@ -210,7 +210,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
     Then remove the `Flags` import from `@salesforce/sf-plugins-core` at the top of the file; the `import` statement should look like this:
     ```ts
     import { SfCommand } from '@salesforce/sf-plugins-core';
-    ```    
+    ```
     Finally, remove `flags.name.summary` from the `Messages.load` method; it should look like this:
     ```ts
     const messages = Messages.load('juliet', 'call.external.service', [
@@ -236,13 +236,13 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     In the preceding code, note that `this.log` logs the interesting fact to the terminal only if the `–json` flag is _not_ provided. In other words, the underlying CLI framework is smart enough to know whether to log non-JSON output, like strings, to the terminal.
 
-8. We're ready to test! Run the command from the command line using `bin/dev`.  
+8. We're ready to test! Run the command from the command line using `bin/dev`.
 
     ```
     bin/dev call external service
     ```
     Hopefully you’ll see an interesting fact like this:
- 
+
     `54 is the number of countries in Africa.`
 
     Let’s try the freebie flags, the ones that are magically available even though you didn't explicitly add them. First get help for the command:
@@ -257,13 +257,13 @@ Let's create a new command `sf call external service` that makes an HTTP request
     bin/dev call external service --json
     ```
 
-Good job adding a new command!  Now let’s create something more Salesforce-y. 
+Good job adding a new command!  Now let’s create something more Salesforce-y.
 
 ## Connect to a Salesforce Org
 
-Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--username`, with short name `-u`, for specifying the username of an org you’ve previously logged into (AKA authorized) with the `sf login org` command. 
+Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--username`, with short name `-u`, for specifying the username of an org you’ve previously logged into (AKA authorized) with the `sf login org` command.
 
-1. In a terminal, change to the top-level directory of your plug-in and run this command to generate the initial command files; answer `y` to overwrite the `package.json` file:
+1. In a terminal, change to the top-level directory of your plugin and run this command to generate the initial command files; answer `y` to overwrite the `package.json` file:
 
     ```
     sf dev generate command --name connect:org
@@ -285,18 +285,18 @@ Let's next create a more complex command that connects to a Salesforce org and d
     * Command to add a new flag: `connect org`
     * Type: `string`
     * Flag name: `username`
-    * Short description (summary): `Login username of the Salesforce org you want to connect to.` 
+    * Short description (summary): `Login username of the Salesforce org you want to connect to.`
     * Short name: `u`
     * Required: `Y`
     * Multiple times: `N`
 
-    The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.  
+    The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.
 
 2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--username` flag. Magic!
 
-    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove `flags.name.summary` from the `Messages.load()` method and the `name` entry in `public static flags`.  
+    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove `flags.name.summary` from the `Messages.load()` method and the `name` entry in `public static flags`.
 
-   The new flag is ready! Let's now code the command functionality. 
+   The new flag is ready! Let's now code the command functionality.
 
 4. Update your `import` statements so they import the [@salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/v3/src/exported.ts) and [jsforce](https://github.com/jsforce/jsforce) exports that you’ll use in the `run` method:
 
@@ -341,11 +341,11 @@ Let's next create a more complex command that connects to a Salesforce org and d
         return result;
       }
     ```
-    Your new command should now be ready to test! 
+    Your new command should now be ready to test!
 
 7. If you haven't already, log into your test org with the `sf login org` command.  Run `sf env list` to see the orgs you've already logged into and their associated usernames. We'll use the username to test your new command.
 
-   Having to log into an org before you work with it is standard Salesforce CLI practice. Think about `sf deploy metadata`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it. 
+   Having to log into an org before you work with it is standard Salesforce CLI practice. Think about `sf deploy metadata`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
 8. Test your new command with `bin/dev`; replace `<your-org-username>` with your full Salesforce username (not an alias):
 
@@ -366,22 +366,22 @@ Let's next create a more complex command that connects to a Salesforce org and d
       • xyz: 001B...
       • Test1: 001B...
     ```
-    
+
     Make sure that the short flag name works too!
 
     ```
     bin/dev connect org -u <your-org-username>
     ```
 
-Pretty cool, huh. 
+Pretty cool, huh.
 
 # Next Steps
 
-Congratulations!  You've successfully generated a Salesforce CLI plug-in and added a few commands.  Now it's time to customize it for your specific purpose.  Here are the next steps on this exciting journey:
+Congratulations!  You've successfully generated a Salesforce CLI plugin and added a few commands.  Now it's time to customize it for your specific purpose.  Here are the next steps on this exciting journey:
 
-* [Read more about what Salesforce CLI](Conceptual-Overview-of-Salesforce-CLI) is all about and its architecture. 
-* When you're ready, read our [design guidelines](Design-Your-Plugin) around naming, implementing interactive commands, and more. 
+* [Read more about what Salesforce CLI](Conceptual-Overview-of-Salesforce-CLI) is all about and its architecture.
+* When you're ready, read our [design guidelines](Design-Your-Plugin) around naming, implementing interactive commands, and more.
 * [Code your business logic.](Code-Your-Plug-In) This is the "real" development work to implement your new commands and flags. The section assumes that you've run through the Get Started examples and now need reference information to customize your plugin.
-    * You also want to [write useful messages](https://github.com/salesforcecli/cli/wiki/Write-Useful-Messages), such as `--help` output and errors. 
+    * You also want to [write useful messages](https://github.com/salesforcecli/cli/wiki/Write-Useful-Messages), such as `--help` output and errors.
 * [Write robust tests.](Test-Your-Plugin)
 * [Maintain your beautiful plugin.](Maintain-Your-Plugin)
