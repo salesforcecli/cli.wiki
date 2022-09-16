@@ -20,21 +20,21 @@ $Env:NODE_OPTIONS = '--inspect-brk'
 
 Now let's debug the `hello world` command that's included in the plugin generated with `sf dev generate plugin` and see how the hello message is created. 
 
-**NOTE**: We provide line numbers to help you find specific parts of the code. But the line numbers are for a freshly-generated file from `sf dev generate plugin`. If you've updated the `hello world` files since generating the plugin, then the line numbers will be different. 
+**NOTE**: We provide line numbers to help you find specific parts of the code. But the line numbers are for a _freshly-generated_ file from `sf dev generate plugin`. If you've updated the `hello world` files since generating the plugin, then the line numbers will be different. 
 
 1. In VS Code, open the top-level directory of your plugin.
 
-2. Open `src/commands/hello/world.ts` and set a breakpoint around line 40 by clicking on the editor margin or using F9 on the line:
+2. Open `src/commands/hello/world.ts` and set a breakpoint on the line with code `const time = new Date().toDateString();` (line 40, in the `run()` method) by clicking on the editor margin or using F9 on the line:
 
-<img width="879" alt="vscode-debug-step-2" src="https://user-images.githubusercontent.com/6853656/189948812-82521760-0025-4b6e-90bc-81b91facef6a.png">
+    <img width="500" alt="VS Code with breakpoint" src="https://user-images.githubusercontent.com/63259011/190721772-2d4ce039-fda1-40ed-a6c0-8bb11ce8a367.png">
 
-3. Run the `hello world` command using `bin/dev`, the process now waits for a debugger to continue the execution:
+3. In a terminal, run the `hello world` command using `bin/dev`, the process now waits for a debugger to continue the execution; be sure you've set the NODE_OPTIONS env variable as described above:
 
-```
-./bin/dev hello world
-Debugger listening on ws://127.0.0.1:9229/22bc83d3-0b97-4dbb-b228-1697d0a0878a
-For help, see: https://nodejs.org/en/docs/inspector
-```
+    ```
+    ./bin/dev hello world
+    Debugger listening on ws://127.0.0.1:9229/22bc83d3-0b97-4dbb-b228-1697d0a0878a
+    For help, see: https://nodejs.org/en/docs/inspector
+    ```
 
 4. Now attach the VS Code debugger to the CLI process from the previous step, to do that select the `Run and Debug` icon in the Activity Bar on the side of VS Code:
 
