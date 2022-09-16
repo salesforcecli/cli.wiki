@@ -18,7 +18,7 @@ For PowerShell:
 $Env:NODE_OPTIONS = '--inspect-brk'
 ```
 
-Now let's debug the `hello world` command that's included in the plugin generated with `sf dev generate plugin` and see how the hello message is created. 
+Now let's debug the `hello world` command that's included in the plugin generated with `sf dev generate plugin`. 
 
 **NOTE**: We provide line numbers to help you find specific parts of the code. But the line numbers are for a _freshly-generated_ file from `sf dev generate plugin`. If you've updated the `hello world` files since generating the plugin, then the line numbers will be different. 
 
