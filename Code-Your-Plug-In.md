@@ -81,7 +81,7 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 [@salesforce/ts-types](https://github.com/forcedotcom/ts-types)
 
 * A collection of commonly used types and type-narrowing convenience functions for writing concise type guards. 
-* See [API docs](https://forcedotcom.github.io/sfdx-dev-packages/ts-types/) for details.
+* See [API docs](https://forcedotcom.github.io/ts-types/) for details.
 
 [@salesforce/cli-plugins-testkit](https://github.com/salesforcecli/cli-plugins-testkit)
 
