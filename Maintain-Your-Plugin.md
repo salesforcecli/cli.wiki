@@ -1,5 +1,3 @@
-_THIS DOCUMENT IS IN PROGRESS AND DEFINITELY NOT READY FOR PRIMETIME_
-
 How to maintain your plugin, and even what it _means_ to maintain a plugin, is completely up to you. However, we have a few recommendations to get you started, based on what the Salesforce CLI team does. 
 
 ## Dependencies
