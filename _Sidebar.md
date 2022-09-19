@@ -24,7 +24,7 @@
   - [Use Our Linter Rules to Improve Your Code](Code-Your-Plug-In#use-our-linter-rules-to-improve-your-code)
   - [Command Properties](Code-Your-Plug-In#command-properties)
   - [Command Flags](Code-Your-Plug-In#command-flags)
-  - [Logging](Code-Your-Plug-In#logging)
+  - [Add Logging](Code-Your-Plug-In#add-logging)
 - [Debug Your Plugin](Debug-Your-Plugin)
 - [Write Useful Messages](Write-Useful-Messages)
   - [Two Flags for Different Levels of Help](Write-Useful-Messages#two-flags-for-different-levels-of-help)
