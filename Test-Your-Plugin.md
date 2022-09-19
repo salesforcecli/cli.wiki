@@ -1,5 +1,3 @@
-_THIS DOCUMENT IS IN PROGRESS AND DEFINITELY NOT READY FOR PRIMETIME_
-
 # Our Testing Philosophy
 
 We (the Salesforce CLI dev team) use two types of tests to ensure the quality of our plugins:
