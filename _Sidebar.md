@@ -1,4 +1,4 @@
-# "sf" Plugin Developer Guide
+# sf Plugin Developer Guide
 
 - [Quick Intro to Developing sf Plugins](Quick-Introduction-to-Developing-sf-Plugins)
 - [Get Started: Create Your First Plugin](Get-Started-And-Create-Your-First-Plug-In)
