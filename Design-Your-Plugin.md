@@ -2,7 +2,7 @@ Carefully design your commands and flags so your users quickly understand how th
 
 # Command Structure
 
-The [core Salesforce-provided commands](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_unified.htm) have this structure.
+The [core Salesforce-provided commands](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_unified.htm) have this structure:
 
 ```
 prompt> sf [topics] command [flags]
