@@ -1,5 +1,3 @@
-_THIS DOCUMENT IS IN PROGRESS AND DEFINITELY NOT READY FOR PRIMETIME_
-
 This section provides reference information for customizing your plugin.  
 
 # Generate Stuff
