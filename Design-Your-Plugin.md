@@ -1,4 +1,6 @@
-Carefully design your commands and flags so your users quickly understand how they work. Also take time to plan your naming strategy.  To reduce cognitive load for your users, we recommend that all plugins follow our core plugin style guidelines. That way, your users don't need to learn a new naming system each time they adopt a new plugin.
+Carefully design your commands and flags so your users quickly understand how they work. 
+
+Also take time to plan your naming strategy. To reduce cognitive load for your users, we recommend that all plugins follow our core plugin style guidelines. That way, your users don't need to learn a new naming system each time they adopt a new plugin.
 
 # Command Structure
 
@@ -60,29 +62,26 @@ We recommend using short names (single character) for any required flags to redu
 
 Use PascalCase for the permissible values of option flags. For example, these are the permissible values for the `—test-level` flag of `sf deploy metadata`:  `NoTestRun`, `RunSpecifiedTests`, `RunLocalTests`, `RunAllTestsInOrg`.
 
-Reserved flag names and short names:
-
-- `--help` and `-h`
-- `--version` and `-v`
-- `--json`
-
-The core Salesforce CLI commands uses these flag naming patterns:
+The core Salesforce CLI commands use these flag naming patterns:
 
 * ID values
   * Short name: `-i`
   * Long name: The type of ID, such as `--testrun-id`
-
 * File paths
   * Short name: `-f`
   * Long name: The type of file, such as `--csv-file` or `--definition-file`
-
 * Directory paths
   * Short name: `-d`
   * Long name: The type of directory, such as `--output-dir` or `--source-dir`
-
 * Names
   * Short name: `-n`
   * Long name: The type of name, such as `--field-name`
+
+Finally, these are reserved flag names:
+
+- `--help` and `-h`
+- `--version` and `-v`
+- `--json`
 
 # Guidelines for Implementing Interactivity
 
@@ -122,7 +121,6 @@ In addition to the specific naming guidelines for commands and flags already des
 * Be consistent.
   * Especially across commands in the same topic.
   * Use common Salesforce, software development, and CLI terms.
-
 * Be descriptive.
   - Command and flag names should provide insight on their functionality or intent.
   - Names should be expressive and identifying without being wordy.
@@ -131,7 +129,6 @@ In addition to the specific naming guidelines for commands and flags already des
     - When a term is exceptionally long or the short name is more common than the long name. 
     - The abbreviation is a common, well-known Salesforce term, such as org.
   - Consider Salesforce newbies and non-native English speakers and use simple and direct naming.
-
 * Respect the user's intuition.
 * Names should be predictable and memorable.
 * Tailor to your user and their role: Salesforce admin or developer, ISV, subscriber, or even general DevOps with no Salesforce experience.
