@@ -1,6 +1,8 @@
 Carefully design your commands and flags so your users quickly understand how they work. Also take time to plan your naming strategy.  To reduce cognitive load for your users, we recommend that all plugins follow our core plugin style guidelines. That way, your users don't need to learn a new naming system each time they adopt a new plugin.
 
-The core Salesforce-provided commands have this structure.
+# Command Structure
+
+The [core Salesforce-provided commands](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_unified.htm) have this structure.
 
 ```
 prompt> sf [topics] command [flags]
@@ -8,20 +10,31 @@ prompt> sf [topics] command [flags]
 
 For example:
 ```
-prompt> sf login  
-prompt> sf deploy metadata
+prompt> sf login    // command without a topic
+prompt> sf deploy metadata   // command within a topic
+prompt> sf generate metadata sobject   // command with both a top-level topic and subtopic
 prompt> sf deploy metadata --metadata CustomObject --metadata ApexClass --test-level RunLocalTests
 prompt> sf deploy metadata -m CustomObject -m ApexClass -l RunLocalTests 
 ```
-The second example shows both a top-level topic (`deploy``) and a subtopic (`metadata`). The last two examples above are equivalent and show how to use long and short flag names.
+The last two examples above are equivalent and show how to use long and short flag names.
 
-# Command Guidelines
+# Topic and Command Guidelines
 
 Minimize the levels of subtopic nesting. The more nesting, the more difficult it is for the user.  A good rule of thumb is that a topic or subtopic should have between 5 - 8 child subtopics or actions (combined). 
 
-## Command Naming Guidelines
+## Naming
 
-TBD
+* Topic names are singular.
+
+* Topic and command names are lowercase.
+* Topic and command names generally don’t have hyphens. Use a hyphen only if it’s a natural part of the name and not using it adds confusion.
+* The core Salesforce CLI commands typically use these standard command names where appropriate:
+    * `create`, `update`, `insert`, `upsert`, `delete`: Standard CRUD verbs
+    * `get`, `set`, `unset`: For variables (config, environment) 
+    * `describe`: Describe an object, etc. 
+    * `list`: Outputs single column of data or name/value pairs
+    * `display`:  Outputs more extensive information, such as multiple tables, long text, etc.
+    * `run, `execute`:  You _run_ tests, but _execute_ code. 
 
 # Flag Guidelines
 
@@ -35,7 +48,7 @@ And not this way:
   
 `sf deploy metadata --metadata ApexClass:MyClass,ApexClass:MyOtherClass`
 
-## Flag Naming Guidelines
+## Naming
 
 We recommend that all flag names are lower cased and use kebab-case (as opposed to camelCase or PascalCase) so that your commands are consistent with the rest of the Salesforce CLI.
 
@@ -70,7 +83,7 @@ We recommend one of the following:
 - Develop commands that are either interactive or scriptable (i.e. support `--json`) - not both. In other words, if you plan for a command to be interactive, then we suggest disabling the `--json` flag by setting `enableJsonFlag = false` on the command class.
 - If you must have a command that is both interactive and scriptable, then add flags that will supply the information that would normally be gathered by the interactive prompt. You will also need to use `this.jsonEnabled` before starting the prompt so that you don't accidentally prompt the user when they provide the `--json` flag.
 
-## Mask secrets
+## Mask Secrets
 
 If you're prompting the user for sensitive information, we strongly recommend that you use the `password` type when defining the question so that the sensitive information isn't exposed. See [inquirer](https://github.com/SBoudrias/Inquirer.js#question) for more.
 
