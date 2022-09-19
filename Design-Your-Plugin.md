@@ -1,3 +1,5 @@
+Carefully design your commands and flags so your users quickly understand how they work. Also take time to plan your naming strategy.  To reduce cognitive load for your users, we recommend that all plugins follow our core plugin style guidelines. That way, your users don't need to learn a new naming system each time they adopt a new plugin.
+
 The core Salesforce-provided commands have this structure.
 
 ```
@@ -6,19 +8,32 @@ prompt> sf [topics] command [flags]
 
 For example:
 ```
-prompt> sf login
+prompt> sf login  
 prompt> sf deploy metadata
-prompt> sf env create scratch --edition=developer --alias my-scratch-org
+prompt> sf deploy metadata --metadata CustomObject --metadata ApexClass --test-level RunLocalTests
+prompt> sf deploy metadata -m CustomObject -m ApexClass -l RunLocalTests 
 ```
+The second example shows both a top-level topic (`deploy``) and a subtopic (`metadata`). The last two examples above are equivalent and show how to use long and short flag names.
+
+# Command Guidelines
+
+Minimize the levels of subtopic nesting. The more nesting, the more difficult it is for the user.  A good rule of thumb is that a topic or subtopic should have between 5 - 8 child subtopics or actions (combined). 
+
+## Command Naming Guidelines
+
+TBD
 
 # Flag Guidelines
 
-We highly discourage flags that branch the behavior of the command based on a value. For simplicity and ease of use, every command should perform one distinct task. The command’s flags can modify how that task executes, but the flags shouldn’t change the command’s fundamental nature.
+We highly discourage flags that branch the behavior of the command based on a value. For simplicity and ease of use, every command should perform one distinct task. The command's flags can modify how that task executes, but the flags shouldn't change the command's fundamental nature.
 
-When creating a flag that accepts multiple values, design the flag so that users specify it multiple times rather than once with a comma-separated list of the values. For example, --metadata accepts multiple values. Users run the command this way:
-  * `sf deploy metadata --metadata ApexClass:MyClass --metadata ApexClass:MyOtherClass`
-  * And not this way:
-  * `sf deploy metadata --metadata ApexClass:MyClass,ApexClass:MyOtherClass`
+When creating a flag that accepts multiple values, design the flag so that users specify it multiple times rather than once with a comma-separated list of the values. For example, `--metadata` accepts multiple values and users run the command this way:
+
+`sf deploy metadata --metadata ApexClass:MyClass --metadata ApexClass:MyOtherClass`
+  
+And not this way:
+  
+`sf deploy metadata --metadata ApexClass:MyClass,ApexClass:MyOtherClass`
 
 ## Flag Naming Guidelines
 
@@ -65,14 +80,9 @@ In the Salesforce CLI we generally avoid the usage of positional arguments and i
 
 You, however, are free to use arguments if they suit your needs. Our only recommendation is that you avoid using too many arguments in a single command since it can become burdensome on the user to provide the arguments in the right order.
 
-# Naming Guidelines
+# General Naming Guidelines
 
-As you design and implement your plug-in, take some time to plan your naming strategy. 
-
-
-## General Naming Guidelines
-
-The core Salesforce CLI commands follow these general naming guidelines.  
+In addition to the specific naming guidelines for commands and flags already described, core Salesforce CLI commands follow these general naming guidelines.  
 
 * Be consistent.
   * Especially across commands in the same topic.
