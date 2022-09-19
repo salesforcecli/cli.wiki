@@ -1,7 +1,3 @@
-# General Naming Guidelines
-
-As you design and implement your plug-in, take some time to plan your naming strategy. 
-
 The core Salesforce-provided commands have this structure.
 
 ```
@@ -14,26 +10,6 @@ prompt> sf login
 prompt> sf deploy metadata
 prompt> sf env create scratch --edition=developer --alias my-scratch-org
 ```
-
-The core Salesforce CLI commands follow these general naming guidelines.  
-
-## Be consistent.
-Especially across commands in the same topic.
-Use common Salesforce, software development, and CLI terms.
-
-## Be descriptive.
-- Command and flag names should provide insight on their functionality or intent.
-- Names should be expressive and identifying without being wordy.
-- Avoid names that are unique, terse, slang, clever, or “cute”.
-- Abbreviate only when necessary, such as:
-  - When a term is exceptionally long or the short name is more common than the long name. 
-  - The abbreviation is a common, well-known Salesforce term, such as org.
-- Consider Salesforce newbies and non-native English speakers and use simple and direct naming.
-
-## Respect the user's intuition.
-
-Names should be predictable and memorable.
-Tailor to your user and their role: Salesforce admin or developer, ISV, subscriber, or even general DevOps with no Salesforce experience.
 
 # Flag Guidelines
 
@@ -52,12 +28,6 @@ Reserved flag names and short names:
 - `--help` and `-h`
 - `--version` and `-v`
 - `--json`
-
-# Argument Guidelines
-
-In the Salesforce CLI we generally avoid the usage of positional arguments and instead opt for flags which are more specific and don't depend on the user providing them in the right order.
-
-You, however, are free to use arguments if they suit your needs. Our only recommendation is that you avoid using too many arguments in a single command since it can become burdensome on the user to provide the arguments in the right order.
 
 # Guidelines for Implementing Interactivity
 
@@ -84,5 +54,37 @@ We recommend one of the following:
 ## Mask secrets
 
 If you're prompting the user for sensitive information, we strongly recommend that you use the `password` type when defining the question so that the sensitive information isn't exposed. See [inquirer](https://github.com/SBoudrias/Inquirer.js#question) for more.
+
+# Argument Guidelines
+
+In the Salesforce CLI we generally avoid the usage of positional arguments and instead opt for flags which are more specific and don't depend on the user providing them in the right order.
+
+You, however, are free to use arguments if they suit your needs. Our only recommendation is that you avoid using too many arguments in a single command since it can become burdensome on the user to provide the arguments in the right order.
+
+# Naming Guidelines
+
+As you design and implement your plug-in, take some time to plan your naming strategy. 
+
+
+## General Naming Guidelines
+
+The core Salesforce CLI commands follow these general naming guidelines.  
+
+* Be consistent.
+  * Especially across commands in the same topic.
+  * Use common Salesforce, software development, and CLI terms.
+
+* Be descriptive.
+  - Command and flag names should provide insight on their functionality or intent.
+  - Names should be expressive and identifying without being wordy.
+  - Avoid names that are unique, terse, slang, clever, or “cute”.
+  - Abbreviate only when necessary, such as:
+    - When a term is exceptionally long or the short name is more common than the long name. 
+    - The abbreviation is a common, well-known Salesforce term, such as org.
+  - Consider Salesforce newbies and non-native English speakers and use simple and direct naming.
+
+* Respect the user's intuition.
+* Names should be predictable and memorable.
+* Tailor to your user and their role: Salesforce admin or developer, ISV, subscriber, or even general DevOps with no Salesforce experience.
 
 
