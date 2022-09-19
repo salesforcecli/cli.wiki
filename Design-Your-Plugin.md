@@ -20,9 +20,14 @@ When creating a flag that accepts multiple values, design the flag so that users
   * And not this way:
   * `sf deploy metadata --metadata ApexClass:MyClass,ApexClass:MyOtherClass`
 
-As far as naming is concerned, we recommend that all flag names are lower cased and use kebab-case (as opposed to camelCase or PascalCase) so that your commands are consistent with the rest of the Salesforce CLI.
+## Flag Naming Guidelines
+
+We recommend that all flag names are lower cased and use kebab-case (as opposed to camelCase or PascalCase) so that your commands are consistent with the rest of the Salesforce CLI.
 
 We recommend using short names for any required flags to reduce the amount of typing the user has to do. Generally speaking, the short name should be the first letter of the flag name or the most dominant consonant in the name, e.g. `-i` for `--id` and `-c` for `--ignore-conflicts`.
+
+Use PascalCase for the permissible values of option flags. For example, these are the permissible values for the `—test-level` flag of `sf deploy metadata`:  `NoTestRun`, `RunSpecifiedTests`, `RunLocalTests`, `RunAllTestsInOrg`.
+
 
 Reserved flag names and short names:
 - `--help` and `-h`
