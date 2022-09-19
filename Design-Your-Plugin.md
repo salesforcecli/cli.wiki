@@ -20,7 +20,7 @@ The last two examples above are equivalent and show how to use long and short fl
 
 # Topic and Command Guidelines
 
-Minimize the levels of subtopic nesting. The more nesting, the more difficult it is for the user.  A good rule of thumb is that a topic or subtopic should have between 5 - 8 child subtopics or actions (combined). 
+Minimize the levels of subtopic nesting. The more nesting, the more difficult it is for the user.  A good rule of thumb is that a topic or subtopic should have between 5 - 8 child subtopics or commands (combined). 
 
 ## Topic and Command Naming
 
