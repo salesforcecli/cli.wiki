@@ -22,6 +22,8 @@ Message files use Markdown format and end in .`md`. Name your file to reflect th
 
 In the Markdown file, each H1 heading is a key that’s referenced in the command's code. The text after the H1 heading is displayed in the `--help` output. 
 
+## How to Load Messages
+
 Here's an example of loading messages from the Markdown file `hello.world.md` in the awesome plugin:
 
 ```typescript
@@ -59,7 +61,7 @@ The `flags.name.*` keys correspond to help for the `--name` flag. Here's how to 
 
 ## Key Names
 
-Here are the H1 key names we usually use in the core Salesforce CLI command messages, although we sometimes veer from this convention. See the [message file](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for the `sf deploy metadata` command for an example. See the [writing guidelines](Writing-Guidelines) for tips about writing these messages.
+Here are the H1 key names we typically use in the core Salesforce CLI command message Markdown files. See the [message file](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for the `sf deploy metadata` command for an example. See the [writing guidelines](Writing-Guidelines) for tips about writing these messages.
 
 * `summary` : Required. The short sentence that’s immediately displayed when you run `--help` or `-h`. 
 * `description` : Optional.  Longer command description displayed in the **DESCRIPTION** help section.
