@@ -12,7 +12,7 @@ It’s never too early to start thinking about the messages you display for your
 Because the full help for `sf` commands can be long, we provide two flags to control how much of the content is displayed:
 
 * `--help`: Displays all the content.   
-* `-h` :  Displays a short form of the content  Output includes just the command summary, and the USAGE and FLAGS sections.  It doesn’t include the long command description, examples, and long flag descriptions.
+* `-h` :  Displays a short form of the content. Output includes the command summary and the USAGE and FLAGS sections.  It doesn’t include the long command description, examples, and long flag descriptions.
 
 # Implementation Guidelines
 
