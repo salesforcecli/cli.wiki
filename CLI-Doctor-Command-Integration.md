@@ -1,0 +1,32 @@
+_***** THIS TOPIC IS IN PROGRESS *****_
+
+## Doctor Command
+The sfdx and sf CLI's have a doctor command (E.g., `sfdx doctor --help`) for customers to run when they are having CLI problems.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems with plugin specific diagnostic tests.
+
+## How to Integrate
+For a plugin to run diagnostic tests when the doctor command runs:
+
+1. Define a hook in package.json oclif section in the following pattern: "sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"
+  E.g.,
+  "hooks": {
+    "sf-doctor-@salesforce/plugin-source": "./lib/hooks/diagnostics"
+  }
+2. If you use TypeScript in your plugin, add a dev dependency in package.json for @salesforce/plugin-info for the SfDoctor type
+  "@salesforce/plugin-info": "^2.2.1",
+3. In the hook handler, define and export a hook function that will run when the doctor command is executed.
+  E.g.,
+  // import the SfDoctor interface from plugin-info for TypeScript
+  import { SfDoctor } from '@salesforce/plugin-info';
+
+  // For TypeScript plugins, define the shape of the hook function
+  type HookFunction = (options: { doctor: SfDoctor }) => Promise<[void]>;
+
+  // export the function
+  export const hook: HookFunction = async (options) => {
+    return Promise.all([test1(options.doctor)]);
+  };
+  
+4. The hook function should return the result of `Promise.all([test1(), test2()]);` so that all diagnostic tests in the plugin are executed.
+5. Diagnostic tests can add JSON data to the doctor diagnostics report that was used by the tests using `doctor.addPluginData()`
+6. Each diagnostic test can add the test name and status to the doctor using the global singleton Lifecycle class. E.g., `Lifecycle.getInstance().emit('Doctor:diagnostic', { testName, status });`. The name of the event must be, "Doctor:diagnostic" and the payload must have the shape, { testName: string, status: string } where status is one of 'pass' | 'fail' | 'warn' | 'unknown'
+7. Suggestions based on test results can also be added to the doctor using `doctor.addSuggestion()`
