@@ -7,14 +7,15 @@ The Salesforce CLI has a doctor command (`sf doctor --help`) for customers to ru
 For a plugin to run diagnostic tests when the doctor command runs:
 
 1. Define a hook in package.json oclif section in the following pattern:
+
 `"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
 
   E.g.,
-```json
+  ```json
   "hooks": {
     "sf-doctor-@salesforce/plugin-source": "./lib/hooks/diagnostics"
   }
-```
+  ```
 2. If you use TypeScript in your plugin, add a dev dependency in package.json for @salesforce/plugin-info for the SfDoctor type
   "@salesforce/plugin-info": "^2.2.1",
 3. In the hook handler, define and export a hook function that will run when the doctor command is executed.
