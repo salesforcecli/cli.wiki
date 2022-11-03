@@ -4,7 +4,7 @@ _***** THIS TOPIC IS IN PROGRESS *****_
 The Salesforce CLI has a doctor command (`sf doctor --help`) for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems with plugin specific diagnostic tests.
 
 ## How to Integrate
-For a plugin to run diagnostic tests when the doctor command runs follow these steps.  For a real example reference the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts).  Reference the Doctor API [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
+For a plugin to run diagnostic tests when the doctor command runs follow these steps.  For a real example reference the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts).  Reference the Doctor source code [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
 
 1. Define a hook in your plugin's package.json oclif section in the following pattern where "plugin-name" is the name property in your package.json file:
 
@@ -51,4 +51,5 @@ E.g.,
   Lifecycle.getInstance().emit('Doctor:diagnostic', { testName, status });
 ```
 The name of the event must be, "Doctor:diagnostic" and the payload must have the shape, `{ testName: string, status: string }` where status is one of `'pass' | 'fail' | 'warn' | 'unknown'`
+
 7. Suggestions based on test results can also be added to the doctor using `doctor.addSuggestion()`
