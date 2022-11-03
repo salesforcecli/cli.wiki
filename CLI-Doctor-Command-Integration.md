@@ -1,16 +1,17 @@
 _***** THIS TOPIC IS IN PROGRESS *****_
 
 ## Doctor Command
-The sfdx and sf CLI's have a doctor command (E.g., `sfdx doctor --help`) for customers to run when they are having CLI problems.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems with plugin specific diagnostic tests.
+The Salesforce CLI has a doctor command (`sf doctor --help`) for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems with plugin specific diagnostic tests.
 
 ## How to Integrate
 For a plugin to run diagnostic tests when the doctor command runs:
 
-1. Define a hook in package.json oclif section in the following pattern: "sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"
+1. Define a hook in package.json oclif section in the following pattern: `"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
   E.g.,
+  ```
   "hooks": {
     "sf-doctor-@salesforce/plugin-source": "./lib/hooks/diagnostics"
-  }
+  }```
 2. If you use TypeScript in your plugin, add a dev dependency in package.json for @salesforce/plugin-info for the SfDoctor type
   "@salesforce/plugin-info": "^2.2.1",
 3. In the hook handler, define and export a hook function that will run when the doctor command is executed.
