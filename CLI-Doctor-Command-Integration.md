@@ -4,7 +4,7 @@ _***** THIS TOPIC IS IN PROGRESS *****_
 The Salesforce CLI has a doctor command (`sf doctor --help`) for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems with plugin specific diagnostic tests.
 
 ## How to Integrate
-For a plugin to run diagnostic tests when the doctor command runs:
+For a plugin to run diagnostic tests when the doctor command runs follow these steps.  For a real example reference the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts). 
 
 1. Define a hook in your plugin's package.json oclif section in the following pattern where "plugin-name" is the name in your package.json file:
 
@@ -18,7 +18,7 @@ For a plugin to run diagnostic tests when the doctor command runs:
     }
   }
   ```
-2. If your plugin is written in TypeScript you will want to add a dev dependency in package.json for `@salesforce/plugin-info` for the SfDoctor type.
+2. If your plugin is written in TypeScript you will want to add a dev dependency in package.json for `@salesforce/plugin-info` for the SfDoctor type.  You'll want to use the latest version of the info plugin.
 
   E.g.,
   ```json
@@ -27,8 +27,10 @@ For a plugin to run diagnostic tests when the doctor command runs:
   }
   ```
 3. In the hook handler, define and export a hook function that will run when the doctor command is executed.
+
   E.g.,
-  // import the SfDoctor interface from plugin-info for TypeScript
+  ```TypeScript
+  // For TypeScript plugins, import the SfDoctor interface from plugin-info
   import { SfDoctor } from '@salesforce/plugin-info';
 
   // For TypeScript plugins, define the shape of the hook function
@@ -38,6 +40,7 @@ For a plugin to run diagnostic tests when the doctor command runs:
   export const hook: HookFunction = async (options) => {
     return Promise.all([test1(options.doctor)]);
   };
+  ```
   
 4. The hook function should return the result of `Promise.all([test1(), test2()]);` so that all diagnostic tests in the plugin are executed.
 5. Diagnostic tests can add JSON data to the doctor diagnostics report that was used by the tests using `doctor.addPluginData()`
