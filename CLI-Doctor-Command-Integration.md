@@ -53,3 +53,6 @@ E.g.,
 The name of the event must be, "Doctor:diagnostic" and the payload must have the shape, `{ testName: string, status: string }` where status is one of `'pass' | 'fail' | 'warn' | 'unknown'`
 
 7. Suggestions based on test results can also be added to the doctor using `doctor.addSuggestion()`
+
+## Why Write Plugin-specific Diagnostic Tests
+The simple reason is to decrease the number of frustrated experiences your plugin customers have.  Frustrated customers tend to require more information from plugin authors to be more successful, or they may stop using the plugin commands altogether.  To proactively assist customers with your plugin you can use doctor diagnostic tests to inspect CLI and plugin configuration to suggest actions they could take to have a better experience.  This isn't a replacement for good command error handling, but rather a way to educate and clarify usage within a complex system.  It's even possible to write a diagnostic test that only executes when the doctor command is run with a certain command.  E.g., `sf doctor --command="force:source:deploy -m ApexClass --apiversion=55.0"`.  The test could provide suggestions specific to that command.
