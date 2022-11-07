@@ -1,7 +1,6 @@
 _***** THIS TOPIC IS IN PROGRESS *****_
 
-## Doctor Command
-The Salesforce CLI has a doctor command (`sf doctor --help`) for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems using plugin specific diagnostic tests.
+Salesforce CLI includes the `doctor` command for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems using plugin specific diagnostic tests.
 
 ## How to Integrate
 For a plugin to run diagnostic tests when the doctor command runs follow these steps.  For a real example reference the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts).  Reference the Doctor source code [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
