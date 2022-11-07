@@ -2,37 +2,39 @@ _***** THIS TOPIC IS IN PROGRESS *****_
 
 Salesforce CLI includes the `doctor` command for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems using plugin specific diagnostic tests.
 
-## How to Integrate
-For a plugin to run diagnostic tests when the doctor command runs follow these steps.  For a real example reference the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts).  Reference the Doctor source code [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
+## How to Integrate Your Plugin Into the Doctor
+This section describes how to update your plugin with diagnostic tests that run when a user runs the `doctor` command. 
 
-1. Define a hook in your plugin's package.json oclif section in the following pattern where "plugin-name" is the name property in your package.json file:
+See the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts) for a real-life example. The source code for the `doctor` command is [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
 
-`"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
+1. Define a hook in the `oclif` section of your plugin's `package.json` with the following pattern, where `<plugin-name>` is the `name` property in your `package.json` file:
 
-  E.g.,
-  ```json
-  "oclif": {
-    "hooks": {
-      "sf-doctor-@salesforce/plugin-source": "./lib/hooks/diagnostics"
+    `"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
+
+    For example, this is how the hook is defined in `plugin-source`; the Typescript source file for the hook handler is `diagnostics.ts`:
+
+    ```json
+    "oclif": {
+      "hooks": {
+        "sf-doctor-@salesforce/plugin-source": "./lib/hooks/diagnostics"
+      }
     }
-  }
-  ```
-2. If your plugin is written in TypeScript you will want to add a dev dependency in package.json for `@salesforce/plugin-info` for the SfDoctor type.  You'll want to use the latest version of the info plugin.
+    ```
+2. If your plugin is written in TypeScript, add a `devDependencies` in `package.json` to `@salesforce/plugin-info`, which contains the required `SfDoctor` type.  Use the latest version of `plugin-info`. For example:
+ 
+    ```json
+    "devDependencies": {
+      "@salesforce/plugin-info": "^2.2.1"
+    }
+    ```
+3. In the hook handler source file, define and export a hook function that runs when the `doctor` command is executed.  Here's a basic Typescript example:
 
-  E.g.,
-  ```json
-  "devDependencies": {
-    "@salesforce/plugin-info": "^2.2.1"
-  }
-  ```
-3. In the hook handler, define and export a hook function that will run when the doctor command is executed.
-
-  E.g.,
   ```TypeScript
-  // For TypeScript plugins, import the SfDoctor interface from plugin-info
+  // Import the SfDoctor interface from plugin-info and Lifecycle interface from  @salesforce/core
   import { SfDoctor } from '@salesforce/plugin-info';
+  import { Lifecycle } from '@salesforce/core';
 
-  // For TypeScript plugins, define the shape of the hook function
+  // Define the shape of the hook function
   type HookFunction = (options: { doctor: SfDoctor }) => Promise<[void]>;
 
   // export the function
