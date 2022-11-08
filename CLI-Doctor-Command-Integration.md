@@ -24,7 +24,7 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
 
     `"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
 
-    For example, this is how the hook is defined in `plugin-source`; the Typescript source file for the hook handler is `diagnostics.ts`:
+    For example, this is how the hook is defined in `plugin-source`; the Typescript source file and directory for the hook handler is `src/hooks/diagnostics.ts`:
 
     ```json
     "oclif": {
@@ -33,14 +33,14 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
       }
     }
     ```
-2. If your plugin is written in TypeScript, add a `devDependencies` in `package.json` to `@salesforce/plugin-info`, which contains the required `SfDoctor` type.  Use the latest version of `plugin-info`. For example:
+2. If your plugin is written in TypeScript, add a `devDependencies` entry in `package.json` that points to `@salesforce/plugin-info`, which contains the required `SfDoctor` type.  Use the latest version of [`plugin-info`](https://github.com/salesforcecli/plugin-info/releases). For example:
  
     ```json
     "devDependencies": {
-      "@salesforce/plugin-info": "^2.2.1"
+      "@salesforce/plugin-info": "^2.2.7"
     }
     ```
-3. In the hook handler source file, define and export a `hook` function that runs when the `doctor` command is executed.  Here's a basic Typescript example:
+3. In the hook handler source file (`src/hooks/diagnostics.ts` in our example), define and export a `hook` function that runs when the `doctor` command is executed.  Here's a basic Typescript example that includes a single test called `test1`:
 
     ```TypeScript
     // Import the SfDoctor interface from plugin-info and Lifecycle class from  @salesforce/core
@@ -61,7 +61,7 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
     ```
   
 4. Code the `hook` function to return the result of all your plugin's diagnostic tests using `Promise.all([test1(), test2(), test3()]);`.  
-5. Use `doctor.addPluginData()` in your diagnostic tests to add JSON data to the `doctor` diagnostics report.  This JSON data appears in the  `pluginSpecificData` section of the JSON report.  For example, this code in the hook handler:
+5. Use `doctor.addPluginData()` in your diagnostic tests to add JSON data to the full `doctor` diagnostics report.  This JSON data appears in the  `pluginSpecificData` section of the JSON report.  For example, this code in the hook handler:
 
     ```Typescript
     const pluginName = 'my-plugin';
@@ -94,9 +94,9 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
       Lifecycle.getInstance().emit('Doctor:diagnostic', { testName, status });
     ```
 
-    You must name the event `Doctor:diagnostic` and the payload must have the shape, `{ testName: string, status: string }` where `status` is one of `'pass' | 'fail' | 'warn' | 'unknown'`
+    You must name the event `Doctor:diagnostic` and the payload must have this shape: `{ testName: string, status: string }`, where `status` is one of `'pass' | 'fail' | 'warn' | 'unknown'`
 
-7. Add suggestions based on the diagnostic test results to the `doctor` output  with `doctor.addSuggestion()`.
+7. Use the `doctor.addSuggestion()` method to add suggestions based on the diagnostic test results to the bottom part of the `doctor` output. 
 
 8. Diagnostic tests can reference the command run by the `doctor` and all generated command output from the `doctor` diagnostics. This example comes from the diagnostic tests in `@salesforce/plugin-source`:
 
