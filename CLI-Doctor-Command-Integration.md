@@ -1,9 +1,22 @@
 _***** THIS TOPIC IS IN PROGRESS *****_
 
-Salesforce CLI includes the `doctor` command for customers to run when they are having issues with the CLI.  The command inspects the CLI installation and environment, runs diagnostic tests, provides suggestions, and writes all data to diagnostic files.  Plugins can choose to integrate with this command to assist their users troubleshoot problems using plugin specific diagnostic tests.
+Salesforce CLI includes the `doctor` command that you can run when you're having issues with the CLI.  The command inspects your CLI installation and environment, runs diagnostic tests, provides suggestions, and writes the data to a local diagnostic file. To help your users troubleshoot problems with your plugin, you can integrate it into the `doctor` command so it runs your custom diagnostic tests. 
+
+## Why Write Plugin-Specific Diagnostic Tests
+
+The main reason is to provide your users a quick and potential fix to an issue, and thus provide a better experience. Because you have a deep understanding of your plugin, you can likely predict potential problems your customers might run into. With the diagnostic tests, you can inspect their CLI and plugin configuration and suggest immediate actions if your users run into these predicted issues. If the suggestions don't fix the problem, the `doctor` neatly gathers the required information that users attach to [GitHub issues](https://github.com/forcedotcom/cli/issues) or provide to Salesforce Customer Support.
+
+Writing diagnostic tests isn't a replacement for good command error handling, but rather a way to educate and clarify command usage within a complex system.
+
+Examples of diagnostic tests include checking for:
+
+* An environment variable that changes the behavior of your plugin or a library that your plugin uses.
+* A setting within a project that changes plugin behavior.
+* Required dependencies (outside of NPM) that are missing or out of date.
+* A system that is required by your plugin that is unavailable.
+* Anything that your customers regularly need clarification on that can't be handled directly in the commands.
 
 ## How to Integrate Your Plugin Into the Doctor
-This section describes how to update your plugin with diagnostic tests that run when a user runs the `doctor` command. 
 
 See the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts) for a real-life example. The source code for the `doctor` command is [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
 
@@ -101,13 +114,3 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
         // Get the log file path, read it, look for specific output, add suggestions.
       }
     ```
-
-## Why Write Plugin-specific Diagnostic Tests
-The simple reason is to decrease the number of frustrated experiences your plugin customers have.  Frustrated customers tend to require more information from plugin authors to be more successful, or they may stop using the plugin commands altogether.  To proactively assist customers with your plugin you can use doctor diagnostic tests to inspect CLI and plugin configuration to suggest actions they could take to have a better experience.  This isn't a replacement for good command error handling, but rather a way to educate and clarify command usage within a complex system.
-
-### Examples
-* An environment variable that changes plugin behavior or a library that your plugin uses.
-* A setting within a project that changes plugin behavior.
-* Dependencies outside of NPM required by your plugin that are missing or out of date.
-* A system that is required by your plugin that is unavailable.
-* Anything that your customers regularly need clarification on that cannot be handled directly in commands.
