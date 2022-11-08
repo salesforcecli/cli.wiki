@@ -42,7 +42,7 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
 
     `"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
 
-    For example, this is how the hook is defined in `plugin-source`; the Typescript source file and directory for the hook handler is `src/hooks/diagnostics.ts`:
+    For example, this is how the hook is defined in [`plugin-source`](https://github.com/salesforcecli/plugin-source/blob/main/package.json); the Typescript source file and directory for the hook handler is `src/hooks/diagnostics.ts`:
 
     ```json
     "oclif": {
