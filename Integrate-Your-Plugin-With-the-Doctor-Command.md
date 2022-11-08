@@ -1,5 +1,3 @@
-_***** THIS TOPIC IS IN PROGRESS *****_
-
 Salesforce CLI includes the `doctor` command that you can run when you're having issues with the CLI.  The command inspects your CLI installation and environment, runs diagnostic tests, provides suggestions, and writes the data to a local diagnostic file. 
 
 To help your users troubleshoot problems with your plugin, you can integrate it into the `doctor` command so it runs your custom diagnostic tests and outputs information in both the **Running all diagnostics** and **Suggestions** sections and the JSON results file:
