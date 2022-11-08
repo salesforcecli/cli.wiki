@@ -1,6 +1,24 @@
 _***** THIS TOPIC IS IN PROGRESS *****_
 
-Salesforce CLI includes the `doctor` command that you can run when you're having issues with the CLI.  The command inspects your CLI installation and environment, runs diagnostic tests, provides suggestions, and writes the data to a local diagnostic file. To help your users troubleshoot problems with your plugin, you can integrate it into the `doctor` command so it runs your custom diagnostic tests. 
+Salesforce CLI includes the `doctor` command that you can run when you're having issues with the CLI.  The command inspects your CLI installation and environment, runs diagnostic tests, provides suggestions, and writes the data to a local diagnostic file. 
+
+To help your users troubleshoot problems with your plugin, you can integrate it into the `doctor` command so it runs your custom diagnostic tests and outputs information in both the **Running all diagnostics** and **Suggestions** sections and the JSON results file:
+
+```bash
+$ sf doctor
+=== Running all diagnostics
+
+pass - salesforcedx plugin not installed
+pass - no linked plugins
+pass - using latest or latest-rc CLI version
+
+Wrote doctor diagnosis to: /sfdx/1667932766667-diagnosis.json
+
+=== Suggestions
+
+  * Check https://github.com/forcedotcom/cli/issues for CLI issues posted by the community.
+  * Check http://status.salesforce.com for general Salesforce availability and performance.
+```
 
 ## Why Write Plugin-Specific Diagnostic Tests
 
