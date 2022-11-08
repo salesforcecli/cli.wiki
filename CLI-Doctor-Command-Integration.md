@@ -40,7 +40,7 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
       "@salesforce/plugin-info": "^2.2.7"
     }
     ```
-3. In the hook handler source file (`src/hooks/diagnostics.ts` in our example), define and export a `hook` function that runs when the `doctor` command is executed.  Here's a basic Typescript example that includes a single test called `test1`:
+3. In the hook handler source file (`src/hooks/diagnostics.ts` in our example), define and export a `hook` function that runs when the `doctor` command is executed.  Here's a basic Typescript example that includes one diagnostic test called `test1`:
 
     ```TypeScript
     // Import the SfDoctor interface from plugin-info and Lifecycle class from  @salesforce/core
@@ -96,7 +96,11 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
 
     You must name the event `Doctor:diagnostic` and the payload must have this shape: `{ testName: string, status: string }`, where `status` is one of `'pass' | 'fail' | 'warn' | 'unknown'`
 
-7. Use the `doctor.addSuggestion()` method to add suggestions based on the diagnostic test results to the bottom part of the `doctor` output. 
+7. Use the `doctor.addSuggestion()` method in your diagnostic tests to add suggestions, based on the test results, to the bottom part of the `doctor` output. For example:
+
+    ```Typescript
+    doctor.addSuggestion('The environment variable ENV_VARIABLE is set, which can affect the behavior of the XX commands. Are you sure you want to set this env variable?');
+    ```
 
 8. Diagnostic tests can reference the command run by the `doctor` and all generated command output from the `doctor` diagnostics. This example comes from the diagnostic tests in `@salesforce/plugin-source`:
 
