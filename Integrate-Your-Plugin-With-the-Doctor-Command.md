@@ -1,4 +1,4 @@
-Salesforce CLI includes the `doctor` command that you can run when you're having issues with the CLI.  The command inspects your CLI installation and environment, runs diagnostic tests, provides suggestions, and writes the data to a local diagnostic file. 
+Salesforce CLI includes the `doctor` command that you can run when you're having issues with the CLI. The command inspects your CLI installation and environment, runs diagnostic tests, provides suggestions, and writes the data to a local diagnostic file. 
 
 To help your users troubleshoot problems with your plugin, you can integrate it into the `doctor` command so it runs your custom diagnostic tests. You can add custom information to both the **Running all diagnostics** and **Suggestions** sections and to the JSON results file. For example:
 
@@ -20,9 +20,9 @@ Wrote doctor diagnosis to: /sfdx/1667932766667-diagnosis.json
   * YOUR CUSTOM SUGGESTION HERE
 ```
 
-## Why Write Plugin-Specific Diagnostic Tests
+## Why Write Plugin-Specific Diagnostic Tests?
 
-The main reason is to provide your users a quick and potential fix to an issue, and thus provide a better experience. Because you have a deep understanding of your plugin, you can likely predict potential problems your customers might run into. With the diagnostic tests, you can inspect their CLI and plugin configuration and suggest immediate actions if your users run into these predicted issues. If the suggestions don't fix the problem, the `doctor` neatly gathers the required information that users attach to [GitHub issues](https://github.com/forcedotcom/cli/issues) or provide to Salesforce Customer Support.
+The main reason is to provide your users a quick and potential fix to an issue, and thus provide a better experience. Because you have a deep understanding of your plugin, you can likely predict potential problems your customers will run into. With the diagnostic tests, you can inspect their CLI and plugin configuration and suggest immediate actions if your users run into these predicted issues. If the suggestions don't fix the problem, the `doctor` neatly gathers the required information that users attach to [GitHub issues](https://github.com/forcedotcom/cli/issues) or provide to Salesforce Customer Support.
 
 Writing diagnostic tests isn't a replacement for good command error handling, but rather a way to educate and clarify command usage within a complex system.
 
@@ -51,14 +51,14 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
       }
     }
     ```
-2. If your plugin is written in TypeScript, add a `devDependencies` entry in `package.json` that points to `@salesforce/plugin-info`, which contains the required `SfDoctor` type.  Use the latest version of [`plugin-info`](https://github.com/salesforcecli/plugin-info/releases). For example:
+2. If your plugin is written in TypeScript, add a `devDependencies` entry in `package.json` that points to `@salesforce/plugin-info`, which contains the required `SfDoctor` type. Use the latest version of [`plugin-info`](https://github.com/salesforcecli/plugin-info/releases). For example:
  
     ```json
     "devDependencies": {
       "@salesforce/plugin-info": "^2.2.7"
     }
     ```
-3. In the hook handler source file (`src/hooks/diagnostics.ts` in our example), define and export a `hook` function that runs when the `doctor` command is executed.  Here's a basic Typescript example that includes one diagnostic test called `test1`:
+3. In the hook handler source file (`src/hooks/diagnostics.ts` in our example), define and export a `hook` function that runs when the `doctor` command is executed. Here's a basic Typescript example that includes one diagnostic test called `test1`:
 
     ```TypeScript
     // Import the SfDoctor interface from plugin-info and Lifecycle class from  @salesforce/core
@@ -79,7 +79,7 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
     ```
   
 4. Code the `hook` function to return the result of all your plugin's diagnostic tests using `Promise.all([test1(), test2(), test3()]);`.  
-5. Use `doctor.addPluginData()` in your diagnostic tests to add JSON data to the full `doctor` diagnostics report.  This JSON data appears in the  `pluginSpecificData` section of the JSON report.  For example, this code in the hook handler:
+5. Use `doctor.addPluginData()` in your diagnostic tests to add JSON data to the full `doctor` diagnostics report. This JSON data appears in the `pluginSpecificData` section of the JSON report.  For example, this code in the hook handler:
 
     ```Typescript
     const pluginName = 'my-plugin';
