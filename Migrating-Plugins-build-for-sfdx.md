@@ -9,10 +9,9 @@ If you haven't already, update `oclif` and the @salesforce/core `library` to the
 
 ### Eslint config
 
-Salesforce provides a set of eslint rules for CLI plugins. https://github.com/salesforcecli/eslint-plugin-sf-plugin
+Salesforce provides a set of [eslint rules](https://github.com/salesforcecli/eslint-plugin-sf-plugin) for CLI plugins. 
 
-If you are migrating an `sfdx` plugin, there's a series of additional rules that do most of the work for you.  
-https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-to-migrate-a-plugin-based-on-sfdxcommand-to-use-sfcommand
+If you are migrating an `sfdx` plugin, there's a series of additional rules that do most of the work for you.  Follow their [setup instructions](https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-to-migrate-a-plugin-based-on-sfdxcommand-to-use-sfcommand).
 
 The rules will automatically change some code.  For some rules, you'll see suggestions where you have to choose a fix.
  
