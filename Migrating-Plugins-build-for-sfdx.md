@@ -1,5 +1,3 @@
-# Migrating plugins built for `sfdx`
-
 ### Prerequisites:
 
 If you haven't already, update `oclif` and the @salesforce/core `library` to their current versions.
