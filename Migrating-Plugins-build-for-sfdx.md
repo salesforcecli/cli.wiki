@@ -71,6 +71,19 @@ If you rename a flag, there are similar alias behaviors to support its previous 
     }),
 ```
 
+Additionally, there are some [helpers for compatibility](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/compatibility.ts) within sf-plugins-core.  They're marked as `deprecated` so you don't use them on "new work".
+
+```
+  public static flags = {
+    // allow but warn on --targetusername and -u 
+    'target-org': requiredOrgFlagWithDeprecations,
+    // allow but warn on --apiversion
+    'api-version': orgApiVersionFlagWithDeprecations,
+    // loglevel is a no-op, but this flag is added to avoid breaking scripts and warn users who are using it
+    loglevel,
+  };
+```
+
 ## Test Migration
 
 Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library.
