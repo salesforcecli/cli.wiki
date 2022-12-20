@@ -35,5 +35,29 @@ We encourage you to follow `sf`'s styles in your names and flags.  If you need t
 If you rename a command, you can alias it back to its original name.
 ```ts  
 // this command is now `limits api display` but was previously 'force:limits:api:display'` so an alias keeps that old name operable
-public static aliases = ['force:limits:api:display', 'org:list:limits'];
+public static readonly aliases = ['force:limits:api:display', 'org:list:limits'];
+
+// when someone uses the old name, display a warning encouraging them to use the new name.
+// without this property, the old name works but no warning occurs.
+public static deprecateAliases = true;
+```
+
+If you rename a flag, there are similar alias behaviors to support its previous name
+``` ts
+    sobject: Flags.string({
+      char: 's',
+      required: true,
+      summary: messages.getMessage('flags.sobject'),
+      // the flag's previous name
+      aliases: ['sobjecttype'],
+      // display a warning when someone uses the previous flag name
+      deprecateAliases: true,
+    }),
+    // it's nearly the same name, but sf uses the more readable hyphenated name
+    'use-tooling-api': Flags.boolean({
+      char: 't',
+      summary: messages.getMessage('flags.useToolingApi'),
+      aliases: ['usetoolingapi'],
+      deprecateAliases: true,
+    }),
 ```
