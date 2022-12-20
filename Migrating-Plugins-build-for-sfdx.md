@@ -70,3 +70,11 @@ If you rename a flag, there are similar alias behaviors to support its previous 
       deprecateAliases: true,
     }),
 ```
+
+## Test Migration
+
+Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library.
+
+`sfdx-core` v3 includes better tools for mocking auths/orgs/projects/users/connections. See its [docs](https://github.com/forcedotcom/sfdx-core#using-testsetup) 
+
+This [example](https://github.com/salesforcecli/plugin-data/blob/bdbcca4a9188dcfc06ce4fa13ddbd5f2b3f5ba83/test/commands/data/create/record.test.ts#L1) uses TestSetup to mock an org/connection and calls a command's `run` method
