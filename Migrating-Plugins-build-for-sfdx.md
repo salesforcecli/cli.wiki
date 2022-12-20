@@ -81,6 +81,16 @@ Additionally, there are some [helpers for compatibility](https://github.com/sale
   };
 ```
 
+## Key differences between sfdxCommand and sfCommand
+
+The eslint plugin should handle getting you to sfCommand.  There are some differences to be aware of
+
+### Properties that don't exist 
+
+some properties like `this.logger` don't exist automatically.  You can create those (import Logger from sfdx-core)
+other properties like `requiresUsername` don't do anything (and are removed by the linter rules). You'll need to add a flag for the org.
+
+
 ## Test Migration
 
 Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library.
