@@ -1,0 +1,39 @@
+# Migrating plugins built for `sfdx`
+
+### Prerequisites:
+
+If you haven't already, update `oclif` and the @salesforce/core `library` to their current versions.
+
+1. Use oclif/core https://github.com/oclif/core/blob/main/MIGRATION.md
+2. Use sfdx-core v3 https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md#messages (see also Messages conversion below)
+
+## Plugin Migration tooling
+
+### Eslint config
+
+Salesforce provides a set of eslint rules for CLI plugins. https://github.com/salesforcecli/eslint-plugin-sf-plugin
+
+If you are migrating an `sfdx` plugin, there's a series of additional rules that do most of the work for you.  
+https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-to-migrate-a-plugin-based-on-sfdxcommand-to-use-sfcommand
+
+The rules will automatically change some code.  For some rules, you'll see suggestions where you have to choose a fix.
+ 
+### Messages conversion
+
+v3 messages work with your existing json message files, but we prefer markdown files.
+
+If you haven't already, install `plugin-dev`: `sf plugins install dev`
+
+Then run `sf dev convert messages -f [some message file]`.  That converts json messages to markdown (delete the json ones when you're done)
+
+You can also run `sf dev audit messages` to find missing or unused messages.
+
+### Backward compatibility
+
+We encourage you to follow `sf`'s styles in your names and flags.  If you need to maintain backward compatibility, you have some options.
+
+If you rename a command, you can alias it back to its original name.
+```ts  
+// this command is now `limits api display` but was previously 'force:limits:api:display'` so an alias keeps that old name operable
+public static aliases = ['force:limits:api:display', 'org:list:limits'];
+```
