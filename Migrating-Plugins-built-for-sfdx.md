@@ -18,8 +18,9 @@ The rules will automatically change some code.  For some rules, you'll see sugge
 ### Messages conversion
 
 v3 Messages support dynamic references to command and CLI names.  For example, if your plugin supports both `sfdx` and `sf`, instead of hardcoding the command and CLI name, you can use a placeholder for the bin (CLI) and command name
-```markdown
+```
 # examples
+
  - do something
  
   <%= config.bin %> <%= command.id %> -i 7500x000005BdFzXXX
