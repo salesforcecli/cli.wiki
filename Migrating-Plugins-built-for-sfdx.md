@@ -17,6 +17,18 @@ The rules will automatically change some code.  For some rules, you'll see sugge
  
 ### Messages conversion
 
+v3 Messages support dynamic references to command and CLI names.  For example, if your plugin supports both `sfdx` and `sf`, instead of hardcoding the command and CLI name, you can use a placeholder for the bin (CLI) and command name
+```markdown
+# examples
+ - do something
+ 
+  <%= config.bin %> <%= command.id %> -i 7500x000005BdFzXXX
+``` 
+
+This way, the help examples 
+1. reference the CLI the user is using
+2. don't have to be rewritten when you change your command structure/name
+
 v3 messages work with your existing json message files, but we prefer markdown files.
 
 If you haven't already, install `plugin-dev`: `sf plugins install dev`
@@ -70,7 +82,7 @@ If you rename a flag, there are similar alias behaviors to support its previous 
 
 Additionally, there are some [helpers for compatibility](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/compatibility.ts) within sf-plugins-core.  They're marked as `deprecated` so you don't use them on "new work".
 
-```
+```ts
   public static flags = {
     // allow but warn on --targetusername and -u 
     'target-org': requiredOrgFlagWithDeprecations,
@@ -91,10 +103,48 @@ some properties like `this.logger` don't exist automatically.  You can create th
 other properties like `requiresUsername` don't do anything (and are removed by the linter rules). You'll need to add a flag for the org.
 
 
+### this.ux
+
+`SfCommand` has private `ux` property, meaning you can't pass it to helper functions.  Instead of
+
+```ts
+// SfdxCommand
+myHelper(this.ux); 
+```
+
+construct a new `ux` instance and pass it to your help
+
+```ts
+import { ux, Flags, SfCommand } from '@salesforce/sf-plugins-core'
+...
+// myHelper can call any `ux` method and terminal output is suppressed if json enabled
+myHelper(new ux({jsonEnabled: this.jsonEnabled()}))
+```
+
+### no automatic apiversion
+
+SfdxCommand's `requires|supports(devhub)username` properties no only created flag for the username but also an apiversion flag.
+If your command needs to support an apiversion (or just keep it in place for compatibility), do the following
+
+```ts
+public static flags = {
+  'target-org': requiredOrgFlagWithDeprecations,
+  'api-version': orgApiVersionFlagWithDeprecations,
+}
+
+// when you get a Connection, pass the api-version flag to it
+// that way, if the user specified an api version, the Connection is set
+const conn = flags['target-org'].getConnection([flags.api-version]);
+```
+
 ## Test Migration
 
-Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library.
+Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library, based on `fancy-test`.
 
 `sfdx-core` v3 includes better tools for mocking auths/orgs/projects/users/connections. See its [docs](https://github.com/forcedotcom/sfdx-core#using-testsetup) 
 
 This [example](https://github.com/salesforcecli/plugin-data/blob/bdbcca4a9188dcfc06ce4fa13ddbd5f2b3f5ba83/test/commands/data/create/record.test.ts#L1) uses TestSetup to mock an org/connection and calls a command's `run` method
+
+### Testing aliases
+
+It's helpful to leave existing tests to verify that you've properly aliases all commands and flags to avoid breaking changes.
