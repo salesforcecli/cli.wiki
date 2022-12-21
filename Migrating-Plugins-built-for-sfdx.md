@@ -13,7 +13,7 @@ Salesforce provides a set of [eslint rules](https://github.com/salesforcecli/esl
 
 If you are migrating an `sfdx` plugin, there's a series of additional rules that do most of the work for you.  Follow their [setup instructions](https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-to-migrate-a-plugin-based-on-sfdxcommand-to-use-sfcommand).
 
-The rules will automatically change some code.  For some rules, you'll see suggestions where you have to choose a fix.
+The rules will automatically change some code.  For some rules, you'll see suggestions where you can choose which fix to apply.
  
 ### Messages conversion
 
@@ -80,7 +80,7 @@ If you rename a flag, there are similar alias behaviors to support its previous 
     }),
 ```
 
-Additionally, there are some [helpers for compatibility](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/compatibility.ts) within sf-plugins-core.  They're marked as `deprecated` so you don't use them on "new work".
+Additionally, there are some [helpers for compatibility](https://salesforcecli.github.io/sf-plugins-core/modules/compatibility.html) within sf-plugins-core.  They're marked as `deprecated` so you don't use them on "new work".
 
 ```ts
   public static flags = {
