@@ -15,7 +15,7 @@ If you are migrating an `sfdx` plugin, there's a series of additional rules that
 
 The rules will automatically change some code.  For some rules, you'll see suggestions where you can choose which fix to apply.
  
-### Messages conversion
+### Dynamic help messages
 
 v3 Messages support dynamic references to command and CLI names.  For example, if your plugin supports both `sfdx` and `sf`, instead of hardcoding the command and CLI name, you can use a placeholder for the bin (CLI) and command name
 ```
@@ -29,6 +29,8 @@ v3 Messages support dynamic references to command and CLI names.  For example, i
 This way, the help examples 
 1. reference the CLI the user is using
 2. don't have to be rewritten when you change your command structure/name
+
+### Migrating messages to markdown
 
 v3 messages work with your existing json message files, but we prefer markdown files.
 
