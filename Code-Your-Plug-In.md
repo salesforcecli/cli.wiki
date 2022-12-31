@@ -382,29 +382,12 @@ sf config set do-awesome-things=true
 
 # Use Our Linter Rules to Improve Your Code
 
-Linters help you write awesome code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. The rules are defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
+Linters help you write awesome code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. 
+
+The rules are [open-source](https://github.com/salesforcecli/eslint-plugin-sf-plugin) and the list is maintained [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin#rules) along with [setup instructions
+](https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-in-a-sf-plugin)
 
 We recommend that you install the [eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) in VS Code so that you get feedback in real time as you're developing.
-
-Here's a list of our linter rules, and what they require or suggest you do:
-
-* **sf-plugin/command-summary**: Requires that you put a static `summary` property on your command class. We require this property because the summary is used to produce the help content when the user provides the `-h` or `--help` flags.
-
-* **sf-plugin/command-example**: Suggests that you put a static `examples` property on your command class. The examples become part of the long help content, outputted when using the `--help` flag. We highly recommend you provide a few examples, with brief descriptions, so your users understand different ways of using a command.
-
-* **sf-plugin/no-duplicate-short-characters**: Prevents you from duplicating short characters in your flag definitions.
-
-* **ssf-plugin/no-h-short-car**: Prevents you from using the `-h` short character for a flag because it's reserved for help.
-
-* **ssf-plugin/flag-case**: Requires that you use `snake-case` flag names to be consistent with other commands in Salesforce CLI.
-
-* **ssf-plugin/flag-summary**: Requires that you put a `summary` property on each flag definition so that users understand what the flag is intended for.
-
-* **ssf-plugin/no-hardcoded-messages-flags**: Suggests that you use `messages.getMessage` to access the flag's summary, and optional description, from a Markdown file in the `messages` directory instead of hardcoding it.
-
-* **ssf-plugin/no-hardcoded-messages-commands**: Suggests that you use `messages.getMessage` to access the command's summary, and optional description, from a Markdown file in the `messages` instead of hardcoding it.
-
-* **ssf-plugin/json-flag**: Requires that you not use `json` for a flag name, because that flag is already provided by `SfCommand`.
 
 # Command Properties
 
