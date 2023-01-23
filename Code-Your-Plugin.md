@@ -417,7 +417,7 @@ All commands automatically support the `--help` and `-h` flags for displaying lo
 
 ## Flag Properties
 
-Here's a list of of the most common flag properties you can use when defining a new flag. See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for the full list.
+Below are the most common properties when defining a new flag. See [oclif docs](https://oclif.io/docs/flags) for the full list and [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/#flags) for Specialty Flags.
 
 
 - `summary` - Brief overview of the flag's purpose. Displayed with the `--help | -h` flags. 
