@@ -415,6 +415,24 @@ Add flags to your commands to allow user input to modify the behavior of the com
 
 All commands automatically support the `--help` and `-h` flags for displaying long and short command help, respectively. If your command extends the base `SfCommand` class, it also supports the `--json` flag by default.
 
+## Flag Properties
+
+Here's a list of of the most common flag properties you can use when defining a new flag. See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for the full list.
+
+
+- `summary` - Brief overview of the flag's purpose. Displayed with the `--help | -h` flags. 
+- `description` - More in-depth explanation of the flag. Displayed only with the `--help` flag. 
+- `char` - Short character that the user can use instead of the full flag name, such as `-p` instead of `--package-name`.
+- `multiple` - Set to `true` if the user can provide the flag multiple times in the same command execution, e.g. `sf do awesome things -i 1 -i 2 -i 3`
+- `parse` - A function to modify or validate input. The value returned from this function will be the new flag value.
+- `dependsOn` - Flags that must be passed in order to use this flag.
+- `exclusive` - This flag cannot be specified alongside these other flags.
+- `exactlyOne` - Exactly one of these flags must be provided.
+- `required` - Set to `true` if the user is required to provide this flag on every command execution.
+- `default` - Provide the default value for a flag if it is not provided by the user.
+- `hidden` - Set to `true` if you want to hide the flag from the user.
+
+
 ## Flag Types
 
 Choose a flag type based on the behavior you want that flag to cause. Using a specific flag type helps you validate the format of the flag value that your user supplies.
@@ -667,19 +685,6 @@ class MyCommand extends SfCommand {
 Sample user input:
 
 `--my-url-flag https://developer.salesforce.com/docs`
-
-## Flag Properties
-
-Here's a list of of the most common flag properties you can use when defining a new flag. See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for the full list.
-
-
-- `summary` - Brief overview of the flag's purpose. Displayed with the `--help | -h` flags. 
-- `description` - More in-depth explanation of the flag. Displayed only with the `--help` flag. 
-- `char` - Short character that the user can use instead of the full flag name, such as `-p` instead of `--package-name`.
-- `multiple` - set to `true` if the user can provide the flag multiple times in the same command execution, e.g. `sf do awesome things -i 1 -i 2 -i 3`
-- `required` - set to `true` if the user is required to provide this flag on every command execution.
-- `default` - provide the default value for a flag if it is not provided by the user.
-- `hidden` - set to `true` if you want to hide the flag from the user.
 
 # Add Logging
 
