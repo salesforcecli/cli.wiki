@@ -16,7 +16,7 @@
   - [Guidelines for Implementing Interactivity](Design-Your-Plugin#guidelines-for-implementing-interactivity)
   - [Argument Guidelines](Design-Your-Plugin#argument-guidelines)
   - [General Naming Guidelines](Design-Your-Plugin#general-naming-guidelines)
-- [Code Your Plugin](Code-Your-Plug-In)
+- [Code Your Plugin](Code-Your-Plugin)
   - [Generate Stuff](Code-Your-Plug-In#generate-stuff)
   - [Yarn Scripts](Code-Your-Plug-In#yarn-scripts)
   - [Use Libraries](Code-Your-Plug-In#use-libraries)
