@@ -41,4 +41,4 @@
   - [Required Knowledge and Skills](Conceptual-Overview-of-Salesforce-CLI#required-knowledge-and-skills)
   - [Salesforce CLI Architecture](Conceptual-Overview-of-Salesforce-CLI#salesforce-cli-architecture)
   - [How sf and sfdx Plugin Development Differs](Conceptual-Overview-of-Salesforce-CLI#how-sf-and-sfdx-plugin-development-differs)
-- [Migrate Plugins built for Sfdx](Migrate-Plugins-Built-For-Sfdx)
+- [Migrate Plugins built for sfdx](Migrate-Plugins-Built-For-Sfdx)
