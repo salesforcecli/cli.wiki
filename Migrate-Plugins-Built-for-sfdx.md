@@ -1,11 +1,13 @@
-### Prerequisites:
+You can install and use plugins originally built for `sfdx` in `sf`, although the general look-and-feel is different. We therefore recommend that you explicitly migrate your `sfdx` plugin to `sf` so its commands look and behave the same as other `sf` commands. You can also then take advantage of the many improvements we've made to `sf` plugins. 
+
+### Prerequisites
 
 If you haven't already, update `oclif` and the @salesforce/core `library` to their current versions.
 
-1. Use oclif/core https://github.com/oclif/core/blob/main/MIGRATION.md
-2. Use sfdx-core v3 https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md#messages (see also Messages conversion below)
+1. Update to oclif/core by following [this document](https://github.com/oclif/core/blob/main/MIGRATION.md). 
+2. Update to sfdx-core v3 by following [this document](https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md#messages). We discuss converting your messages files later in this document.  
 
-## Plugin Migration tooling
+## Plugin Migration Tooling
 
 ### Eslint config
 
