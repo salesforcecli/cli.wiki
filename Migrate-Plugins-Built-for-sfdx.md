@@ -23,11 +23,15 @@ Although v3 of `@salesforce/core` works with your existing JSON message files, w
 
 1. If you haven't already, install `plugin-dev`:
 
-    `sf plugins install dev`
+    ```bash
+    sf plugins install dev
+    ```
 
 2. From the top-level directory of your plugin, run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file. For example:
 
-    `sf dev convert messages --file-name messages/your-file.json`
+    ```bash
+    sf dev convert messages --file-name messages/your-file.json
+    ```
 
     The generated Markdown file is called `your-file.md`.
 
