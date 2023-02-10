@@ -52,6 +52,8 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 
 [@salesforce/core](https://github.com/forcedotcom/sfdx-core)
 
+The `@salesforce/core` library provides client-side management of Salesforce DX projects, org authentication, connections to Salesforce APIs, and other utilities. Much of the core functionality that powers the Salesforce CLI plugins comes from this library. You can use this functionality in your plugins too.
+
 * `AuthInfo`, `Org`, and `Connection` classes to interact with Salesforce orgs.
 * `Messages` class to work with messages in Markdown, JSON, or JavaScript.
 * `ConfigFile` class to work with configuration files.
