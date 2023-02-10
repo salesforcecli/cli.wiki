@@ -5,9 +5,9 @@ You can install and use plugins originally built for `sfdx` in `sf`, although th
 If you haven't already, update `@oclif` and the `@salesforce/core` library to their current versions.
 
 1. Update to v2 of `@oclif/core` by following [this document](https://github.com/oclif/core/blob/main/MIGRATION.md). 
-2. Update to v3 of `@sfdx-core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md). We also discuss converting your messages files later in this document.  
+2. Update to v3 of `@salesforce/core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md). We also discuss converting your messages files later in this document.  
 
-# Tools to Help You Migrate Your Plugin
+# Tools and Tips to Help You Migrate Your Plugin
 
 ## Eslint Configuration
 
@@ -17,30 +17,39 @@ When migrating an `sfdx` plugin to `sf`, we recommend you use a set of additiona
 
 Be aware that some of these eslint rules automatically change some of your code while other rules provide suggestions where you can choose which fix to apply.
  
-## Dynamic help messages
+## Migrate Messages to Markdown
 
-v3 Messages support dynamic references to command and CLI names.  For example, if your plugin supports both `sfdx` and `sf`, instead of hardcoding the command and CLI name, you can use a placeholder for the bin (CLI) and command name
+Although v3 of `@salesforce/core` works with your existing JSON message files, we recommend that you migrate them to Markdown. Message files contain the `--help` content and error messages. 
+
+1. If you haven't already, install `plugin-dev`:
+
+    `sf plugins install dev`
+
+2. Run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file:
+
+    `sf dev convert messages --file-name your-file.json`
+
+3. Edit the resulting Markdown file to ensure your messages look good. See [Write Useful Messages](Write-Useful-Messages) for general information about writing messages. 
+
+4. Run `sf dev audit messages` to find missing or unused messages. 
+
+5. Remember to delete the old JSON file when you're finished.
+
+## Dynamic Help and Error Messages
+
+Messages in v3 of `@salesforce/core` support dynamic references to the command and Salesforce CLI binary names. Specifically, the placeholder `<%= config.bin %>` refers to the binary name (`sfdx` or `sf`) and `<%= command.id %>` refers to the command. 
+If your plugin supports both `sfdx` and `sf`, use these placeholders in message files rather than hardcoding the command and CLI executable name. This way you won't need to rewrite the messages when you change your command structure or name.
+
+Here's an example from the `.md` message file for the `org delete sandbox` command:
+
 ```
 # examples
 
- - do something
- 
-  <%= config.bin %> <%= command.id %> -i 7500x000005BdFzXXX
+- Delete a sandbox with alias my-sandbox:
+
+  <%= config.bin %> <%= command.id %> --target-org=my-sandbox
 ``` 
 
-This way, the help examples 
-1. reference the CLI the user is using
-2. don't have to be rewritten when you change your command structure/name
-
-## Migrating messages to markdown
-
-v3 messages work with your existing json message files, but we prefer markdown files.
-
-If you haven't already, install `plugin-dev`: `sf plugins install dev`
-
-Then run `sf dev convert messages -f [some message file]`.  That converts json messages to markdown (delete the json ones when you're done)
-
-You can also run `sf dev audit messages` to find missing or unused messages.
 
 ## Backward compatibility
 
