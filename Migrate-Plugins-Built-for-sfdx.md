@@ -25,22 +25,24 @@ Although v3 of `@salesforce/core` works with your existing JSON message files, w
 
     `sf plugins install dev`
 
-2. Run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file:
+2. From the top-level directory of your plugin, run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file. For example:
 
-    `sf dev convert messages --file-name your-file.json`
+    `sf dev convert messages --file-name messages/your-file.json`
+
+    The generated Markdown file is called `your-file.md`.
 
 3. Edit the resulting Markdown file to ensure your messages look good. See [Write Useful Messages](Write-Useful-Messages) for general information about writing messages. 
 
 4. Run `sf dev audit messages` to find missing or unused messages. 
 
-5. Remember to delete the old JSON file when you're finished.
+5. Remember to delete the old JSON files when you're finished!
 
 ## Dynamic Help and Error Messages
 
 Messages in v3 of `@salesforce/core` support dynamic references to the command and Salesforce CLI binary names. Specifically, the placeholder `<%= config.bin %>` refers to the binary name (`sfdx` or `sf`) and `<%= command.id %>` refers to the command. 
 If your plugin supports both `sfdx` and `sf`, use these placeholders in message files rather than hardcoding the command and CLI executable name. This way you won't need to rewrite the messages when you change your command structure or name.
 
-Here's an example from the `.md` message file for the `org delete sandbox` command:
+Here's an example from the Markdown [message file](https://github.com/salesforcecli/plugin-org/blob/main/messages/delete_sandbox.md) for the `org delete sandbox` command:
 
 ```
 # examples
@@ -50,12 +52,12 @@ Here's an example from the `.md` message file for the `org delete sandbox` comma
   <%= config.bin %> <%= command.id %> --target-org=my-sandbox
 ``` 
 
+## Backward Compatibility
 
-## Backward compatibility
-
-We encourage you to follow `sf`'s styles in your names and flags.  If you need to maintain backward compatibility, you have some options.
+We encourage you to follow `sf`'s styles in your command and flag names; see [Design Your Plugin](Design-Your-Plugin) for details.  If you need to maintain backward compatibility, you have some options.
 
 If you rename a command, you can alias it back to its original name.
+
 ```ts  
 export class LimitsApiDisplayCommand extends SfCommand<ApiLimits> {
   ...
@@ -67,7 +69,8 @@ export class LimitsApiDisplayCommand extends SfCommand<ApiLimits> {
   public static deprecateAliases = true;
 ```
 
-If you rename a flag, there are similar alias behaviors to support its previous name
+Similarly, if you rename a flag, you can alias it back to its previous name.
+
 ``` ts
     sobject: Flags.string({
       char: 's',
@@ -94,7 +97,7 @@ If you rename a flag, there are similar alias behaviors to support its previous 
     }),
 ```
 
-Additionally, there are some [helpers for compatibility](https://salesforcecli.github.io/sf-plugins-core/modules/compatibility.html) within sf-plugins-core.  They're marked as `deprecated` so you don't use them on "new work".
+We provide some [helpers for compatibility](https://salesforcecli.github.io/sf-plugins-core/modules/compatibility.html) within `@salesforce/sf-plugins-core`. We've marked them as `deprecated` because you should use these helpers _only_ for migrating an existing `sfdx` plugin, not for new plugin development.
 
 ```ts
   public static flags = {
@@ -107,15 +110,14 @@ Additionally, there are some [helpers for compatibility](https://salesforcecli.g
   };
 ```
 
-# Key differences between sfdxCommand and sfCommand
+# Key Differences Between sfdxCommand and sfCommand
 
 The eslint plugin should handle getting you to sfCommand.  There are some differences to be aware of
 
-## Properties that don't exist 
+## Properties That Don't Exist 
 
-some properties like `this.logger` don't exist automatically.  You can create those (import Logger from sfdx-core)
+Some properties like `this.logger` don't automatically exist.  You can create those (import Logger from sfdx-core)
 other properties like `requiresUsername` don't do anything (and are removed by the linter rules). You'll need to add a flag for the org.
-
 
 ## this.ux
 
