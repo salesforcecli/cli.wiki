@@ -1,23 +1,23 @@
-You can install and use plugins originally built for `sfdx` in `sf`, although the general look-and-feel is different. We therefore recommend that you explicitly migrate your `sfdx` plugin to `sf` so its commands look and behave the same as other `sf` commands. You can also then take advantage of the many improvements we've made to `sf` plugins. 
+You can install and use plugins originally built for `sfdx` in `sf`, although the general look-and-feel is different. We therefore recommend that you explicitly migrate your `sfdx` plugin to `sf` so its commands look and behave the same as other `sf` commands. You can also then take advantage of the many improvements we've made to the code that supports `sf` plugins. 
 
-### Prerequisites
+# Prerequisites
 
-If you haven't already, update `oclif` and the @salesforce/core `library` to their current versions.
+If you haven't already, update `@oclif` and the `@salesforce/core` library to their current versions.
 
-1. Update to oclif/core by following [this document](https://github.com/oclif/core/blob/main/MIGRATION.md). 
-2. Update to sfdx-core v3 by following [this document](https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md#messages). We discuss converting your messages files later in this document.  
+1. Update to v2 of `@oclif/core` by following [this document](https://github.com/oclif/core/blob/main/MIGRATION.md). 
+2. Update to v3 of `@sfdx-core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md). We also discuss converting your messages files later in this document.  
 
-## Plugin Migration Tooling
+# Tools to Help You Migrate Your Plugin
 
-### Eslint config
+## Eslint Configuration
 
-Salesforce provides a set of [eslint rules](https://github.com/salesforcecli/eslint-plugin-sf-plugin) for CLI plugins. 
+Salesforce provides a set of [eslint rules](https://github.com/salesforcecli/eslint-plugin-sf-plugin) for Salesforce CLI plugins. 
 
-If you are migrating an `sfdx` plugin, there's a series of additional rules that do most of the work for you.  Follow their [setup instructions](https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-to-migrate-a-plugin-based-on-sfdxcommand-to-use-sfcommand).
+When migrating an `sfdx` plugin to `sf`, we recommend you use a set of additional rules that do most of the work for you.  See the [setup instructions](https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-to-migrate-a-plugin-based-on-sfdxcommand-to-use-sfcommand) for more details.
 
-The rules will automatically change some code.  For some rules, you'll see suggestions where you can choose which fix to apply.
+Be aware that some of these eslint rules automatically change some of your code while other rules provide suggestions where you can choose which fix to apply.
  
-### Dynamic help messages
+## Dynamic help messages
 
 v3 Messages support dynamic references to command and CLI names.  For example, if your plugin supports both `sfdx` and `sf`, instead of hardcoding the command and CLI name, you can use a placeholder for the bin (CLI) and command name
 ```
@@ -32,7 +32,7 @@ This way, the help examples
 1. reference the CLI the user is using
 2. don't have to be rewritten when you change your command structure/name
 
-### Migrating messages to markdown
+## Migrating messages to markdown
 
 v3 messages work with your existing json message files, but we prefer markdown files.
 
@@ -42,7 +42,7 @@ Then run `sf dev convert messages -f [some message file]`.  That converts json m
 
 You can also run `sf dev audit messages` to find missing or unused messages.
 
-### Backward compatibility
+## Backward compatibility
 
 We encourage you to follow `sf`'s styles in your names and flags.  If you need to maintain backward compatibility, you have some options.
 
@@ -98,17 +98,17 @@ Additionally, there are some [helpers for compatibility](https://salesforcecli.g
   };
 ```
 
-## Key differences between sfdxCommand and sfCommand
+# Key differences between sfdxCommand and sfCommand
 
 The eslint plugin should handle getting you to sfCommand.  There are some differences to be aware of
 
-### Properties that don't exist 
+## Properties that don't exist 
 
 some properties like `this.logger` don't exist automatically.  You can create those (import Logger from sfdx-core)
 other properties like `requiresUsername` don't do anything (and are removed by the linter rules). You'll need to add a flag for the org.
 
 
-### this.ux
+## this.ux
 
 `SfCommand` has private `ux` property, meaning you can't pass it to helper functions.  Instead of
 
@@ -126,7 +126,7 @@ import { ux, Flags, SfCommand } from '@salesforce/sf-plugins-core'
 myHelper(new ux({jsonEnabled: this.jsonEnabled()}))
 ```
 
-### no automatic apiversion
+## no automatic apiversion
 
 SfdxCommand's `requires|supports(devhub)username` properties no only created flag for the username but also an apiversion flag.
 If your command needs to support an apiversion (or just keep it in place for compatibility), do the following
@@ -142,7 +142,7 @@ public static flags = {
 const conn = flags['target-org'].getConnection([flags.api-version]);
 ```
 
-## Test Migration
+# Test Migration
 
 Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library, based on `fancy-test`.
 
@@ -150,6 +150,6 @@ Once you `yarn remove @salesforce/command` you may realize you were also using i
 
 This [example](https://github.com/salesforcecli/plugin-data/blob/bdbcca4a9188dcfc06ce4fa13ddbd5f2b3f5ba83/test/commands/data/create/record.test.ts#L1) uses TestSetup to mock an org/connection and calls a command's `run` method
 
-### Testing aliases
+## Testing aliases
 
 It's helpful to leave existing tests to verify that you've properly aliases all commands and flags to avoid breaking changes.
