@@ -27,17 +27,17 @@ Although v3 of `@salesforce/core` works with your existing JSON message files, w
     sf plugins install dev
     ```
 
-2. From the top-level directory of your plugin, run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file. For example:
+2. From the top-level directory of your plugin, run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file to get you started. For example:
 
     ```bash
-    sf dev convert messages --file-name messages/your-file.json
+    sf dev convert messages --file-name messages/mycommand.json
     ```
 
-    The generated Markdown file is called `your-file.md`.
+    In this case, the command generates the Markdown file `messages/mycommand.md`.
 
 3. Edit the resulting Markdown file to ensure your messages look good. See [Write Useful Messages](Write-Useful-Messages) for general information about writing messages. 
 
-4. Run `sf dev audit messages` to find missing or unused messages. 
+4. Run `sf dev audit messages` to find missing or unused messages, then update your code to remove or add references to the messages.  This makes your code neater and cleaner and easier to maintain. 
 
 5. Remember to delete the old JSON files when you're finished!
 
