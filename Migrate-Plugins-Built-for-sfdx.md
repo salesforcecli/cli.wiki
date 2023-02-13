@@ -9,7 +9,8 @@ If you haven't already, update `@oclif` and the `@salesforce/core` library to th
 
 # Tools and Tips to Help You Migrate Your Plugin
 
-## Eslint Configuration
+## Eslint Configuration 
+<a name="eslint">
 
 Salesforce provides a set of [eslint rules](https://github.com/salesforcecli/eslint-plugin-sf-plugin) for Salesforce CLI plugins. 
 
@@ -35,9 +36,9 @@ Although v3 of `@salesforce/core` works with your existing JSON message files, w
 
     In this case, the command generates the Markdown file `messages/mycommand.md`.
 
-3. Edit the resulting Markdown file to ensure your messages look good. See [Write Useful Messages](Write-Useful-Messages) for general information about writing messages. 
+3. Edit the resulting Markdown file to ensure your messages look good. See the next section for a tip to reduce maintenance, and then [Write Useful Messages](Write-Useful-Messages) for general information about writing messages.
 
-4. Run `sf dev audit messages` to find missing or unused messages, then update your code to remove or add references to the messages.  This makes your code neater and cleaner and easier to maintain. 
+4. Run `sf dev audit messages` to find missing or unused messages, then update your code to add or remove references to the messages as needed. 
 
 5. Remember to delete the old JSON files when you're finished!
 
@@ -116,7 +117,7 @@ We provide some [helpers for compatibility](https://salesforcecli.github.io/sf-p
 
 # Key Differences Between sfdxCommand and sfCommand
 
-The eslint plugin should handle getting you to sfCommand.  There are some differences to be aware of
+As described [here](#eslint), the eslint plugin handles most of the work of getting you to `sfCommand`.  But there are some differences you should be aware of. 
 
 ## Properties That Don't Exist 
 
