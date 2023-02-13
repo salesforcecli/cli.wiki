@@ -9,8 +9,9 @@ If you haven't already, update `@oclif` and the `@salesforce/core` library to th
 
 # Tools and Tips to Help You Migrate Your Plugin
 
-## Eslint Configuration 
 <a name="eslint">
+
+## Eslint Configuration 
 
 Salesforce provides a set of [eslint rules](https://github.com/salesforcecli/eslint-plugin-sf-plugin) for Salesforce CLI plugins. 
 
