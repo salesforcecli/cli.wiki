@@ -122,19 +122,18 @@ As described [here](#eslint), the eslint plugin handles most of the work of gett
 
 ## Properties That Don't Exist 
 
-Some properties like `this.logger` don't automatically exist.  You can create those (import Logger from sfdx-core)
-other properties like `requiresUsername` don't do anything (and are removed by the linter rules). You'll need to add a flag for the org.
+Some properties like `this.logger` don't automatically exist.  You can create the property by importing `Logger` from `sfdx-core`. Other properties like `requiresUsername` don't do anything and are removed by the linter rules. You'll need to add a flag for the org.
 
 ## this.ux
 
-`SfCommand` has private `ux` property, meaning you can't pass it to helper functions.  Instead of
+`SfCommand` has a private `ux` property, which means you can't pass it to helper functions.  Instead of this code:
 
 ```ts
 // SfdxCommand
 myHelper(this.ux); 
 ```
 
-construct a new `ux` instance and pass it to your help
+Use this code to construct a new `ux` instance and pass it to your help:
 
 ```ts
 import { ux, Flags, SfCommand } from '@salesforce/sf-plugins-core'
@@ -143,10 +142,10 @@ import { ux, Flags, SfCommand } from '@salesforce/sf-plugins-core'
 myHelper(new ux({jsonEnabled: this.jsonEnabled()}))
 ```
 
-## no automatic apiversion
+## No Automatic apiVersion
 
-SfdxCommand's `requires|supports(devhub)username` properties no only created flag for the username but also an apiversion flag.
-If your command needs to support an apiversion (or just keep it in place for compatibility), do the following
+SfdxCommand's `requires|supports(devhub)username` properties created both a flag for the username AND an apiversion flag.
+If your command needs to support an apiversion (or just keep it in place for compatibility), do this:
 
 ```ts
 public static flags = {
@@ -161,12 +160,12 @@ const conn = flags['target-org'].getConnection([flags.api-version]);
 
 # Test Migration
 
-Once you `yarn remove @salesforce/command` you may realize you were also using its `test` library, based on `fancy-test`.
+After you run `yarn remove @salesforce/command` you might see that you were also using its `test` library, based on `fancy-test`.
 
-`sfdx-core` v3 includes better tools for mocking auths/orgs/projects/users/connections. See its [docs](https://github.com/forcedotcom/sfdx-core#using-testsetup) 
+`sfdx-core` v3 includes better tools for mocking auths/orgs/projects/users/connections. See its [docs](https://github.com/forcedotcom/sfdx-core#using-testsetup).
 
-This [example](https://github.com/salesforcecli/plugin-data/blob/bdbcca4a9188dcfc06ce4fa13ddbd5f2b3f5ba83/test/commands/data/create/record.test.ts#L1) uses TestSetup to mock an org/connection and calls a command's `run` method
+This [example](https://github.com/salesforcecli/plugin-data/blob/bdbcca4a9188dcfc06ce4fa13ddbd5f2b3f5ba83/test/commands/data/create/record.test.ts#L1) uses TestSetup to mock an org/connection and calls a command's `run` method.
 
-## Testing aliases
+## Testing Aliases
 
-It's helpful to leave existing tests to verify that you've properly aliases all commands and flags to avoid breaking changes.
+It's helpful to leave existing tests to verify that you've properly aliased all commands and flags to avoid breaking changes.
