@@ -143,6 +143,8 @@ Examples are the best way to help a user understand what a command does.
 * Examples are required. They are displayed in the **EXAMPLES** section of the `--help` output. They aren't displayed in the `-h` output.
 * For each example, provide a brief explanation. Start with an imperative and end with a colon. For example:
     * `Deploy the source files in a directory: `
+* Use long flag names (`--definition-file`) in the examples, not short names (`-f`). Long names make the example more clear. 
+* Show an example of using each required flag; you can show multiple required flags in a single example, if it makes "real world" sense. 
 * If required, provide the context in which the example runs, and the expected outcome. Don’t show the actual output, just a brief description of what it should be.  But be judicious and brief. 
 * If you provide multiple examples, note how they differ and when to use one over another. 
 * Don’t duplicate information in examples that’s already in your command and flag descriptions.
