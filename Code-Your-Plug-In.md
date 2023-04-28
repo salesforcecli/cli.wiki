@@ -52,8 +52,6 @@ Salesforce owns and maintains these npm libraries to implement common and useful
 
 [@salesforce/core](https://github.com/forcedotcom/sfdx-core)
 
-The `@salesforce/core` library provides client-side management of Salesforce DX projects, org authentication, connections to Salesforce APIs, and other utilities. Much of the core functionality that powers the Salesforce CLI plugins comes from this library. You can use this functionality in your plugins too.
-
 * `AuthInfo`, `Org`, and `Connection` classes to interact with Salesforce orgs.
 * `Messages` class to work with messages in Markdown, JSON, or JavaScript.
 * `ConfigFile` class to work with configuration files.
@@ -384,12 +382,29 @@ sf config set do-awesome-things=true
 
 # Use Our Linter Rules to Improve Your Code
 
-Linters help you write awesome code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. 
-
-The rules are [open-source](https://github.com/salesforcecli/eslint-plugin-sf-plugin) and the list is maintained [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin#rules) along with [setup instructions
-](https://github.com/salesforcecli/eslint-plugin-sf-plugin#use-these-rules-in-a-sf-plugin)
+Linters help you write awesome code by flagging programming errors, bugs, stylistic errors and suspicious constructs. If you generate a plugin using our plugin generator (`sf dev generate plugin`), you'll also get our recommended linter rules to help you develop the best possible commands for your users. The rules are defined [here](https://github.com/salesforcecli/eslint-plugin-sf-plugin).
 
 We recommend that you install the [eslint plugin](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) in VS Code so that you get feedback in real time as you're developing.
+
+Here's a list of our linter rules, and what they require or suggest you do:
+
+* **sf-plugin/command-summary**: Requires that you put a static `summary` property on your command class. We require this property because the summary is used to produce the help content when the user provides the `-h` or `--help` flags.
+
+* **sf-plugin/command-example**: Suggests that you put a static `examples` property on your command class. The examples become part of the long help content, outputted when using the `--help` flag. We highly recommend you provide a few examples, with brief descriptions, so your users understand different ways of using a command.
+
+* **sf-plugin/no-duplicate-short-characters**: Prevents you from duplicating short characters in your flag definitions.
+
+* **ssf-plugin/no-h-short-car**: Prevents you from using the `-h` short character for a flag because it's reserved for help.
+
+* **ssf-plugin/flag-case**: Requires that you use `snake-case` flag names to be consistent with other commands in Salesforce CLI.
+
+* **ssf-plugin/flag-summary**: Requires that you put a `summary` property on each flag definition so that users understand what the flag is intended for.
+
+* **ssf-plugin/no-hardcoded-messages-flags**: Suggests that you use `messages.getMessage` to access the flag's summary, and optional description, from a Markdown file in the `messages` directory instead of hardcoding it.
+
+* **ssf-plugin/no-hardcoded-messages-commands**: Suggests that you use `messages.getMessage` to access the command's summary, and optional description, from a Markdown file in the `messages` instead of hardcoding it.
+
+* **ssf-plugin/json-flag**: Requires that you not use `json` for a flag name, because that flag is already provided by `SfCommand`.
 
 # Command Properties
 
@@ -416,24 +431,6 @@ Add flags to your commands to allow user input to modify the behavior of the com
 ## "Free" Flags
 
 All commands automatically support the `--help` and `-h` flags for displaying long and short command help, respectively. If your command extends the base `SfCommand` class, it also supports the `--json` flag by default.
-
-## Flag Properties
-
-Below are the most common properties when defining a new flag. See [oclif docs](https://oclif.io/docs/flags) for the full list and [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/#flags) for Specialty Flags.
-
-
-- `summary` - Brief overview of the flag's purpose. Displayed with the `--help | -h` flags. 
-- `description` - More in-depth explanation of the flag. Displayed only with the `--help` flag. 
-- `char` - Short character that the user can use instead of the full flag name, such as `-p` instead of `--package-name`.
-- `multiple` - Set to `true` if the user can provide the flag multiple times in the same command execution, e.g. `sf do awesome things -i 1 -i 2 -i 3`
-- `parse` - A function to modify or validate input. The value returned from this function will be the new flag value.
-- `dependsOn` - Flags that must be passed in order to use this flag.
-- `exclusive` - This flag cannot be specified alongside these other flags.
-- `exactlyOne` - Exactly one of these flags must be provided.
-- `required` - Set to `true` if the user is required to provide this flag on every command execution.
-- `default` - Provide the default value for a flag if it is not provided by the user.
-- `hidden` - Set to `true` if you want to hide the flag from the user.
-
 
 ## Flag Types
 
@@ -687,6 +684,19 @@ class MyCommand extends SfCommand {
 Sample user input:
 
 `--my-url-flag https://developer.salesforce.com/docs`
+
+## Flag Properties
+
+Here's a list of of the most common flag properties you can use when defining a new flag. See [@salesforce/sf-plugins-core](https://salesforcecli.github.io/sf-plugins-core/) and the [oclif docs](https://oclif.io/docs/flags) for the full list.
+
+
+- `summary` - Brief overview of the flag's purpose. Displayed with the `--help | -h` flags. 
+- `description` - More in-depth explanation of the flag. Displayed only with the `--help` flag. 
+- `char` - Short character that the user can use instead of the full flag name, such as `-p` instead of `--package-name`.
+- `multiple` - set to `true` if the user can provide the flag multiple times in the same command execution, e.g. `sf do awesome things -i 1 -i 2 -i 3`
+- `required` - set to `true` if the user is required to provide this flag on every command execution.
+- `default` - provide the default value for a flag if it is not provided by the user.
+- `hidden` - set to `true` if you want to hide the flag from the user.
 
 # Add Logging
 

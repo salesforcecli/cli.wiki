@@ -92,7 +92,7 @@ While you're free to write your messages in any style you want, we recommend tha
 
 Use clear, concise descriptions so that users can easily understand what your commands do. 
 
-### Command Summary
+### Summary
 
 * Command summaries start with an imperative verb. 
     * For example, a good summary for the `sf deploy metadata` command is `Deploy metadata to an org from your local project.`
@@ -101,7 +101,7 @@ Use clear, concise descriptions so that users can easily understand what your co
 * Summaries include just enough information to tell users what the command helps them do, but are as short as possible.
 * Summaries use proper punctuation and capitalization and are complete sentences. 
 
-### Command Description
+### Description
 
 * Command descriptions are optional but highly encouraged. They are displayed in the `--help` output, but not the `-h` output.
 * Write them to expand on the summary, provide context about how and when a user runs the command, describe the behavior of the command, and provide other helpful information for the user. Here are some questions to help you pinpoint this other helpful information; not all questions are relevant to all commands. 
@@ -118,7 +118,7 @@ Use clear, concise descriptions so that users can easily understand what your co
 
 Use clear, concise descriptions so that users can easily understand what the command flags do. 
 
-### Flag Summary
+### Summary
 
 * Flag summaries are mandatory for each flag. They are displayed in tabular form in the top *FLAGS* section of both the `--help` and `-h` output.
 * Flag summaries include just enough information to tell users what the flag does, but are as short as possible to minimize wrapping in narrow terminals.
@@ -128,7 +128,7 @@ Use clear, concise descriptions so that users can easily understand what the com
     * For example, the summary for the global `--json` flag is `Format output as json.`
 * Flag summaries use proper punctuation and capitalization and are complete sentences.
 
-### Flag Description
+### Description
 
 * Flag descriptions are optional. They are displayed in the *FLAG DESCRIPTIONS* section of the `--help` output. They aren't displayed in the `-h` output.
 * Write flag descriptions to expand on the summary, provide context and other helpful information for the user. 
@@ -143,8 +143,6 @@ Examples are the best way to help a user understand what a command does.
 * Examples are required. They are displayed in the **EXAMPLES** section of the `--help` output. They aren't displayed in the `-h` output.
 * For each example, provide a brief explanation. Start with an imperative and end with a colon. For example:
     * `Deploy the source files in a directory: `
-* Use long flag names (`--definition-file`) in the examples, not short names (`-f`). Long names make the example more clear. 
-* Show an example of using each required flag; you can show multiple required flags in a single example, if it makes "real world" sense. 
 * If required, provide the context in which the example runs, and the expected outcome. Don’t show the actual output, just a brief description of what it should be.  But be judicious and brief. 
 * If you provide multiple examples, note how they differ and when to use one over another. 
 * Don’t duplicate information in examples that’s already in your command and flag descriptions.
