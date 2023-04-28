@@ -49,4 +49,4 @@ Finally, these are reserved flag names:
 
 # Arguments
 
-The core Salesforce CLI commands avoid the usage of positional arguments / varargs and instead opt for flags. We beleive flags are more specific and don't depend on the user providing them in the correct order.
+The core Salesforce CLI commands avoid the usage of positional arguments / varargs and instead opt for flags. We believe flags are more specific and don't depend on the user providing them in the correct order.
