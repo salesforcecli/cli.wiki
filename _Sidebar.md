@@ -38,6 +38,7 @@
 - [Integrate Your Plugin With the Doctor Command](Integrate-Your-Plugin-With-the-Doctor-Command)
   - [Why Write Plugin-Specific Diagnostic Tests](#why-write-plugin-specific-diagnostic-tests)
   - [How to Integrate Your Plugin Into the Doctor](#how-to-integrate-your-plugin-into-the-doctor)
+- [Migrate Plugins Built for sfdx](Migrate-Plugins-Built-for-sfdx)
 - [Conceptual Overview of Salesforce CLI](Conceptual-Overview-of-Salesforce-CLI)
   - [What Is a Salesforce CLI Plugin?](Conceptual-Overview-of-Salesforce-CLI#what-is-a-salesforce-cli-plugin)
   - [Why Create a Salesforce CLI Plugin?](Conceptual-Overview-of-Salesforce-CLI#why-create-a-salesforce-cli-plugin)
