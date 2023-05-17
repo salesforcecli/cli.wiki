@@ -21,13 +21,45 @@ Here are some examples of how we leverage unit tests across our codebases:
 - [Time utilities in @salesforce/plugin-env](https://github.com/salesforcecli/plugin-env/blob/main/test/utils/timeUtils.test.ts)
 - [`AuthInfo` tests in @salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/main/test/unit/authInfoTest.ts)
 
+## Unit Tests for Commands
+
+While we **strongly** recommend writing NUTs (see below) for command-level unit tests, it is possible to do this. Here's a brief example:
+
+```typescript
+import { expect } from 'chai';
+import { TestContext } from '@salesforce/core/lib/testSetup';
+import { stubSfCommandUx } from '@salesforce/sf-plugins-core';
+import { DoStuff } from '../../../../src/commands/do/stuff';
+
+describe('do:stuff', () => {
+  const $$ = new TestContext();
+
+  beforeEach(async () => {
+    // stub SfCommand's ux methods so that command output is suppressed
+    // and so that you can assert that certain methods were called with
+    // the correct args.
+    sfCommandUxStubs = stubSfCommandUx($$.SANDBOX);
+  });
+
+  it ('should do awesome things', async () => {
+    // run the command using the static run method
+    const result = await DoStuff.run(['--flag1', '--flag2'])
+
+    expect(result).to.be.ok;
+    expect(sfCommandUxStubs.log.firstCall.firstArg).to.equal('hello world');
+  });
+})
+```
+
+Here are some examples of how we write command-level unit tests across our codebases:
+
+- [`org:display` unit tests](https://github.com/salesforcecli/plugin-org/blob/main/test/unit/org/display.test.ts)
+- [`org:list` unit tests](https://github.com/salesforcecli/plugin-org/blob/main/test/unit/org/list.test.ts)
+
 # Non-Unit-Tests (NUTs)
 
-We use non-unit-tests, known as NUTs, for command-level testing. As the name implies, NUTs are automated tests that aren't unit tests. NUTs typically include integration, functional, UI, and smoke tests that require a system outside your code to accomplish the test. 
+We use non-unit-tests, known as NUTs, for command-level testing. As the name implies, NUTs are automated tests that aren't unit tests. NUTs typically include integration, functional, UI, and smoke tests that require a system outside your code to accomplish the test.
 
-This style of testing allows you to use an isolated Salesforce project and file system against production Salesforce orgs. As a result, you can write tests that mimic your customers' environments as closely as possible. And you don't have to write and maintain mocked API responses anymore. 
+This style of testing allows you to use an isolated Salesforce project and file system against production Salesforce orgs. As a result, you can write tests that mimic your customers' environments as closely as possible. And you don't have to write and maintain mocked API responses anymore.
 
 Check out the examples in the [@salesforce/cli-plugins-testkit repo](https://github.com/salesforcecli/cli-plugins-testkit).
-
-
-
