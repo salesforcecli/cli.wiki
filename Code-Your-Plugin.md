@@ -24,6 +24,14 @@ Run a command with `--help` to see more information.
 
 If you use `sf dev generate plugin` to generate your initial plugin, we include a number of [`yarn`](https://www.npmjs.com/package/yarn) scripts that help with developing and releasing your plugin.
 
+## wireit
+
+The templates and the CLI team's plugins use [wireit](https://github.com/google/wireit/issues) by default.  It simplifies running scripts in parallel, understandings script dependencies, and uses cached results based on file changes.
+
+If you want to use different scripts, or add to the wireit configuration, you'll want to modify `sfdevrc.json` and not package.json; otherwise `yarn install` scripts will keep changing it back to the default.  The properties under `wireit` in `sfdevrc.json` will overwrite the matching property in `package.json#wireit` during `yarn install`.  [Example](https://github.com/salesforcecli/cli-plugins-testkit/blob/f9b0ecd9f373d94e3daf4fbc61eb9a4d63657da0/.sfdevrc.json#L2) 
+
+You can always `yarn clean-all` to delete all the cache materials if you suspect wrong results due to caching.
+    
 | Script | Description |
 | --- | --- |
 | `yarn` / `yarn install` | Install the plugin's dependencies. |
