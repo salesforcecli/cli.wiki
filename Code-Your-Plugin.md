@@ -48,10 +48,9 @@ You can always `yarn clean-all` to delete all the cache materials if you suspect
 | `yarn lint` | Lint your source code. |
 | `yarn build` | Run `yarn clean`, `yarn compile` and `yarn lint`. |
 | `yarn postpack` | Delete the `oclif.manifest.json`. |
-| `yarn posttest` | Runs `yarn lint` after `yarn test` completes successfully. |
 | `yarn prepack` | Runs `yarn build` and generates `oclif.manifest.json` file.  |
-| `yarn pretest` | Compile your test files. |
-| `yarn test` | Run unit tests (files that match `*.test.ts` pattern). |
+| `yarn test:only` | Run unit tests (files that match `*.test.ts` pattern). |
+| `yarn test` | Unit tests, test compile/lint, and several checks to prevent breaking changes and documentation bugs |
 | `yarn test:nuts` | Run NUT tests (files that match `*.nut.ts` pattern). |
 | `yarn version` | Update README with latest commands.  |
 # Use Libraries
