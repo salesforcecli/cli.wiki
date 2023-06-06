@@ -197,13 +197,13 @@ Let's create a new command `sf call external service` that makes an HTTP request
 6. Let’s next work with the command flags. Remember that our command doesn't have any flags beyond the default ones, so remove this code inside the `CallExternalService` class which declares a flag that we no longer need:
 
     ```ts
-    public static flags = {
-        name: Flags.string({
-          description: messages.getMessage('flags.name.description'),
-          char: 'n',
-          required: false,
-        }),
-      };
+    public static readonly flags = {
+      name: Flags.string({
+      summary: messages.getMessage('flags.name.summary'),
+      char: 'n',
+      required: false,
+    }),
+  };
     ```
     Then remove the `Flags` import from `@salesforce/sf-plugins-core` at the top of the file; the `import` statement should look like this:
     ```ts
@@ -284,7 +284,15 @@ Let's next create a more complex command that connects to a Salesforce org and d
 
 2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--username` flag. Magic!
 
-    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove `flags.name.summary` from the `Messages.load()` method and the `name` entry in `public static flags`.
+    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove this `name` entry from `public static readonly flags`:
+
+    ```ts
+    name: Flags.string({
+      summary: messages.getMessage('flags.name.summary'),
+      char: 'n',
+      required: false,
+    }),
+    ```
 
    The new flag is ready! Let's now code the command functionality.
 
@@ -333,9 +341,9 @@ Let's next create a more complex command that connects to a Salesforce org and d
     ```
     Your new command should now be ready to test!
 
-7. If you haven't already, log into your test org with the `sf login org` command.  Run `sf env list` to see the orgs you've already logged into and their associated usernames. We'll use the username to test your new command.
+7. If you haven't already, log into your test org with the `sf login org web` command.  Run `sf org list` to see the orgs you've already logged into and their associated usernames. We'll use the username to test your new command.
 
-   Having to log into an org before you work with it is standard Salesforce CLI practice. Think about `sf deploy metadata`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
+   Logging into an org before you work with it is standard Salesforce CLI practice. Think about `sf project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
 8. Test your new command with `bin/dev`; replace `<your-org-username>` with your full Salesforce username (not an alias):
 
