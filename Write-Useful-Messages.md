@@ -18,9 +18,9 @@ Because the full help for `sf` commands can be long, we provide two flags to con
 
 Every `sf` command has a corresponding message file that contains all messages related to that command. Message files live in the top-level [messages](https://github.com/salesforcecli/plugin-deploy-retrieve/tree/main/messages) directory of the plug-in. 
 
-Message files use Markdown format and end in .`md`. Name your file to reflect the corresponding command. For example, the filename for the `sf deploy metadata preview` is called `deploy.metadata.preview.md`. 
+Message files use Markdown format and end in .`md`. Name your file to reflect the corresponding command. For example, the filename for the `sf project convert source` is called `convert.source.md`. 
 
-In the Markdown file, each H1 heading is a key that’s referenced in the command's code. The text after the H1 heading is displayed in the `--help` output. 
+In the Markdown file, each H1 heading is a key that’s referenced in the command's code. Most commands always have the `summary`, `description`, and `examples` keys. The text after the key's H1 heading is displayed in the `--help` output. 
 
 ## How to Load Messages
 
@@ -30,15 +30,9 @@ Here's an example of loading messages from the Markdown file `hello.world.md` in
 import { Messages } from '@salesforce/core';
 
 Messages.importMessagesDirectory(__dirname);
-const messages = Messages.load('awesome', 'hello.world', [
-  'summary',
-  'description',
-  'examples',
-  'flags.name.summary',
-  'flags.name.description',
-]);
+const messages = Messages.loadMessages('awesome', 'hello.world');
 ```
-The `summary`, `description`, and `examples` keys correspond to help for the command itself. Use the `Messages.getMessage()` method to reference them in your command class:
+Use the `messages.getMessage()` method to reference the H1 keys from the markdown file in your command class:
 
 ```typescript
   public static readonly summary = messages.getMessage('summary');
@@ -49,7 +43,7 @@ The `summary`, `description`, and `examples` keys correspond to help for the com
 The `flags.name.*` keys correspond to help for the `--name` flag. Here's how to reference them in the flag definition:
 
 ```typescript
-  public static flags = {
+  public static readonly flags = {
     name: Flags.string({
       char: 'n',
       summary: messages.getMessage('flags.name.summary'),
