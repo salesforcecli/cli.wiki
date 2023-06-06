@@ -175,7 +175,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     The Typescript files contain `import` statements for the minimum required Salesforce libraries, and scaffold some basic code. The new type names come from the value you passed to the `--name` flag.
 
-3. Open up `src/commands/call/external/service.ts` in your IDE.
+3. Open up `src/commands/call/external/service.ts` in your IDE, such as Visual Studio Code.
 
 4. Add this `import` statement to the top of the file, just above the other `import` statements:
 
@@ -209,14 +209,6 @@ Let's create a new command `sf call external service` that makes an HTTP request
     ```ts
     import { SfCommand } from '@salesforce/sf-plugins-core';
     ```
-    Finally, remove `flags.name.summary` from the `Messages.load` method; it should look like this:
-    ```ts
-    const messages = Messages.load('juliet', 'call.external.service', [
-      'summary',
-      'description',
-      'examples',
-    ]);
-    ```
 
 7. The final coding step is to update the `run` method inside the `CallExternalService` class. This method is where you put all of your logic for your command. In our case, we want our command to make an HTTP GET request to the service API and return the result. Replace the  `run` method with this code:
 
@@ -234,7 +226,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     In the preceding code, note that `this.log` logs the interesting fact to the terminal only if the `–json` flag is _not_ provided. In other words, the underlying CLI framework is smart enough to know whether to log non-JSON output, like strings, to the terminal.
 
-8. We're ready to test! Run the command from the command line using `bin/dev`.
+8. We're ready to test! Open a Terminal, either in VS Code or outside, and run the command using `bin/dev`.
 
     ```
     bin/dev call external service
