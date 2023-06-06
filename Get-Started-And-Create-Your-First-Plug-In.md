@@ -177,7 +177,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
 3. Open up `src/commands/call/external/service.ts` in your IDE.
 
-4. Add this `import` statement to the top of the file, just below the copyright header:
+4. Add this `import` statement to the top of the file, just above the other `import` statements:
 
     ```ts
     import got from 'got';
