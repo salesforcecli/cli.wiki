@@ -6,7 +6,6 @@ It’s never too early to start thinking about the messages you display for your
 * Error messages
 * Interactive prompts
 
-
 # Two Flags for Different Levels of Help
 
 Because the full help for `sf` commands can be long, we provide two flags to control how much of the content is displayed:
@@ -77,6 +76,26 @@ The sandbox name "%s" should be 10 or fewer characters.
 At runtime, the resulting error looks like this:
         
 `Error: The sandbox name "mysandboxnameisreallylong" should be 10 or fewer characters.`
+
+## Flag Groups
+
+If your command has many flags, you can group them in the `--help` output to make it easier to find a particular flag.  
+
+How many is too many? That's up to you. Run `sf org create scratch` to see an example. The help output includes the standard **FLAGS** and **GLOBAL FLAGS** groups and the command-specific **PACKAGING FLAGS** and **DEFINITION FILE OVERRIDE FLAGS** groups. 
+
+To implement a flag group, use the `helpGroup` flag property. [This example](https://github.com/salesforcecli/plugin-org/blob/main/src/commands/org/create/scratch.ts#L82) shows how to add the `--no-namespace` flag of `org create scratch` to a group called PACKAGING FLAGS:
+
+```typescript
+  public static readonly flags = {
+  ...
+      'no-namespace': Flags.boolean({
+      char: 'm',
+      summary: messages.getMessage('flags.no-namespace.summary'),
+      helpGroup: 'Packaging',
+    }),
+```
+
+In the actual `--help` output, the help group `Packaging` is rendered as **PACKAGING FLAGS**.
 
 # Writing Guidelines
 
