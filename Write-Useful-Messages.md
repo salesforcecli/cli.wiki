@@ -113,6 +113,8 @@ Use clear, concise descriptions so that users can easily understand what your co
 * The summary is the first message that displays when users run `--help` or `-h` for a specific command. The summary is also displayed as the first sentence in the *DESCRIPTION* section when using `--help`. It's also the message that’s displayed when using `--help` to list a group of commands.
 * Summaries include just enough information to tell users what the command helps them do, but are as short as possible.
 * Summaries use proper punctuation and capitalization and are complete sentences. 
+* In the Markdown file, put the entire command summary in a single line. If the summary contains a newline, only the first line is printed in the `--help`. 
+
 
 ### Command Description
 
@@ -136,10 +138,12 @@ Use clear, concise descriptions so that users can easily understand what the com
 * Flag summaries are mandatory for each flag. They are displayed in tabular form in the top *FLAGS* section of both the `--help` and `-h` output.
 * Flag summaries include just enough information to tell users what the flag does, but are as short as possible to minimize wrapping in narrow terminals.
 * For flags that accept a value, the summary describes the value that the user supplies. 
-    * For example, a good summary for the `--manifest` flag of the `sf deploy metadata` command is `Full file path for manifest (package.xml) of components to deploy.`
+    * For example, a good summary for the `--manifest` flag of the `sf project deploy start` command is `Full file path for manifest (package.xml) of components to deploy.`
 * For flags of type Boolean, which alter the behavior of a command but don't accept a value, the summary tells users what the flag makes the command do. Start these descriptions with an imperative verb. 
     * For example, the summary for the global `--json` flag is `Format output as json.`
 * Flag summaries use proper punctuation and capitalization and are complete sentences.
+* In the Markdown file, put the entire command summary in a single line. If the summary contains a newline, only the first line is printed in the `--help`. 
+* Flag properties that are defined in the command's source code, such as whether the flag is required and its default value, are automatically displayed in the `--help`.  Don't duplicate this information in the flag summary or description. 
 
 ### Flag Description
 
@@ -151,14 +155,14 @@ Use clear, concise descriptions so that users can easily understand what the com
 
 ## Examples
 
-Examples are the best way to help a user understand what a command does.  
+Examples are the best way to help a user understand what a command does. Examples are displayed in the **EXAMPLES** section of the `--help` output. They aren't displayed in the `-h` output.
 
-* Examples are required. They are displayed in the **EXAMPLES** section of the `--help` output. They aren't displayed in the `-h` output.
+* At least one example is required. 
 * For each example, provide a brief explanation. Start with an imperative and end with a colon. For example:
     * `Deploy the source files in a directory: `
 * Use long flag names (`--definition-file`) in the examples, not short names (`-f`). Long names make the example more clear. 
 * Show an example of using each required flag; you can show multiple required flags in a single example, if it makes "real world" sense. 
-* If required, provide the context in which the example runs, and the expected outcome. Don’t show the actual output, just a brief description of what it should be.  But be judicious and brief. 
+* If necessary, provide the context in which the example runs, and the expected outcome. Don’t show the actual output, just a brief description of what it should be.  But be judicious and brief. 
 * If you provide multiple examples, note how they differ and when to use one over another. 
 * Don’t duplicate information in examples that’s already in your command and flag descriptions.
 * If necessary, provide any prerequisites to help users run their own examples. Warn users of any “gotchas” they might encounter. But again, be judicious and brief.
