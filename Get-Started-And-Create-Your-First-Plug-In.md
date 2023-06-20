@@ -379,7 +379,7 @@ Congratulations!  You've successfully generated a Salesforce CLI plugin and adde
 
 * [Read more about what Salesforce CLI](Conceptual-Overview-of-Salesforce-CLI) is all about and its architecture.
 * When you're ready, read our [design guidelines](Design-Guidelines) around naming, implementing interactive commands, and more.
-* [Code your business logic.](Code-Your-Plug-In) This is the "real" development work to implement your new commands and flags. The section assumes that you've run through the Get Started examples and now need reference information to customize your plugin.
+* [Code your business logic.](Code-Your-Plugin) This is the "real" development work to implement your new commands and flags. The section assumes that you've run through the Get Started examples and now need reference information to customize your plugin.
     * You also want to [write useful messages](https://github.com/salesforcecli/cli/wiki/Write-Useful-Messages), such as `--help` output and errors.
 * [Write robust tests.](Test-Your-Plugin)
 * [Maintain your beautiful plugin.](Maintain-Your-Plugin)
