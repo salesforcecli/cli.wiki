@@ -15,7 +15,6 @@ Here's the full list of commands:
 * `sf dev generate plugin`: Generate the files for a plugin. Includes a sample `hello world` command.
 * `sf dev generate command`: Generate the initial files for a new command. 
 * `sf dev generate flag`:  Update existing command files with code for a new flag. 
-* `sf dev generate hook`: Generate the initial files for a hook into a core Salesforce CLI command. 
 * `sf dev generate library`: Generate initial files for a library that multiple CLI commands can call. 
 
 Run a command with `--help` to see more information.
