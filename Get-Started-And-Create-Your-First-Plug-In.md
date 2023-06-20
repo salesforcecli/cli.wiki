@@ -180,8 +180,12 @@ Let's create a new command `sf call external service` that makes an HTTP request
 4. Add this `import` statement to the top of the file, just above the other `import` statements:
 
     ```ts
+    // when you're ready to use the plugin for real, consider whether your users expect it to work in proxy'd environments.  
+    // If you want to support proxies, you can do something like
+    // https://github.com/forcedotcom/source-deploy-retrieve/blob/0f6e40c2f5aaddae85c25c9ec099db64537df128/src/registry/coverage.ts#L18 
     import got from 'got';
     ```
+
 
 5. Let’s now handle the JSON returned by our new command when a user runs it with the `--json` flag, which all CLI commands have by default.   We want our command to return the JSON provided by the external service’s API.  The underlying CLI framework uses the return type of the command class’ `run` method, which in this case is `CallExternalServiceResult`. So replace the code for `CallExternalServiceResult` to reflect the service’s JSON:
 
