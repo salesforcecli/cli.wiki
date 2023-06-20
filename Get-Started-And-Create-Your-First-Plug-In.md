@@ -205,6 +205,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
         public static readonly flags = {
           name: Flags.string({
             summary: messages.getMessage('flags.name.summary'),
+            description: messages.getMessage('flags.name.description'),
             char: 'n',
             required: false,
           }),
@@ -296,6 +297,7 @@ Let's next create a more complex command that connects to a Salesforce org and d
     ```ts
     name: Flags.string({
       summary: messages.getMessage('flags.name.summary'),
+      description: messages.getMessage('flags.name.description'),
       char: 'n',
       required: false,
     }),
