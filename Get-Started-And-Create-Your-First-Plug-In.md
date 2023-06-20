@@ -201,14 +201,15 @@ Let's create a new command `sf call external service` that makes an HTTP request
 6. Let’s next work with the command flags. Remember that our command doesn't have any flags beyond the default ones, so remove this code inside the `CallExternalService` class which declares a flag that we no longer need:
 
     ```ts
-    public static readonly flags = {
-      name: Flags.string({
-      summary: messages.getMessage('flags.name.summary'),
-      char: 'n',
-      required: false,
-    }),
-  };
+        public static readonly flags = {
+          name: Flags.string({
+            summary: messages.getMessage('flags.name.summary'),
+            char: 'n',
+            required: false,
+          }),
+        }
     ```
+
     Then remove the `Flags` import from `@salesforce/sf-plugins-core` at the top of the file; the `import` statement should look like this:
     ```ts
     import { SfCommand } from '@salesforce/sf-plugins-core';
