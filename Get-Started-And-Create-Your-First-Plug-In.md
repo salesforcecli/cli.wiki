@@ -172,6 +172,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
     * `src/commands/call/external/service.ts`
     * `messages/call.external.service.md`
     * `test/command/call/external/service.nut.ts`
+    * `test/command/call/external/service.test.ts`
 
     The Typescript files contain `import` statements for the minimum required Salesforce libraries, and scaffold some basic code. The new type names come from the value you passed to the `--name` flag.
 
