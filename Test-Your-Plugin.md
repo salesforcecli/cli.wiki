@@ -33,6 +33,7 @@ import { DoStuff } from '../../../../src/commands/do/stuff';
 
 describe('do:stuff', () => {
   const $$ = new TestContext();
+  let sfCommandUxStubs: ReturnType<typeof stubSfCommandUx>;
 
   beforeEach(async () => {
     // stub SfCommand's ux methods so that command output is suppressed
