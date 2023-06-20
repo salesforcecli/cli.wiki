@@ -74,7 +74,7 @@ Use the interactive plugin generator, which is itself a plugin, to create your o
     sf dev generate plugin
     ```
 
-    You're first prompted whether you're an internal Salesforce developer; we often use this tool to create our plugins too! But you should answer `n` so you're not subject to our internal requirements. You're next prompted for information to populate your new plugin, such as its name, description, author, and percentage of code coverage you want. The command clones the [plugin-template-sf GitHub repository](https://github.com/salesforcecli/plugin-template-sf) and installs the plugin's npm package dependencies using `yarn install`.
+    You're first prompted whether you're an internal Salesforce developer; we often use this tool to create our plugins too! But you should answer `n` so you're not subject to our internal requirements. You're next prompted for information to populate your new plugin, such as its name, description, author, and percentage of code coverage you want. The command will clone either the [plugin-template-sf](https://github.com/salesforcecli/plugin-template-sf) or [plugin-template-sf-external](https://github.com/salesforcecli/plugin-template-sf-external) Github repo and install the plugin's npm package dependencies using `yarn install`.
 
     When the generate command completes, the new plugin contains an example `sf hello world` command.  See [this section](#tour-the-generated-files) for a description of some of the generated files.
 
