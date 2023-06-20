@@ -269,6 +269,7 @@ Let's next create a more complex command that connects to a Salesforce org and d
     * `src/commands/connect/org.ts`
     * `messages/connect.org.md`
     * `test/command/connect/org.nut.ts`
+    * `test/command/connect/org.test.ts`
 
 2. Run this interactive command to generate a flag. In this context, "generate" means update the existing command files with the required information for the new `--username` flag:
 
