@@ -57,6 +57,8 @@ Here are some examples of how we write command-level unit tests across our codeb
 - [`org:display` unit tests](https://github.com/salesforcecli/plugin-org/blob/main/test/unit/org/display.test.ts)
 - [`org:list` unit tests](https://github.com/salesforcecli/plugin-org/blob/main/test/unit/org/list.test.ts)
 
+See the [stubUx docs](https://salesforcecli.github.io/sf-plugins-core/modules/stubUx.html) for built-in stubs for spinner/table/warning/prompt/etc
+
 # Non-Unit-Tests (NUTs)
 
 We use non-unit-tests, known as NUTs, for command-level testing. As the name implies, NUTs are automated tests that aren't unit tests. NUTs typically include integration, functional, UI, and smoke tests that require a system outside your code to accomplish the test.
