@@ -134,20 +134,14 @@ To throw an error from your command, first add the error message to your message
 Invalid Username: %s. 
 ```
 
-Load the message into your command with the `Messages.load` method and throw it using `message.createError`.  This code example builds on the sample `hello world` command. 
+Load the message into your command with the `Messages.loadMessages` method and throw it using `message.createError`.  This code example builds on the sample `hello world` command. 
 
 ```typescript
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 
 Messages.importMessagesDirectory(__dirname);
-const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
-  'summary',
-  'description',
-  'examples',
-  'flags.username.summary',
-  'error.InvalidUsername', // load the error from the messages file
-]);
+const messages = Messages.loadMessages('@salesforce/plugin-awesome', 'hello.world');
 
 export type HelloWorldResult = {
   name: string;
@@ -192,12 +186,7 @@ import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 
 Messages.importMessagesDirectory(__dirname);
-const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
-  'summary',
-  'description',
-  'examples',
-  'flags.name.summary',
-]);
+const messages = Messages.loadMessages('@salesforce/plugin-awesome', 'hello.world');
 
 export type HelloWorldResult = {
   name: string;
@@ -243,12 +232,7 @@ import { Messages } from '@salesforce/core';
 import { sleep } from '@salesforce/kit';
 
 Messages.importMessagesDirectory(__dirname);
-const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
-  'summary',
-  'description',
-  'examples',
-  'flags.name.summary',
-]);
+const messages = Messages.loadMessages('@salesforce/plugin-awesome', 'hello.world');
 
 export type HelloWorldResult = {
   name: string;
@@ -289,12 +273,7 @@ import { Messages } from '@salesforce/core';
 import { sleep } from '@salesforce/kit';
 
 Messages.importMessagesDirectory(__dirname);
-const messages = Messages.load('@salesforce/plugin-awesome', 'hello.world', [
-  'summary',
-  'description',
-  'examples',
-  'flags.name.summary',
-]);
+const messages = Messages.loadMessages('@salesforce/plugin-awesome', 'hello.world');
 
 export type HelloWorldResult = {
   name: string;
