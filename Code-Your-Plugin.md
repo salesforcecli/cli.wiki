@@ -755,22 +755,11 @@ Let's show how to add logging to the initial `hello world` command that was gene
 
 ## Logging Levels
 
-The `Logger` class wraps [`Bunyan`](https://github.com/trentm/node-bunyan), which already sets log levels. See [node-bunyan#levels](https://github.com/trentm/node-bunyan#levels) for more information.
-
-If you need to specify a log level in your code, use the [`LoggerLevel`](https://forcedotcom.github.io/sfdx-core/enums/LoggerLevel.html) enum from `@salesforce/core`. For example:
-
-```typescript
-import { Messages, Logger, LoggerLevel } from '@salesforce/core';
-...
-const log = await Logger.child('test', {
-  level: LoggerLevel.DEBUG // sets log level to 20.
-})
-...
-```
+The `Logger` class wraps [`pino`](https://github.com/pinojs/pino), which already sets log levels. See [logger.levels](https://getpino.io/#/docs/api?id=levels) for more information.
 
 ## Log Storage
 
-The CLI saves logs to a file in the global `.sf` folder; you can disable this behavior by setting the `SFDX_DISABLE_LOG_FILE` environment variable to `true`. Log files are rotated every 24 hours by default, or the rotation period specified by `SF_LOG_ROTATION_PERIOD` environment variable. See [node-bunyan#stream-type-rotating-file](https://github.com/trentm/node-bunyan#stream-type-rotating-file) for details about the rotation period format. 
+The CLI saves logs to a file in the global `.sf` folder; you can disable this behavior by setting the `SFDX_DISABLE_LOG_FILE` environment variable to `true`. A new log file is started for each day, formatted like `sf-YYYY-MM-DD.log`.  They'll be cleaned up eventually if more than 7 days old. 
 
 Log records are saved to a log file only if the log level method used is the **same level or higher** than the level set in the logger instance. 
 
@@ -782,20 +771,8 @@ log.warn('test2');  // log level: 40, same level as the logger instance so recor
 log.error('test3'); // log level: 50, above `warn` so it's saved to a file too.
 ```
 
-If you want to set a log level other than the default `warn`, pass the `level` key in an object as the second argument to `Logger.child()`. This example shows how to set the log level to `DEBUG`:
+The user can set the log level via environment variables (`SF_LOG_LEVEL=debug` or `SF_LOG_LEVEL=trace`) so it's best not to rely on code to manage your child Logger.  Let the user control the log level. 
 
-```typescript
-import { Messages, Logger, LoggerLevel } from '@salesforce/core';
+ 
 
-...
-
-const log = await Logger.child(this.ctor.name, {
-  level: LoggerLevel.DEBUG // sets log level to 20.
-})
-
-log.debug('test1'); // log level: 20, same level as the logger instance so record goes to file.
-log.warn('test2');  // log level: 40, above `debug` so it's saved to a file too.
-log.error('test3'); // log level: 50, above `debug` so it's saved to a file too.
-...
-```
 
