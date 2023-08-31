@@ -14,6 +14,7 @@
   - [Topics](Design-Guidelines-Topics)
   - [Actions](Design-Guidelines-Actions)
   - [Resources](Design-Guidelines-Resources)
+  - [Sub-Actions](Design-Guidelines-Sub-Actions)
   - [Flags](Design-Guidelines-Flags)
   - [Arguments](Design-Guidelines-Flags#Arguments)
   - [Common Actions](Design-Guidelines-Common-Actions)
