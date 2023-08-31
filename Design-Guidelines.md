@@ -8,7 +8,7 @@ We recommend that all plugins follow our core plugin style guidelines. If you wa
 
 The standard grammatical structure for an `sf` command is:
 
-```<topic> <action> <resource> [flags]```
+```<topic> <action> <resource | sub-action> [flags]```
 
 Each of these taxonomic elements has its own rules, but in all cases, the most important rule is that the command structure feels consistent. If necessary, break other rules to achieve the goal of consistency.
 
