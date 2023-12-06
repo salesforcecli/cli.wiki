@@ -36,6 +36,7 @@
   - [Writing Guidelines](Write-Useful-Messages#writing-guidelines)
 - [Test Your Plugin](Test-Your-Plugin)
 - [Maintain Your Plugin](Maintain-Your-Plugin)
+  - [Migrate Your Plugin to ESM](Migrate-Your-Plugin-to-ESM)
 - [Integrate Your Plugin With the Doctor Command](Integrate-Your-Plugin-With-the-Doctor-Command)
   - [Why Write Plugin-Specific Diagnostic Tests?](Integrate-Your-Plugin-With-the-Doctor-Command#why-write-plugin-specific-diagnostic-tests)
   - [How to Integrate Your Plugin Into the Doctor](Integrate-Your-Plugin-With-the-Doctor-Command#how-to-integrate-your-plugin-into-the-doctor)
