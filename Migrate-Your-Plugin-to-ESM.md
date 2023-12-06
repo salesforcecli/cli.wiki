@@ -1,13 +1,13 @@
-If you generated your plugin using `sf dev generate` prior to November 2023, then your plugin is written with CommonJS modules. After that point, `sf dev generate` started generating plugins using ESM modules. 
+Node.js supports two ways of packaging JavaScript and TypeScript code: [CommonJS modules](https://nodejs.org/docs/latest/api/modules.html) and [ECMAScript modules](https://nodejs.org/api/esm.html) (or _ESM_). If you generated your Salesforce CLI plugin using `sf dev generate` before November 2023, your plugin is written with CommonJS modules. After November 2023, `sf dev generate` generates plugins using ESM. 
 
-CommonJS based plugins will continue to be supported in `sf` but the general trend of the Node ecosystem is moving towards ESM, so we recommend that you eventually migrate your plugin so that you can continue using the latest and greatest.
+Salesforce will continue to support CommonJS-based plugins in `sf`. But because the Node.js ecosystem is generally moving towards ESM, we recommend that you migrate your plugin to ESM so that you can take advantage of the latest and greatest updates.
 
 ## Two Benefits and a Caveat
-There are two main benefits to using ESM
-1. Dependencies imports are more efficient, which means command executions will be faster.
-2. You can continue to use the latest versions of dependencies that have migrated to ESM. For instance, `chalk`, `got`, and `inquirer` have all migrated to ESM. You can continue to use these in CommonJS but it requires that you change your imports of those to dynamic imports (e.g. `await import('chalk')`), which can't be done as a top-level import. Migrating ESM allows you to stay on the latest without the inconvenience of dynamic imports. 
+There are two main benefits to using ESM.
+1. Dependencies imports are more efficient, and thus command executions are faster.
+2. You can seamlessly continue to use the latest versions of dependencies that have migrated to ESM. For instance, `chalk`, `got`, and `inquirer` have all migrated to ESM. While you can continue to use these dependencies in CommonJS, you must change your imports of them to dynamic imports (for example, `await import('chalk')`), but they can't be top-level imports. Migrating your plugin to ESM allows you to stay on the latest without the inconvenience of dynamic imports. 
 
-There is one important caveat to note: at the present moment linked ESM plugins are not auto-compiled at runtime. This is a limitation with the current state of ESM and Node. We expect that in the future, we'll be able to support this again but in the meantime, you'll need to either run `yarn compile` on your plugin before linking it. Or, if you are actively developing a plugin, open a separate terminal to your plugin directory and run `yarn tsc -w` so that changes are immediately compiled as you save them.
+But here's the caveat: Currently, linked ESM plugins are not auto-compiled at runtime. This is a limitation with the current state of ESM and Node.js. We hope to support this again in the future. But in the meantime, you must either run `yarn compile` on your plugin before linking it. Or, if you are actively developing a plugin, open a separate terminal to your plugin directory and run `yarn tsc -w` to immediately compile your changes as you save them. 
 
 
 ## Migrate to ESM
