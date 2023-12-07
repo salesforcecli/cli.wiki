@@ -10,17 +10,26 @@ There are two main benefits to using ESM.
 But here's the caveat: Currently, linked ESM plugins are not auto-compiled at runtime. This is a limitation with the current state of ESM and Node.js. We hope to support this again in the future. But in the meantime, you must either run `yarn compile` on your plugin before linking it. Or, if you are actively developing a plugin, open a separate terminal to your plugin directory and run `yarn tsc -w` to immediately compile your changes as you save them. 
 
 
-## Migrate to ESM
+## Steps to Migrate to ESM
 
-### Add `type: "module"` to package.json
+### Add `type: "module"` to `package.json`
 
-This tells node what kind of modules your plugin is using. Without this, node will assume your plugin is CommonJS.
+The `type` key of your plugin's `package.json` file tells Node.js what kind of modules your plugin is using. Without this key, Node.js assumes your plugin is CommonJS. Here's a pared-down example from [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/package.json):
 
-### Update `tsconfig.json`
+```
+{
+  "name": "@salesforce/plugin-org",
+  "description": "Commands to interact with Salesforce orgs",
+  <lots of stuff>
+  "type": "module"
+}
+```
 
-Your `tsconfig.json` should now extend either `@salesforce/dev-config/tsconfig-esm` or `@salesforce/dev-config/tsconfig-strict-esm`
+### Update `extends:` Key in `tsconfig.json`
 
-Likewise, `test/tsconfig.json` should now extend `@salesforce/dev-config/tsconfig-test-esm` or `@salesforce/dev-config/tsconfig-test-strict-esm`
+Your plugin's `tsconfig.json` file should now extend either `@salesforce/dev-config/tsconfig-esm` or `@salesforce/dev-config/tsconfig-strict-esm`. See [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/tsconfig.json) for an example. 
+
+Likewise, `test/tsconfig.json` should now extend `@salesforce/dev-config/tsconfig-test-esm` or `@salesforce/dev-config/tsconfig-test-strict-esm`.  Here's how [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/test/tsconfig.json) does it. 
 
 ### Update `bin` scripts
 
