@@ -84,23 +84,23 @@ Use the interactive plugin generator, which is itself a plugin, to create your o
     cd my-plugin
     ```
 
-5. To run the commands in your in-development plugin from the top-level directory that your code lives in, precede the commands with `bin/dev`. For example, to run the sample `hello world` command:
+5. To run the commands in your in-development plugin from the top-level directory that your code lives in, precede the commands with `bin/dev.js`. For example, to run the sample `hello world` command:
 
     ```
-    bin/dev hello world
-    bin/dev hello world --name Astro
+    bin/dev.js hello world
+    bin/dev.js hello world --name Astro
     ```
 
     To view the `--help` output for the command:
 
     ```
-    bin/dev hello world --help
+    bin/dev.js hello world --help
     ```
 
     As you create new commands, test them the same way. For example:
 
     ```
-    bin/dev create webcart
+    bin/dev.js create webcart
     ```
 
 5. When you’re ready to test-drive your plugin, link your in-development plugin to Salesforce CLI. From the top-level plugin directory, such as `my-plugin`, run this command (be sure to include the period at the end!):
@@ -109,11 +109,17 @@ Use the interactive plugin generator, which is itself a plugin, to create your o
     sf plugins link .
     ```
 
-   The command installs your plugin in Salesforce CLI by creating a symlink to your `my-plugin` directory. After you link your plugin, you can run your commands without using `bin/dev`. For example:
+   The command installs your plugin in Salesforce CLI by creating a symlink to your `my-plugin` directory. After you link your plugin, you can run your commands without using `bin/dev.js`. For example:
 
     ```
     sf hello world
     sf hello world -h
+    ```
+
+    You might see this warning; don't worry, it's expected and everything is working just fine:
+
+    ``` 
+    Warning: my-plugin is a linked ESM module and cannot be auto-transpiled. Existing compiled source will be used instead.
     ```
 
     The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plugin.  It's not available when using `bin/dev`.
