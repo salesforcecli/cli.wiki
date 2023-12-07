@@ -122,7 +122,7 @@ Use the interactive plugin generator, which is itself a plugin, to create your o
     Warning: my-plugin is a linked ESM module and cannot be auto-transpiled. Existing compiled source will be used instead.
     ```
 
-    The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plugin.  It's not available when using `bin/dev`.
+    The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plugin.  It's not available when using `bin/dev.js`.
 
     To unlink the plugin, run:
 
@@ -154,7 +154,7 @@ Saying hello to the world is always fun, but I’m sure you're ready to do more.
 
 ## Call an External Service
 
-Let's create a new command `sf call external service` that makes an HTTP request to an [external service](http://numbersapi.com/random/trivia?json) that returns an interesting fact about a number. The command has no flags other than the ones you get for "free" (`--help`, `-h` and `--json`). Note that when you enter the service's URL in your browser, it displays JSON with the interesting fact and some metadata about it. Okay, let's get going!
+Let's create a new command `call external service` that makes an HTTP request to an [external service](http://numbersapi.com/random/trivia?json) that returns an interesting fact about a number. The command has no flags other than the ones you get for "free" (`--help`, `-h` and `--json`). Note that when you enter the service's URL in your browser, it displays JSON with the interesting fact and some metadata about it. Okay, let's get going!
 
 1. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, into your plugin by running this command:
 
@@ -171,7 +171,7 @@ Let's create a new command `sf call external service` that makes an HTTP request
     ```
     The command prompts if you want to overwrite the existing `package.json` file, enter `y` so the file is updated with information about the new command.
 
-    The `--name` flag specifies the full colon-separated name of the command you want to create.  For example, if you want to create the command `sf do awesome stuff`, set `--name` to `do:awesome:stuff`.
+    The `--name` flag specifies the full colon-separated name of the command you want to create.  For example, if you want to create the command `do awesome stuff`, set `--name` to `do:awesome:stuff`.
 
     The command generates these files, similar to the [files associated with the `hello world` command](#tour-the-generated-files):
 
@@ -361,10 +361,10 @@ Let's next create a more complex command that connects to a Salesforce org and d
 
    Logging into an org before you work with it is standard Salesforce CLI practice. Think about `sf project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
-8. Test your new command with `bin/dev`; replace `<your-org-username>` with your full Salesforce username (not an alias):
+8. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username (not an alias):
 
     ```
-    bin/dev connect org --username <your-org-username>
+    bin/dev.js connect org --username <your-org-username>
     ```
 
     Hopefully you'll see output similar to this (the record IDs have been truncated for security):
@@ -384,7 +384,7 @@ Let's next create a more complex command that connects to a Salesforce org and d
     Make sure that the short flag name works too!
 
     ```
-    bin/dev connect org -u <your-org-username>
+    bin/dev.js connect org -u <your-org-username>
     ```
 
 Pretty cool, huh.
