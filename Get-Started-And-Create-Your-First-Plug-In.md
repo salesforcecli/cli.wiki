@@ -184,12 +184,13 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
 3. Open up `src/commands/call/external/service.ts` in your IDE, such as Visual Studio Code.
 
-4. Add this `import` statement to the top of the file, just above the other `import` statements:
+4. Add this `import` statement to the top of the file with the other `import` statements, right after the `node:url` import:
 
     ```ts
     // when you're ready to use the plugin for real, consider whether your users expect it to work in proxy'd environments.  
     // If you want to support proxies, you can do something like
     // https://github.com/forcedotcom/source-deploy-retrieve/blob/0f6e40c2f5aaddae85c25c9ec099db64537df128/src/registry/coverage.ts#L18 
+
     import got from 'got';
     ```
 
@@ -239,10 +240,10 @@ Let's create a new command `sf call external service` that makes an HTTP request
 
     In the preceding code, note that `this.log` logs the interesting fact to the terminal only if the `–json` flag is _not_ provided. In other words, the underlying CLI framework is smart enough to know whether to log non-JSON output, like strings, to the terminal.
 
-8. We're ready to test! Open a Terminal, either in VS Code or outside, and run the command using `bin/dev`.
+8. We're ready to test! Open a Terminal, either in VS Code or outside, and run the command using `bin/dev.js`.
 
     ```
-    bin/dev call external service
+    bin/dev.js call external service
     ```
     Hopefully you’ll see an interesting fact like this:
 
@@ -251,13 +252,13 @@ Let's create a new command `sf call external service` that makes an HTTP request
     Let’s try the freebie flags, the ones that are magically available even though you didn't explicitly add them. First get help for the command:
 
     ```
-    bin/dev call external service --help
+    bin/dev.js call external service --help
     ```
 
     The help message isn't very useful yet because you haven't updated the boilerplate content in `messages/call.external.service.md`. We'll show an example of updating the help in the next example. Now let's run the command again but get JSON output instead of the default human-readable:
 
     ```
-    bin/dev call external service --json
+    bin/dev.js call external service --json
     ```
 
 Good job adding a new command!  Now let’s create something more Salesforce-y.
