@@ -315,6 +315,8 @@ Let's next create a more complex command that connects to a Salesforce org and d
 4. Update your `import` statements so they import the [@salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/v3/src/exported.ts) and [jsforce](https://github.com/jsforce/jsforce) exports that you’ll use in the `run` method:
 
     ```ts
+    import { dirname } from 'node:path';
+    import { fileURLToPath } from 'node:url';
     import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
     import { Messages, AuthInfo, Connection } from '@salesforce/core';
     import { QueryResult } from 'jsforce';
@@ -357,9 +359,9 @@ Let's next create a more complex command that connects to a Salesforce org and d
     ```
     Your new command should now be ready to test!
 
-7. If you haven't already, log into your test org with the `sf login org web` command.  Run `sf org list` to see the orgs you've already logged into and their associated usernames. We'll use the username to test your new command.
+7. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames. We'll use the username to test your new command.
 
-   Logging into an org before you work with it is standard Salesforce CLI practice. Think about `sf project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
+   Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
 8. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username (not an alias):
 
