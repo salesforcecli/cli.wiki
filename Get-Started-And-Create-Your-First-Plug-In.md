@@ -159,7 +159,7 @@ Let's create a new command `call external service` that makes an HTTP request to
 1. Install [Got](https://www.npmjs.com/package/got), our recommended npm HTTP library, into your plugin by running this command:
 
     ```
-    yarn add got@^11
+    yarn add got
     ```
 
     Because the new command makes HTTP requests, you need an HTTP library. While you can use any library you want, we recommend Got because it’s simple yet full featured.
