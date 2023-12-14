@@ -122,7 +122,7 @@ Use the interactive plugin generator, which is itself a plugin, to create your o
     Warning: my-plugin is a linked ESM module and cannot be auto-transpiled. Existing compiled source will be used instead.
     ```
 
-    This warning just means that your plugin is written with ESM, which we can't auto-compile when running a command. You'll just need to ensure that your plugin has been compiled after every change. We recommend running `yarn compile --watch` in a separate terminal so that all your changes are compiled every time you save a file.
+    This warning means that your plugin is written with ESM (officially called [ECMAScript modules](https://nodejs.org/api/esm.html)), which is what our templates use. We can't auto-compile ESM when running a command, which means you must ensure that your plugin has been compiled after every change. We recommend running `yarn compile --watch` in a separate terminal so that all your changes are compiled every time you save a file.
 
 
     The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plugin.  It's not available when using `bin/dev.js`.
