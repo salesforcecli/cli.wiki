@@ -2,7 +2,7 @@ Node.js supports two ways of packaging JavaScript and TypeScript code: [CommonJS
 
 Salesforce will continue to support CommonJS-based plugins in `sf`. But because the Node.js ecosystem is generally moving towards ESM, we recommend that you migrate your plugin to ESM so that you can take advantage of the latest and greatest updates.
 
-## Two Benefits and a Caveat
+# Two Benefits and a Caveat
 There are two main benefits to using ESM.
 1. Dependencies imports are more efficient, and thus command executions are faster.
 2. You can seamlessly continue to use the latest versions of dependencies that have migrated to ESM. For instance, `chalk`, `got`, and `inquirer` have all migrated to ESM. While you can continue to use these dependencies in CommonJS, you must change your imports of them to dynamic imports (for example, `await import('chalk')`), but they can't be top-level imports. Migrating your plugin to ESM allows you to stay on the latest without the inconvenience of dynamic imports. 
@@ -10,9 +10,9 @@ There are two main benefits to using ESM.
 But here's the caveat: Currently, linked ESM plugins are not auto-compiled at runtime. This is a limitation with the current state of ESM and Node.js. We hope to support this again in the future. But in the meantime, you must either run `yarn compile` on your plugin before linking it. Or, if you are actively developing a plugin, open a separate terminal to your plugin directory and run `yarn tsc -w` to immediately compile your changes as you save them. 
 
 
-## Steps to Migrate to ESM
+# Steps to Migrate to ESM
 
-### Add `type: "module"` to `package.json`
+## Add `type: "module"` to `package.json`
 
 The `type` key of your plugin's `package.json` file tells Node.js what kind of modules your plugin is using. Without this key, Node.js assumes your plugin is CommonJS. Here's a pared-down example from [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/package.json):
 
@@ -25,17 +25,17 @@ The `type` key of your plugin's `package.json` file tells Node.js what kind of m
 }
 ```
 
-### Update the `extends:` Key in `tsconfig.json`
+## Update the `extends:` Key in `tsconfig.json`
 
 Your plugin's `tsconfig.json` file should now extend either `@salesforce/dev-config/tsconfig-esm` or `@salesforce/dev-config/tsconfig-strict-esm`. The `strict` variant adds `strict: true` to the [TSConfig file](https://www.typescriptlang.org/tsconfig#strict), which is what we recommended, and is what Salesforce CLI itself uses. See [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/tsconfig.json) for an example. 
 
 Likewise, `test/tsconfig.json` should now extend `@salesforce/dev-config/tsconfig-test-esm` or `@salesforce/dev-config/tsconfig-test-strict-esm`.  Here's how [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/test/tsconfig.json) does it. 
 
-### Update the `bin` Scripts
+## Update the `bin` Scripts
 
 Replace the contents of your plugin's `bin` directory with [these](https://github.com/oclif/hello-world-esm/tree/main/bin) files. 
  
-### Add the `.js` Extension to All File Imports
+## Add the `.js` Extension to All File Imports
 
 In ESM, all local imports must have the `.js` extension. For example:
 
@@ -62,18 +62,18 @@ after:
 import { utils } from '../utils/index.js'
 ```
 
-### Replace `require` With `import`
+## Replace `require` With `import`
 
 ESM doesn't support using `require()`, so you must replace it with `import`. For example: 
 
 before:
 ```typescript
-const fs = require('fs');
+const fs = require('node:fs');
 ```
 
 after:
 ```typescript
-import fs from "fs";
+import fs from 'node:fs';
 ```
 
 If you absolutely need `require`, because maybe you need `require.resolve`, then you can create it like this:
@@ -83,9 +83,9 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 ```
 
-### No more `import *`
+## Replace `import *` With `import`
 
-Replace `import *` with `import`. For instance:
+For example:
 
 before:
 ```typescript
@@ -101,7 +101,7 @@ import chalk from 'chalk';
 import utils from '../utils.js';
 ```
 
-### Replace `__dirname` and `__filename`
+## Replace `__dirname` and `__filename`
 
 This is most often found wherever you're instantiating `Messages`. This is how it should now be done:
 
@@ -115,7 +115,7 @@ const messages = Messages.loadMessages('my-plugin', 'my-command');
 
 `__filename` and simply be replaced with `fileURLToPath(import.meta.url)`
 
-### Update `src/index.ts`
+## Update `src/index.ts`
 
 If you used the generator then you're `src/index.ts` probably looks like this:
 ```typescript
@@ -127,13 +127,13 @@ You just need to change it to the following:
 export default {}
 ```
 
-### Use `.cjs` for `.js` config files.
+## Use `.cjs` for `.js` config files.
 
 Config files like `commitlint.config.js` should be renamed to `commitlint.config.cjs` or migrated to ESM.
 
-### Tests
+## Tests
 
-#### Update `.mocharc.json`
+### Update `.mocharc.json`
 
 Add the following so that mocha can run ESM,
 
@@ -143,7 +143,7 @@ Add the following so that mocha can run ESM,
 }
 ```
 
-#### Make imports stubbable
+### Make imports stubbable
 
 The `sinon` library can only stub ESM if **the imports in the source code must match the imports used in the tests**. 
 
