@@ -39,25 +39,25 @@ Replace the contents of your plugin's `bin` directory with [these](https://githu
 
 In ESM, all local imports must have the `.js` extension. For example:
 
-before:
+**Before:**
 ```typescript
 import { utils } from '../utils'
 ```
 
-after:
+**After:**
 ```typescript
 import { utils } from '../utils.js'
 ```
 
-If you're importing from an `index` file, you must now explicitly specify `index.js`:
+If you're importing from an `index` file, you must now explicitly specify `index.js`. 
 
-before:
+**Before:**
 
 ```typescript
 import { utils } from '../utils'
 ```
 
-after:
+**After:**
 ```typescript
 import { utils } from '../utils/index.js'
 ```
@@ -66,12 +66,12 @@ import { utils } from '../utils/index.js'
 
 ESM doesn't support using `require()`, so you must replace it with `import`. For example: 
 
-before:
+**Before:**
 ```typescript
 const fs = require('node:fs');
 ```
 
-after:
+**After:**
 ```typescript
 import fs from 'node:fs';
 ```
@@ -87,14 +87,14 @@ const require = createRequire(import.meta.url);
 
 For example:
 
-before:
+**Before:**
 ```typescript
 import * as fs from 'node:fs'
 import * as chalk from 'chalk';
 import * as utils from '../utils';
 ```
 
-after:
+**After:**
 ```typescript
 import fs from 'node:fs'
 import chalk from 'chalk';
