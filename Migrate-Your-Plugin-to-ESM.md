@@ -101,9 +101,9 @@ import chalk from 'chalk';
 import utils from '../utils.js';
 ```
 
-## Replace `__dirname` and `__filename`
+## Replace `__dirname` and `__filename` With `fileUrlToPath()`
 
-This is most often found wherever you're instantiating `Messages`. This is how it should now be done:
+ESM doesn't support the `__dirname` and `__filename` variables. You most likely use them when instantiating `Messages.` Use the `fileUrlToPath(import.meta.url)` method instead. Here's a `__dirname` example:
 
 ```typescript
 import { dirname } from 'node:path';
@@ -113,23 +113,25 @@ Messages.importMessagesDirectory(dirname(fileURLToPath(import.meta.url)));
 const messages = Messages.loadMessages('my-plugin', 'my-command');
 ```
 
-`__filename` and simply be replaced with `fileURLToPath(import.meta.url)`
+Replace `__filename` with just `fileURLToPath(import.meta.url)`.
 
 ## Update `src/index.ts`
 
-If you used the generator then you're `src/index.ts` probably looks like this:
+If you used the `dev generate plugin` command to generate your plugin, then the `src/index.ts` file probably looks like this:
+
 ```typescript
 export = {}
 ```
 
-You just need to change it to the following:
+Update the file to look like this: 
+
 ```typescript
 export default {}
 ```
 
-## Use `.cjs` for `.js` config files.
+## Rename `.js` Config Files to `.cjs`
 
-Config files like `commitlint.config.js` should be renamed to `commitlint.config.cjs` or migrated to ESM.
+Rename config files such as `commitlint.config.js` to `commitlint.config.cjs`. Alternatively, migrate the files to ESM.
 
 ## Update Your Tests
 
