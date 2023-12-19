@@ -83,7 +83,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 ```
 
-## Replace `import *` With `import`
+## Replace `import * as` With Just `import`
 
 For example:
 
@@ -131,11 +131,11 @@ export default {}
 
 Config files like `commitlint.config.js` should be renamed to `commitlint.config.cjs` or migrated to ESM.
 
-## Tests
+## Update Your Tests
 
 ### Update `.mocharc.json`
 
-Add the following so that mocha can run ESM,
+Add the following to your `.mocharc.json` file so that mocha can run ESM:
 
 ```json
 {
@@ -143,13 +143,13 @@ Add the following so that mocha can run ESM,
 }
 ```
 
-### Make imports stubbable
+### Make Imports Stubbable
 
-The `sinon` library can only stub ESM if **the imports in the source code must match the imports used in the tests**. 
+The `sinon` library can only stub ESM if **the imports in the source code match the imports used in the tests**. 
 
-For instance, if you would like to stub `writeFileSync` from `fs`, then you will to ensure that the source file and test file are importing the `fs` module in the exact same way. 
+For example, if you want to stub `writeFileSync` from `fs`, then you must ensure that the source file and test file are importing the `fs` module in the exact same way. 
 
-The first example is not stubbable because the source file uses a deconstructed import but the test file does not. The second example fixes this by using the same `import fs from 'node:fs'` in both files.
+The first example isn't stubbable because the source file uses a deconstructed `import`, but the test file doesn't. The second example fixes this by using the same `import fs from 'node:fs'` in both files.
 
 
 ❌ Not stubbable
