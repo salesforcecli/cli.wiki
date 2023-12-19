@@ -147,7 +147,7 @@ Add the following to your `.mocharc.json` file so that mocha can run ESM:
 
 ### Make Imports Stubbable
 
-The `sinon` library can only stub ESM if **the imports in the source code match the imports used in the tests**. 
+The `sinon` library can stub ESM only if **the imports in the source code match the imports used in the tests**. 
 
 For example, if you want to stub `writeFileSync` from `fs`, then you must ensure that the source file and test file are importing the `fs` module in the exact same way. 
 
