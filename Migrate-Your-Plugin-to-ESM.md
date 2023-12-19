@@ -25,19 +25,19 @@ The `type` key of your plugin's `package.json` file tells Node.js what kind of m
 }
 ```
 
-### Update `extends:` Key in `tsconfig.json`
+### Update the `extends:` Key in `tsconfig.json`
 
-Your plugin's `tsconfig.json` file should now extend either `@salesforce/dev-config/tsconfig-esm` or `@salesforce/dev-config/tsconfig-strict-esm`. See [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/tsconfig.json) for an example. 
+Your plugin's `tsconfig.json` file should now extend either `@salesforce/dev-config/tsconfig-esm` or `@salesforce/dev-config/tsconfig-strict-esm`. The `strict` variant adds `strict: true` to the [TSConfig file](https://www.typescriptlang.org/tsconfig#strict), which is what we recommended, and is what Salesforce CLI itself uses. See [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/tsconfig.json) for an example. 
 
 Likewise, `test/tsconfig.json` should now extend `@salesforce/dev-config/tsconfig-test-esm` or `@salesforce/dev-config/tsconfig-test-strict-esm`.  Here's how [plugin-org](https://github.com/salesforcecli/plugin-org/blob/main/test/tsconfig.json) does it. 
 
-### Update `bin` scripts
+### Update the `bin` Scripts
 
-Replace the contents of the `bin` directory with these: https://github.com/oclif/hello-world-esm/tree/main/bin
+Replace the contents of your plugin's `bin` directory with [these](https://github.com/oclif/hello-world-esm/tree/main/bin) files. 
  
-### Add `.js` extension to all file imports
+### Add the `.js` Extension to All File Imports
 
-In ESM all local imports must have the `.js` extension. For example:
+In ESM, all local imports must have the `.js` extension. For example:
 
 before:
 ```typescript
@@ -49,7 +49,7 @@ after:
 import { utils } from '../utils.js'
 ```
 
-If you're importing from an `index` file, then you'll have to include `index` too:
+If you're importing from an `index` file, you must now explicitly specify `index.js`:
 
 before:
 
@@ -62,9 +62,21 @@ after:
 import { utils } from '../utils/index.js'
 ```
 
-### Replace `require` with `import`
+### Replace `require` With `import`
 
-ESM does not have a `require` so you'll need to replace those with `import`. If you absolutely need `require` (perhaps you need `require.resolve`) then you can create it like this:
+ESM doesn't support using `require()`, so you must replace it with `import`. For example: 
+
+before:
+```typescript
+const fs = require('fs');
+```
+
+after:
+```typescript
+import fs from "fs";
+```
+
+If you absolutely need `require`, because maybe you need `require.resolve`, then you can create it like this:
 
 ```typescript
 import { createRequire } from 'node:module';
