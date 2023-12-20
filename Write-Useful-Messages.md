@@ -97,6 +97,67 @@ To implement a flag group, use the `helpGroup` flag property. [This example](htt
 
 In the actual `--help` output, the help group `Packaging` is rendered as **PACKAGING FLAGS**.
 
+## Topic Messages
+
+A [topic](./Design-Guidelines-Topics) is a collection or “bucket” of commands within Salesforce CLI. When you use the `--help` flag on a topic, the output includes the topic summary, a list of sub-topics, and the commands contained in the topic.  Here's sample help output for the `data` topic:
+
+```bash
+$ sf data --help
+Manage records in your org.
+
+USAGE
+  $ sf data COMMAND
+
+TOPICS
+  data create  Create a record.
+  data delete  Delete a single record or multiple records in bulk.
+  data export  Export data from your org.
+  data get     Get a single record.
+  data import  Import data to your org.
+  data query   Query records.
+  data update  Update a single record.
+  data upsert  Upsert many records.
+
+COMMANDS
+  data query   Execute a SOQL query.
+  data resume  View the status of a bulk data load job or batch.
+```
+
+You write topic summaries in the `package.json` file in the top-level directory of your plugin; they aren't in the Markdown files in the `messages` directory like other help messages. In the `package.json` file, topic summaries live in the `topics` sub-object of the `oclif` object and are defined with a `description` property. Here's a snippet of the `package.json` file of the [`plugin-data` plugin](https://github.com/salesforcecli/plugin-data/blob/main/package.json) which specifies the topic summary of the `data` topic and its subtopics:
+
+```json
+      "data": {
+        "description": "Manage records in your org.",
+        "longDescription": "Use the data commands to manipulate records in your org. Commands are available to help you work with various APIs. Import CSV files with the Bulk API V2. Export and import data with the SObject Tree Save API. Perform simple CRUD operations on individual records with the REST API.",
+        "subtopics": {
+          "create": {
+            "description": "Create a record."
+          },
+          "delete": {
+            "description": "Delete a single record or multiple records in bulk."
+          },
+          "export": {
+            "description": "Export data from your org."
+          },
+          "get": {
+            "description": "Get a single record."
+          },
+          "import": {
+            "description": "Import data to your org."
+          },
+          "query": {
+            "description": "Query records."
+          },
+          "update": {
+            "description": "Update a single record."
+          },
+          "upsert": {
+            "description": "Upsert many records."
+          }
+        }
+      }
+```
+
 # Writing Guidelines
 
 While you're free to write your messages in any style you want, we recommend that you follow these guidelines so that your commands feel similar to the core Salesforce CLI commands. See the [message file](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/messages/deploy.metadata.md) for the `sf deploy metadata` command for an example.
