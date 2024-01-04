@@ -177,18 +177,23 @@ The [`Messages`](https://github.com/forcedotcom/sfdx-core/blob/main/src/messages
 
 ## Error Codes
 
-When commands error, most times they return with an exit code of 1.  However, you may choose to use another exit code in certain situations.  The Salesforce CLI uses these exit codes:
+When a CLI command encounters an error, it usually return an exit code of 1. If you don't include any error handling code in your command, oclif handles the error and its default exit code is 1. Similarly, a successful command execution returns a 0 exit code by default.
+
+You can use a different exit code if you want. You must, however, use only those codes that aren't currently being used by Salesforce CLI, or are reserved for its future use. This table shows these error codes.
 
 | Error Code | Description |
 | --- | --- |
-| 0 | The command executed successfully |
-| 1 | The command did not execute successfully |
-| 2 | oclif detected errors, typically issues with flags |
-| 10 | TypeErrors, which are typically problems in client code |
-| 20 | GACKs, which are problems in Salesforce server code |
-| 68 | Partial success, such as deploying only some requested metadata |
-| 69 | Request still in progress or timed out |
-| 130 | Termination signals, such as pressing Ctrl+C |
+| 0 | The command executed successfully. |
+| 1 | The command didn't execute successfully. |
+| 2 | oclif detected errors, typically issues with flags. |
+| 3 - 9 | Reserved for future use by Salesforce CLI.|
+| 10 | TypeErrors, which are typically problems in client code. |
+| 11 - 19| Reserved for future use by Salesforce CLI.|
+| 20 | GACKs, which are problems in Salesforce server code. |
+| 21 - 29| Reserved for future use by Salesforce CLI.|
+| 68 | Partial success, such as deploying only some requested metadata. |
+| 69 | Request still in progress, or the request timed out. |
+| 130 | The command received a termination signal, such as the user pressing Ctrl+C. |
 
 ## Prompt the User
 
