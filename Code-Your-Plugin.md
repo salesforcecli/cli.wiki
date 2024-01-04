@@ -183,7 +183,7 @@ When commands error, most times they return with an exit code of 1.  However, yo
 | --- | --- |
 | 0 | The command executed successfully |
 | 1 | The command did not execute successfully |
-| 2 | oclif framework detected errors |
+| 2 | oclif detected errors, typically issues with flags |
 | 10 | TypeErrors, which are typically problems in client code |
 | 20 | GACKs, which are problems in Salesforce server code |
 | 68 | Partial success, such as deploying only some requested metadata |
