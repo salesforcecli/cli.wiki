@@ -173,7 +173,22 @@ When a user runs the command and runs into the error, it's automatically preface
 
 `Error: Invalid Username: doesnt@work.org`
 
-The [`Messages`](https://github.com/forcedotcom/sfdx-core/blob/main/src/messages.ts) class also contains the `createWarning` and `createInfo` methods for warnings and informational output. 
+The [`Messages`](https://github.com/forcedotcom/sfdx-core/blob/main/src/messages.ts) class also contains the `createWarning` and `createInfo` methods for warnings and informational output.
+
+## Error Codes
+
+When commands error, most times they return with an exit code of 1.  However, you may choose to use another exit code in certain situations.  The Salesforce CLI uses these exit codes:
+
+| Error Code | Description |
+| --- | --- |
+| 0 | The command executed successfully |
+| 1 | The command did not execute successfully |
+| 2 | oclif framework detected errors |
+| 10 | TypeErrors, which are typically problems in client code |
+| 20 | GACKs, which are problems in Salesforce server code |
+| 68 | Partial success, such as deploying only some requested metadata |
+| 69 | Request still in progress or timed out |
+| 130 | Termination signals, such as pressing Ctrl+C |
 
 ## Prompt the User
 
