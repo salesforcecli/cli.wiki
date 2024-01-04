@@ -177,7 +177,7 @@ The [`Messages`](https://github.com/forcedotcom/sfdx-core/blob/main/src/messages
 
 ## Error Codes
 
-When a CLI command encounters an error, it usually return an exit code of 1. If you don't include any error handling code in your command, oclif handles the error and its default exit code is 1. Similarly, a successful command execution returns a 0 exit code by default.
+When a CLI command encounters an error, it usually returns an exit code of 1. If you don't include any error handling code in your command, oclif handles the error and its default exit code is 1. Similarly, a successful command execution returns a 0 exit code by default.
 
 You can use a different exit code if you want. You must, however, use only those codes that aren't currently being used by Salesforce CLI, or are reserved for its future use. This table shows these error codes.
 
