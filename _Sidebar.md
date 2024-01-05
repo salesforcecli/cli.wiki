@@ -29,6 +29,7 @@
   - [Command Properties](Code-Your-Plugin#command-properties)
   - [Command Flags](Code-Your-Plugin#command-flags)
   - [Add Logging](Code-Your-Plugin#add-logging)
+  - [Hooks](Code-Your-Plugin#hooks)
 - [Debug Your Plugin](Debug-Your-Plugin)
 - [Write Useful Messages](Write-Useful-Messages)
   - [Two Flags for Different Levels of Help](Write-Useful-Messages#two-flags-for-different-levels-of-help)
