@@ -44,7 +44,7 @@ Before you generate a new Salesforce plugin, set up these prerequisites.
 
 4. Install or update Salesforce CLI.
 
-    If you don’t have Salesforce CLI installed on your computer, see [Install the Salesforce CLI in the Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli). After installing, update Salesforce CLI to ensure you’re on the latest version; this command updates both executables.
+    If you don’t have Salesforce CLI installed on your computer, see [Install the Salesforce CLI in the Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli). After installing, update Salesforce CLI to ensure you’re on the latest version.
 
     ```
     sf update
