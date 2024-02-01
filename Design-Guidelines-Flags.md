@@ -31,7 +31,7 @@ The core Salesforce CLI commands use these flag naming patterns:
 * ID values
   * Short name: `-i`
   * Long name: The type of ID, such as `--testrun-id`
-* File paths
+* Files
   * Short name: `-f`
   * Long name: The type of file, such as `--csv-file` or `--definition-file`
 * Directory paths
