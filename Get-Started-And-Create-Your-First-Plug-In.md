@@ -151,7 +151,7 @@ The `sf` plug-In Generator creates many files, some that support the entire plug
 |`messages/hello.world.md`|Markdown file that contains the messages that make up the command help and errors. |
 |`test/commands/hello/world.test.ts`|Unit tests. |
 |`test/commands/hello/world.nut.ts`|Complex integration, smoke, and end-to-end tests. Also known as NUTS (non-unit-tests.)|
-|`.github/workflows/*.yml`|Sample [GitHub Actions](https://docs.github.com/en/actions) workflow files for testing, releasing, and publishing your plugin.|
+|`.github/workflows/*.yml`|Sample [GitHub Actions](https://docs.github.com/en/actions) workflow files for testing, releasing, and publishing your plugin. See [this repo](https://github.com/salesforcecli/github-workflows) for how the Salesforce CLI developer team uses GitHub Actions. |
 
 # Add More Commands
 
