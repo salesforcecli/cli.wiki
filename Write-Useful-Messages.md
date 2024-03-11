@@ -28,10 +28,10 @@ Here's an example of loading messages from the Markdown file `hello.world.md` in
 ```typescript
 import { Messages } from '@salesforce/core';
 
-Messages.importMessagesDirectory(__dirname);
+Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('awesome', 'hello.world');
 ```
-Use the `messages.getMessage()` method to reference the H1 keys from the markdown file in your command class:
+Use the `messages.getMessage()` or `messages.getMessages()` methods to reference the H1 keys from the markdown file in your command class:
 
 ```typescript
   public static readonly summary = messages.getMessage('summary');
