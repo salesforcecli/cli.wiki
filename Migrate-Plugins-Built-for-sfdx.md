@@ -4,8 +4,8 @@ You can install and use plugins originally built for `sfdx` in `sf`, although th
 
 If you haven't already, update `@oclif` and the `@salesforce/core` library to their current versions.
 
-1. Update to v2 of `@oclif/core` by following [this document](https://github.com/oclif/core/blob/main/MIGRATION.md).
-2. Update to v3 of `@salesforce/core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/v3/MIGRATING_V2-V3.md). We also discuss converting your messages files later in this document.
+1. Update to v3 of `@oclif/core` by following [this document](https://github.com/oclif/core/blob/main/guides/V3_MIGRATION.md).
+2. Update to v7 of `@salesforce/core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/main/MIGRATING_V6-V7.md). There are documents detailing every major change, and upgrade tips at the root of the repository, which might be helpful if you're upgrading from an old version.
 
 # Tools and Tips to Help You Migrate Your Plugin
 
@@ -21,7 +21,7 @@ Be aware that some of these eslint rules automatically change some of your code 
 
 ## Migrate Messages to Markdown
 
-Although v3 of `@salesforce/core` works with your existing JSON message files, we recommend that you migrate them to Markdown. Message files contain the `--help` content and error messages. 
+Although v3+ of `@salesforce/core` works with your existing JSON message files, we recommend that you migrate them to Markdown. Message files contain the `--help` content and error messages. 
 
 1. If you haven't already, install `plugin-dev`:
 
@@ -45,7 +45,7 @@ Although v3 of `@salesforce/core` works with your existing JSON message files, w
 
 ## Dynamic Help and Error Messages
 
-Messages in v3 of `@salesforce/core` support dynamic references to the command and Salesforce CLI binary names. Specifically, the placeholder `<%= config.bin %>` refers to the binary name (`sfdx` or `sf`) and `<%= command.id %>` refers to the command.
+Messages in v3+ of `@salesforce/core` support dynamic references to the command and Salesforce CLI binary names. Specifically, the placeholder `<%= config.bin %>` refers to the binary name (`sfdx` or `sf`) and `<%= command.id %>` refers to the command.
 If your plugin supports both `sfdx` and `sf`, use these placeholders in message files rather than hardcoding the command and CLI executable name. This way you won't need to rewrite the messages when you change your command structure or name.
 
 Here's an example from the Markdown [message file](https://github.com/salesforcecli/plugin-org/blob/main/messages/delete_sandbox.md) for the `org delete sandbox` command:
@@ -161,7 +161,7 @@ const conn = flags['target-org'].getConnection([flags.api-version]);
 
 After you run `yarn remove @salesforce/command` you might see that you were also using its `test` library, based on `fancy-test`.
 
-`sfdx-core` v3 includes better tools for mocking auths/orgs/projects/users/connections. See its [docs](https://github.com/forcedotcom/sfdx-core#using-testsetup).
+`sfdx-core` v3+ includes better tools for mocking auths/orgs/projects/users/connections. See its [docs](https://github.com/forcedotcom/sfdx-core#using-testsetup).
 
 This [example](https://github.com/salesforcecli/plugin-data/blob/bdbcca4a9188dcfc06ce4fa13ddbd5f2b3f5ba83/test/commands/data/create/record.test.ts#L1) uses TestSetup to mock an org/connection and calls a command's `run` method.
 
