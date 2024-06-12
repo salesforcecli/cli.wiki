@@ -127,17 +127,23 @@ Use the interactive plugin generator, which is itself a plugin, to create your o
 
     The `-h` flag, which displays a shorter version of help messages, is available only when you link or install the plugin.  It's not available when using `bin/dev.js`.
 
-    To unlink the plugin, run:
-
-    ```
-    sf plugins unlink .
-    ```
-
-    To see which plugins you've installed or linked, run:
+    To see which plugins you've installed or linked, including your new plugin, run:
 
     ```
     sf plugins --core
     ```
+    Your linked plugin is listed like this in the output:
+
+    ```
+    my-plugin 1.0.0 (link) /Users/astro/salesforce-plugins/my-plugin
+    ```
+
+    To unlink the plugin, run:
+    ```
+    sf plugins unlink .
+    ```
+
+
 
 # Tour the Generated Files
 
