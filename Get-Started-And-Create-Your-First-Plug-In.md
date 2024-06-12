@@ -195,13 +195,9 @@ Let's create a new command `call external service` that makes an HTTP request to
 
 3. Open up `src/commands/call/external/service.ts` in your IDE, such as Visual Studio Code.
 
-4. Add this `import` statement to the top of the file with the other `import` statements, right after the `node:url` import:
+4. Add this `import` statement to the top of the file with the other `import` statements:
 
     ```ts
-    // when you're ready to use the plugin for real, consider whether your users expect it to work in proxy'd environments.  
-    // If you want to support proxies, you can do something like
-    // https://github.com/forcedotcom/source-deploy-retrieve/blob/0f6e40c2f5aaddae85c25c9ec099db64537df128/src/registry/coverage.ts#L18 
-
     import got from 'got';
     ```
 
