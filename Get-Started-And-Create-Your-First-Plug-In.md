@@ -365,14 +365,14 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     ```
     Your new command should now be ready to test!
 
-7. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames. We'll use the username to test your new command.
+7. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username to test your new command.
 
    Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
-8. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username (not an alias):
+8. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username or alias:
 
     ```
-    bin/dev.js connect org --username <your-org-username>
+    bin/dev.js connect org --target-org <your-org-username>
     ```
 
     Hopefully you'll see output similar to this (the record IDs have been truncated for security):
@@ -392,7 +392,7 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     Make sure that the short flag name works too!
 
     ```
-    bin/dev.js connect org -u <your-org-username>
+    bin/dev.js connect org -o <your-org-username>
     ```
 
 Pretty cool, huh.
