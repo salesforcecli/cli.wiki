@@ -288,7 +288,7 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     * `test/command/connect/org.nut.ts`
     * `test/command/connect/org.test.ts`
 
-2. Run this interactive command to generate a flag. In this context, "generate" means update the existing command files with the required information for the new `--username` flag:
+2. Run this interactive command to generate a flag. In this context, "generate" means update the existing command files with the required information for the new `--target-org` flag:
 
     ```
     sf dev generate flag
