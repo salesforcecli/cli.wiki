@@ -272,7 +272,9 @@ Good job adding a new command!  Now let’s create something more Salesforce-y.
 
 ## Connect to a Salesforce Org (CURRENTLY BEING UPDATED)
 
-Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. The command has one new flag, `--target-org`, with short name `-o`, for specifying the username or alias of an org you’ve previously logged into (AKA authorized) with the `sf login org` command. Do you recognize the flag?  It's a standard flag that many of the core Salesforce CLI commands use, such as `project deploy start`.  You can use it too, which saves you a bunch of coding as you'll see. 
+Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. 
+
+The command has one new flag, `--target-org`, with short name `-o`, for specifying the username or alias of an org you’ve previously logged into (AKA authorized) with the `login org` command. Do you recognize the flag?  It's a standard flag that many of the core Salesforce CLI commands use, such as `project deploy start`. You can use the flag too, including its existing code to connect to an org.  Let's give it a try.  
 
 1. In a terminal, change to the top-level directory of your plugin and run this command to generate the initial command files; answer `y` to overwrite the `package.json` file:
 
