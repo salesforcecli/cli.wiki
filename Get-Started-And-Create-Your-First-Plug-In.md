@@ -295,18 +295,15 @@ Let's next create a more complex command that connects to a Salesforce org and d
     Be sure you specify these properties of the new flag when prompted:
 
     * Command to add a new flag: `connect org`
-    * Type: `string`
-    * Flag name: `username`
-    * Short description (summary): `Login username of the Salesforce org you want to connect to.`
-    * Short name: `u`
-    * Required: `Y`
-    * Multiple times: `N`
+    * Type: `requiredOrg`
+    * Use standard definition: Y
+    * Flag name: --target-org (default)
 
     The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.
 
-2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--username` flag. Magic!
+2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--target-org` flag. Magic!
 
-    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy, remove this code that you no longer need.  In particular, remove this `name` entry from `public static readonly flags`:
+    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy and not have code you don't need, remove this `name` entry from `public static readonly flags`:
 
     ```ts
     name: Flags.string({
