@@ -299,7 +299,7 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     * Command to add a new flag: `connect org`
     * Type: `requiredOrg`
     * Use standard definition: Y
-    * Flag name: --target-org (default)
+    * Flag name: `--target-org` (default)
 
     The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.
 
