@@ -422,9 +422,20 @@ Here's a brief overview of the various class properties you can set to alter the
 
 Add flags to your commands to allow user input to modify the behavior of the command.  
 
+To get started quickly with your new flag, run this interactive command in your plugin directory:
+
+```
+sf dev generate flag
+```
+
 ## "Free" Flags
 
-All commands automatically support the `--help` and `-h` flags for displaying long and short command help, respectively. If your command extends the base `SfCommand` class, it also supports the `--json` flag by default.
+All commands automatically support the `--help` and `-h` flags for displaying long and short command help, respectively. 
+
+If your command extends the base `SfCommand` class, it also supports these flags by default:
+
+- `--json` : Format output as JSON.
+- `--flags-dir` : Import flag values from a file. 
 
 ## Flag Properties
 
