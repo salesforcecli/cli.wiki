@@ -321,47 +321,43 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
 4. Update your `import` statements so they import the [@salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/v3/src/exported.ts) and [jsforce](https://github.com/jsforce/jsforce) exports that you’ll use in the `run` method:
 
     ```ts
-    import { dirname } from 'node:path';
-    import { fileURLToPath } from 'node:url';
     import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
-    import { Messages, AuthInfo, Connection } from '@salesforce/core';
-    import { QueryResult } from 'jsforce';
+    import { Messages } from '@salesforce/core';
     ```
 5. Update the command’s return type (`ConnectOrgResult`) with this code:
 
     ```ts
-    export type ConnectOrgResult = QueryResult<{ Name: string; Id: string }>;
+    export type ConnectOrgResult = Array<{ Name: string; Id: string }>;
     ```
 6. Update the `run` method with this code:
 
     ```ts
-     public async run(): Promise<ConnectOrgResult> {
-        // parse the provided flags
-        const { flags } = await this.parse(ConnectOrg);
+    public async run(): Promise<ConnectOrgResult> {
+      // parse the provided flags
+      const { flags } = await this.parse(ConnectOrg);
 
-        this.log(`Connecting to ${flags.username}...`);
+      // Get the orgId from the Org instance stored in the `target-org` flag
+      const orgId = flags['target-org'].getOrgId();
+      // Get the connection from the Org instance stored in the `target-org` flag
+      const connection = flags['target-org'].getConnection();
 
-        // Initialize the authorization for the provided username
-        const authInfo = await AuthInfo.create({ username: flags.username });
+      this.log(`Connected to ${flags['target-org'].getUsername()} (${orgId}) with API version ${connection.version}`);
 
-        // Create a connection to the org
-        const connection = await Connection.create({ authInfo });
-        this.log(`Connected to ${flags.username} (${authInfo.getFields().orgId}) with API version ${connection.version}`);
+      // Use the connection to execute a SOQL query against the org
+      const result = await connection.query<{ Name: string; Id: string }>('SELECT Id, Name FROM Account');
 
-        // Use the connection to execute a SOQL query against the org
-        const result = await connection.query<{ Name: string; Id: string }>('SELECT Id, Name FROM Account');
-
-        // Log the results
-        if (result.records.length > 0) {
-          this.log('Found the following Accounts:');
-          for (const record of result.records) {
-            this.log(`  • ${record.Name}: ${record.Id}`);
-          }
-        } else {
-          this.log('No Accounts found.');
+      // Log the results
+      if (result.records.length > 0) {
+        this.log('Found the following Accounts:');
+        for (const record of result.records) {
+          this.log(`  • ${record.Name}: ${record.Id}`);
         }
-        return result;
+      } else {
+        this.log('No Accounts found.');
       }
+
+      return result.records;
+    }
     ```
     Your new command should now be ready to test!
 
