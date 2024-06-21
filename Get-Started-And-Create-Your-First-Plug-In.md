@@ -303,7 +303,7 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
 
     The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.
 
-2. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--target-org` flag. Magic!
+3. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--target-org` flag. Magic!
 
     Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy and not have code you don't need, remove this `name` entry from `public static readonly flags`:
 
@@ -318,18 +318,12 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
 
    The new flag is ready! Let's now code the command functionality.
 
-4. Update your `import` statements so they import the [@salesforce/core](https://github.com/forcedotcom/sfdx-core/blob/v3/src/exported.ts) and [jsforce](https://github.com/jsforce/jsforce) exports that you’ll use in the `run` method:
-
-    ```ts
-    import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
-    import { Messages } from '@salesforce/core';
-    ```
-5. Update the command’s return type (`ConnectOrgResult`) with this code:
+4. Update the command’s return type (`ConnectOrgResult`) with this code:
 
     ```ts
     export type ConnectOrgResult = Array<{ Name: string; Id: string }>;
     ```
-6. Update the `run` method with this code:
+5. Update the `run` method with this code:
 
     ```ts
     public async run(): Promise<ConnectOrgResult> {
@@ -361,11 +355,11 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     ```
     Your new command should now be ready to test!
 
-7. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username to test your new command.
+6. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username to test your new command.
 
    Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
-8. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username or alias:
+7. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username or alias:
 
     ```
     bin/dev.js connect org --target-org <your-org-username>
