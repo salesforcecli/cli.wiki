@@ -270,7 +270,7 @@ Let's create a new command `call external service` that makes an HTTP request to
 
 Good job adding a new command!  Now let’s create something more Salesforce-y.
 
-## Connect to a Salesforce Org (CURRENTLY BEING UPDATED)
+## Connect to a Salesforce Org
 
 Let's next create a more complex command that connects to a Salesforce org and displays a list of all Account names and IDs. 
 
@@ -365,10 +365,10 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
 
    Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (also via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
-7. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username or alias:
+7. Test your new command with `bin/dev.js`; replace `<org-username-or-alias>` with the username or alias of the org you just logged into:
 
     ```
-    bin/dev.js connect org --target-org <your-org-username>
+    bin/dev.js connect org --target-org <org-username-or-alias>
     ```
 
     Hopefully you'll see output similar to this (the record IDs have been truncated for security):
