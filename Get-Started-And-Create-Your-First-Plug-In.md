@@ -303,9 +303,15 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
 
     The command updates two files: `src/commands/connect/org.ts` with the new flag code and `messages/connect.org.md` with a new entry for the flag's summary, which is displayed when you run the command with the `--help` flag.
 
-3. Open `src/commands/connect/org.ts` in your IDE and review the new code for the `--target-org` flag. Magic!
+3. Open `src/commands/connect/org.ts` in your IDE and review the new generated code for the `--target-org` flag:
 
-    Note that `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command. Just to keep things tidy and not have code you don't need, remove this `name` entry from `public static readonly flags`:
+    ```ts
+        'target-org': Flags.requiredOrg(),
+    ```
+
+    Because we're using _existing_ code for the flag, the single line of code is all you need -- magic!
+
+4. Because `org.ts` still contains code for the `--name` flag, which was added automatically when you originally generated the command, remove it now, just to keep things tidy. This is the code you can remove from `public static readonly flags`:
 
     ```ts
     name: Flags.string({
@@ -355,9 +361,9 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     ```
     Your new command should now be ready to test!
 
-6. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username to test your new command.
+6. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username or alias to test your new command.
 
-   Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
+   Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (also via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
 7. Test your new command with `bin/dev.js`; replace `<your-org-username>` with your full Salesforce username or alias:
 
@@ -368,8 +374,7 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     Hopefully you'll see output similar to this (the record IDs have been truncated for security):
 
     ```
-    Connecting to <your-org-username>...
-    Connected to <your-org-username> (<your-org-id>) with API version 56.0
+    Connected to <your-org-username> (<your-org-id>) with API version 61.0
     Found the following Accounts:`
       • Acme: 001B...`
       • salesforce.com: 001B...`
