@@ -430,12 +430,24 @@ sf dev generate flag
 
 ## "Free" Flags
 
-All commands automatically support the `--help` and `-h` flags for displaying long and short command help, respectively. 
+All commands automatically have the `--help` and `-h` flags for displaying long and short command help, respectively. 
 
-If your command extends the base `SfCommand` class, it also supports these flags by default:
+If your command extends the base `SfCommand` class, it also has these flags by default:
 
 - `--json` : Format output as JSON.
 - `--flags-dir` : Import flag values from a file. 
+
+## Built-In Flags
+
+If you pick one of these standard flag types when you run `dev generate flag`, you don't need to write any code at all to make it work!
+
+- `optionalHub` (corresponds to the standard `--target-dev-hub` flag)
+- `requiredlHub` (corresponds to the standard `--target-dev-hub` flag)
+- `optionalOrg` (corresponds to the standard `--target-org` flag)
+- `requiredOrg` (corresponds to the standard `--target-org` flag)
+- `orgApiVersion` (corresponds to the standard `--api-version` flag)
+
+Instead, you can simply use the existing Salesforce CLI code to make the flag work the same way as it does in other CLI commands, and even use the standard definition (flag long and short name, description, default value).  The `dev generate flag` command prompts you for all the information. 
 
 ## Flag Properties
 
