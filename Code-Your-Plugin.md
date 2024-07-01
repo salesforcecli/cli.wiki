@@ -439,7 +439,7 @@ If your command extends the base `SfCommand` class, it also has these flags by d
 
 ## Built-In Flags
 
-If you pick one of these standard flag types when you run `dev generate flag`, you don't need to write any code at all to make it work!
+If you pick one of these flag types when you run `dev generate flag`, you don't need to write any code at all to make it work!
 
 - `optionalHub` (corresponds to the standard `--target-dev-hub` flag)
 - `requiredlHub` (corresponds to the standard `--target-dev-hub` flag)
