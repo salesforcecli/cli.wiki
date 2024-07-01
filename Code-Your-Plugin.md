@@ -428,7 +428,7 @@ To get started quickly with your new flag, run this interactive command in your 
 sf dev generate flag
 ```
 
-## "Free" Flags
+## Global Flags
 
 All commands automatically have the `--help` and `-h` flags for displaying long and short command help, respectively. 
 
