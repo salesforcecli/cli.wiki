@@ -2,7 +2,7 @@ Flags (sometimes called options), provide specific values for a single execution
 
 We highly discourage flags that branch the behavior of the command based on a value. For simplicity and ease of use, every command should perform one distinct task. The command's flags can modify how that task executes, but the flags shouldn't change the command's fundamental nature.
 
-When creating a flag that accepts multiple values, and you use the `multiple:true` [flag property](./Code-Your-Plugin#flag-properties), users specify the flag multiple times rather than once with a comma-separated list of the values. For example, `--metadata` accepts multiple values and users run the command this way:
+When creating a flag that accepts multiple values, we recommend you use the `multiple:true` [flag property](./Code-Your-Plugin#flag-properties). We also then encourage your users to specify the flag multiple times rather than once with a comma-separated list of the values. For example, `--metadata` accepts multiple values and users run the command this way:
 
 `sf project deploy start --metadata ApexClass:MyClass --metadata ApexClass:MyOtherClass`
   
