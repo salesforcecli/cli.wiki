@@ -404,12 +404,12 @@ We recommend that you install the [eslint plugin](https://marketplace.visualstud
 
 If you extend the base [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html), you get lots of out-of-the-box functionality to develop highly usable commands.  Our command generator (`sf dev generate command`) creates a Typescript class for your new command that automatically extends `SfCommand`.
 
-Here's a brief overview of the various class properties you can set to alter the behavior of your command. Check out [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) and the [oclif docs](oclif.io) to dig a little deeper. To see many of these properties in action, take a look at the [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L25), which implements the `sf deploy metadata` core Salesforce CLI command. 
+Here's a brief overview of the various class properties you can set to alter the behavior of your command. Check out [`SfCommand` class](https://salesforcecli.github.io/sf-plugins-core/classes/sfcommand.html) and the [oclif docs](oclif.io) to dig a little deeper. To see many of these properties in action, take a look at the [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/project/deploy/start.ts#L34), which implements the `sf project deploy start` core Salesforce CLI command. 
 
 * `summary` - String that briefly describes the purpose of the command. Displayed with the `--help | -h` flags. 
 * `description` - String that provides a more in-depth explanation of the command. Displayed with the `--help` flag. 
 * `examples` - Array of strings that provide examples of how to use the command. Displayed with the `--help` flag. Pro tip: Rather than "hard code" the CLI command name in the corresponding messages Markdown file, such as `sf hello world`, use the string `<%= config.bin %> <%= command.id %>` instead. The CLI framework automatically inserts the command. 
-* `aliases` - Array of strings that describe the different names that this command can be invoked by.
+* `aliases` - Array of strings that describe the different names that this command can be invoked by. This is typically used only for backwards compatibility when command naming changes are made.
 * `state` - Set to `beta` if you want your command to warn users that it's still in development.
 * `hidden` - Set to `true` if you want to hide your command from users.
 * `configurationVariablesSection` - [`HelpSection`](https://github.com/salesforcecli/sf-plugins-core/blob/main/src/util.ts#L17) that describes the configuration variables that can be used with this command. Only used for displaying help with the `--help` flag.
