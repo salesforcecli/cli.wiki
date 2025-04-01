@@ -45,7 +45,7 @@ See the [Salesforce CLI Status](https://github.com/salesforcecli/status) page fo
 
 ## Open Source Repositories
 
-All the code that makes up the core Salesforce CLI is open sourced in GitHub repositories, from the [top-level cli](https://github.com/salesforcecli/cli) package to the individual plugins, such as [plugin-deploy-retrieve](https://github.com/salesforcecli/plugin-deploy-retrieve) and [plugin-login](https://github.com/salesforcecli/plugin-login). We highly recommend that you study this code to learn the best practices of Salesforce CLI plugin development.
+All the code that makes up the core Salesforce CLI is open sourced in GitHub repositories, from the [top-level cli](https://github.com/salesforcecli/cli) package to the individual plugins, such as [plugin-deploy-retrieve](https://github.com/salesforcecli/plugin-deploy-retrieve) and [plugin-org](https://github.com/salesforcecli/plugin-org). We highly recommend that you study this code to learn the best practices of Salesforce CLI plugin development.
 
 ## Open CLI Framework (oclif)
 
