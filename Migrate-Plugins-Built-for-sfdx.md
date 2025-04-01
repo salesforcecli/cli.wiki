@@ -23,13 +23,7 @@ Be aware that some of these eslint rules automatically change some of your code 
 
 Although v3+ of `@salesforce/core` works with your existing JSON message files, we recommend that you migrate them to Markdown. Message files contain the `--help` content and error messages. 
 
-1. If you haven't already, install `plugin-dev`:
-
-    ```bash
-    sf plugins install dev
-    ```
-
-2. From the top-level directory of your plugin, run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file to get you started. For example:
+1. From the top-level directory of your plugin, run the `dev convert messages` command to convert an existing JSON file to a first-draft Markdown file to get you started. For example:
 
     ```bash
     sf dev convert messages --file-name messages/mycommand.json
@@ -37,11 +31,11 @@ Although v3+ of `@salesforce/core` works with your existing JSON message files, 
 
     In this case, the command generates the Markdown file `messages/mycommand.md`.
 
-3. Edit the resulting Markdown file to ensure your messages look good. See the next section for a tip to reduce maintenance, and then [Write Useful Messages](Write-Useful-Messages) for general information about writing messages.
+2. Edit the resulting Markdown file to ensure your messages look good. See the next section for a tip to reduce maintenance, and then [Write Useful Messages](Write-Useful-Messages) for general information about writing messages.
 
-4. Run `sf dev audit messages` to find missing or unused messages, then update your code to add or remove references to the messages as needed.
+3. Run `sf dev audit messages` to find missing or unused messages, then update your code to add or remove references to the messages as needed.
 
-5. Remember to delete the old JSON files when you're finished!
+4. Remember to delete the old JSON files when you're finished!
 
 ## Dynamic Help and Error Messages
 
