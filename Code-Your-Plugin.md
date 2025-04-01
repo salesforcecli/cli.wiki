@@ -473,7 +473,7 @@ Choose a flag type based on the behavior you want that flag to cause. Using a sp
 
 This section lists the types you can choose for your new flag. Each section includes a code snippet that shows an example of declaring the flag in your command Typescript file; see the `summary` for a description of the type.  
 
-See [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/deploy/metadata.ts#L32) for the flags defined for the `sf deploy metadata` core Salesforce CLI command.
+See [`DeployMetadata` class](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/commands/project/deploy/start.ts#L40) for the flags defined for the `sf project deploy start` core Salesforce CLI command.
 
 ### `boolean`
 
