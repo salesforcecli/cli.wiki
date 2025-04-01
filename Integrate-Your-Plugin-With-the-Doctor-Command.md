@@ -36,18 +36,18 @@ Examples of diagnostic tests include checking for:
 
 ## How to Integrate Your Plugin Into the Doctor
 
-See the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-source/blob/main/src/hooks/diagnostics.ts) for a real-life example. The source code for the `doctor` command is [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
+See the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/hooks/diagnostics.ts) for a real-life example. The source code for the `doctor` command is [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
 
 1. Define a hook in the `oclif` section of your plugin's `package.json` with the following pattern, where `<plugin-name>` is the `name` property in your `package.json` file:
 
     `"sf-doctor-<plugin-name>": "./path/to/compiled/hook/handler"`
 
-    For example, the [`plugin-source`](https://github.com/salesforcecli/plugin-source/blob/main/package.json) diagnostic hook is defined with this JSON snippet; the Typescript source file and directory for the hook handler is `src/hooks/diagnostics.ts`:
+    For example, the [`plugin-deploy-retrieve`](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/package.json#L97) diagnostic hook is defined with this JSON snippet; the Typescript source file and directory for the hook handler is `src/hooks/diagnostics.ts`:
 
     ```json
     "oclif": {
       "hooks": {
-        "sf-doctor-@salesforce/plugin-source": "./lib/hooks/diagnostics"
+        "sf-doctor-@salesforce/plugin-deploy-retrieve": "./lib/hooks/diagnostics"
       }
     }
     ```
