@@ -126,13 +126,13 @@ Some properties like `this.logger` don't automatically exist.  You can create th
 myHelper(this.ux); 
 ```
 
-Use this code to construct a new `ux` instance and pass it to your help:
+Use this code to construct a new `Ux` instance and pass it to your help:
 
 ```ts
-import { ux, Flags, SfCommand } from '@salesforce/sf-plugins-core'
+import { Ux, Flags, SfCommand } from '@salesforce/sf-plugins-core'
 ...
-// myHelper can call any `ux` method and terminal output is suppressed if json enabled
-myHelper(new ux({jsonEnabled: this.jsonEnabled()}))
+// myHelper can call any `Ux` method and terminal output is suppressed if json enabled
+myHelper(new Ux({jsonEnabled: this.jsonEnabled()}))
 ```
 
 ## No Automatic apiVersion
