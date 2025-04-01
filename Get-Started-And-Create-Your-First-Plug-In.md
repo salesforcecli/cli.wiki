@@ -16,7 +16,7 @@ Before you generate a new Salesforce plugin, set up these prerequisites.
     node --version
     ```
 
-    If your node version is earlier than 8 (or if you don’t have Node.js installed), run this command to install LTS:
+    If your node version is earlier than the current, active LTS version (or if you don’t have Node.js installed), run this command to install LTS:
 
     ```
     nvm install –-lts
