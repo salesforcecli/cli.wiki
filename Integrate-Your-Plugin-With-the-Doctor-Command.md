@@ -36,7 +36,7 @@ Examples of diagnostic tests include checking for:
 
 ## How to Integrate Your Plugin Into the Doctor
 
-See the [diagnostic test in the source plugin](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/hooks/diagnostics.ts) for a real-life example. The source code for the `doctor` command is [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
+See the [diagnostic test in the deploy-retrieve plugin](https://github.com/salesforcecli/plugin-deploy-retrieve/blob/main/src/hooks/diagnostics.ts) for a real-life example. The source code for the `doctor` command is [here](https://github.com/salesforcecli/plugin-info/blob/main/src/doctor.ts). 
 
 1. Define a hook in the `oclif` section of your plugin's `package.json` with the following pattern, where `<plugin-name>` is the `name` property in your `package.json` file:
 
@@ -120,12 +120,12 @@ See the [diagnostic test in the source plugin](https://github.com/salesforcecli/
     doctor.addSuggestion('The environment variable ENV_VARIABLE is set, which can affect the behavior of the XX commands. Are you sure you want to set this env variable?');
     ```
 
-8. Diagnostic tests can reference the command run by the `doctor` and all generated command output from the `doctor` diagnostics. This example comes from the diagnostic tests in `@salesforce/plugin-source`:
+8. Diagnostic tests can reference the command run by the `doctor` and all generated command output from the `doctor` diagnostics. For example:
 
     ```TypeScript
       // Get the command string run by the doctor.
       const commandName = doctor.getDiagnosis().commandName;
-      if (commandName?.includes('source:deploy') {
+      if (commandName?.includes('project:deploy:start') {
         /* run a test specific to that command */
       }
 
