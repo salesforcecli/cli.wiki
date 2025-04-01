@@ -38,7 +38,7 @@ You can always `yarn clean-all` to delete all the cache materials if you suspect
 | Script | Description |
 | --- | --- |
 | `yarn` / `yarn install` | Install the plugin's dependencies. |
-| `yarn clean` | Delete transient directories and files (such as `docs/`, `tmp/`, `*.log`). |
+| `yarn clean` | Delete transient directories and files (such as `lib/`, `docs/`, `tmp/`, `*.log`). |
 | `yarn clean-all` | Run `yarn clean` and remove `node_modules`. |
 | `yarn clean:lib` | Delete the compiled source code (`lib/`). |
 | `yarn compile` | Compile source code into `lib/`. |
