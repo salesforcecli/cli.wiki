@@ -357,7 +357,7 @@ The command has one new flag, `--target-org`, with short name `-o`, for specifyi
     ```
     Your new command should now be ready to test!
 
-6. If you haven't already, log into your test org with the `login org web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username or alias to test your new command.
+6. If you haven't already, log into your test org with the `org login web` command.  Run `org list` to see the orgs you've already logged into and their associated usernames and aliases. We'll use the username or alias to test your new command.
 
    Logging into an org before you work with it is standard Salesforce CLI practice. Think about `project deploy start`: it too takes a username (also via the `--target-org` flag) of the org you want to deploy to, and it's assumed that you've previously logged into it.
 
