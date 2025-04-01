@@ -1,6 +1,6 @@
 
 - `--async` Flag for events that are long running and happening on server level.  
-    - Example: ``` sf env create sandbox --async ```
+    - Example: ``` sf org create sandbox --async ```
     - Example: `sf data query --async`
  - Providing User Feedback for Long Running Commands
  - Interactive commands should provide a spinner
