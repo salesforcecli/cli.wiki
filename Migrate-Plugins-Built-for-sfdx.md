@@ -2,10 +2,10 @@ You can install and use plugins originally built for `sfdx` in `sf`, although th
 
 # Prerequisites
 
-If you haven't already, update `@oclif` and the `@salesforce/core` library to their current versions.
+If you haven't already, update `@oclif` and the `@salesforce/core` library to the latest versions.
 
-1. Update to v3 of `@oclif/core` by following [this document](https://github.com/oclif/core/blob/main/guides/V3_MIGRATION.md).
-2. Update to v7 of `@salesforce/core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/main/MIGRATING_V6-V7.md). There are documents detailing every major change, and upgrade tips at the root of the repository, which might be helpful if you're upgrading from an old version.
+1. Update to v3 (or latest) of `@oclif/core` by following [this document](https://github.com/oclif/core/blob/main/guides/V3_MIGRATION.md).
+2. Update to v7 (or latest) of `@salesforce/core` by following [this document](https://github.com/forcedotcom/sfdx-core/blob/main/MIGRATING_V6-V7.md). There are documents detailing every major change, and upgrade tips at the root of the repository, which might be helpful if you're upgrading from an old version.
 
 # Tools and Tips to Help You Migrate Your Plugin
 
