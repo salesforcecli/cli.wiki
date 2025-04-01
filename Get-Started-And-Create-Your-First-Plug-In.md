@@ -44,11 +44,7 @@ Before you generate a new Salesforce plugin, set up these prerequisites.
 
 4. Install or update Salesforce CLI.
 
-    If you don’t have Salesforce CLI installed on your computer, see [Install the Salesforce CLI in the Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli). After installing, update Salesforce CLI to ensure you’re on the latest version.
-
-    ```
-    sf update
-    ```
+    If you don’t have Salesforce CLI installed on your computer, see [Install the Salesforce CLI in the Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm#sfdx_setup_install_cli) and follow the instructions in the _Install the CLI with npm_ section. To update the CLI version you would use npm to install a newer version.
 
 5. We recommend you use [Visual Studio Code with Salesforce Extensions](https://developer.salesforce.com/tools/vscode) as your IDE, because it includes tools for developing on the Salesforce platform.
 
