@@ -28,10 +28,10 @@ Now let's debug the `hello world` command that's included in the plugin generate
 
     <img width="500" alt="VS Code with breakpoint" src="https://user-images.githubusercontent.com/63259011/190721772-2d4ce039-fda1-40ed-a6c0-8bb11ce8a367.png">
 
-3. In a terminal, run the `hello world` command using `bin/dev`; be sure you've set the NODE_OPTIONS env variable as described above:
+3. In a terminal, run the `hello world` command using `bin/dev.js`; be sure you've set the NODE_OPTIONS env variable as described above:
 
     ```
-    ./bin/dev hello world
+    ./bin/dev.js hello world
     ```
 
     You should see output similar to this, indicating that the CLI process is waiting for a debugger to continue the execution:
