@@ -24,7 +24,7 @@ Now let's debug the `hello world` command that's included in the plugin generate
 
 1. In VS Code, open the top-level directory of your plugin.
 
-2. Open `src/commands/hello/world.ts` and set a breakpoint on the line with code `const time = new Date().toDateString();` (line 40, in the `run()` method) by clicking on the editor margin or using F9 on the line:
+2. Open `src/commands/hello/world.ts` and set a breakpoint on the line with code `const time = new Date().toDateString();` (line 28, in the `run()` method) by clicking on the editor margin or using F9 on the line:
 
     <img width="500" alt="VS Code with breakpoint" src="https://user-images.githubusercontent.com/63259011/190721772-2d4ce039-fda1-40ed-a6c0-8bb11ce8a367.png">
 
@@ -49,7 +49,7 @@ Now let's debug the `hello world` command that's included in the plugin generate
 
 4. Select the configuration named `Attach` using the Configuration dropdown in the `Run and Debug` view. Then click the green arrow or <kbd>F5</kbd> to start a debug session.
 
-    As soon as the debugger is attached, it jumps to line 3 of `bin/dev` because that's where we started the CLI process. 
+    As soon as the debugger is attached, it jumps to line 8 of `bin/dev.js` because that's where we started the CLI process. 
 
 4. Click `Continue` in the Debug Toolbar at the top, or <kbd>F5</kbd>, to continue the execution. The debugger stops at the breakpoint you set in Step 2:
 
