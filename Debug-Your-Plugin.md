@@ -79,7 +79,7 @@ Now let's debug the `hello world` command that's included in the plugin generate
 
 Unlike debugging a command, you don't need to pass any options to a test because those are already in the code.  This section shows how to use the `launch` debug mode in VS Code to debug the `hello world` command unit test.
 
-1. Open `test/commands/hello/world.test.ts` and set a breakpoint on line 24:
+1. Open `test/commands/hello/world.test.ts` and set a breakpoint on the line `expect(result.name).to.equal('World');` (line 29):
 
     <img width="600" alt="test-breakpoint" src="https://user-images.githubusercontent.com/63259011/190798783-5f965094-6679-461a-9074-cd0384ccd35c.png">
 
