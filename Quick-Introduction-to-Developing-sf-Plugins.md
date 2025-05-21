@@ -1,5 +1,3 @@
-A Salesforce plugin is a group of commands. For example, the [plugin-deploy-retrieve](https://github.com/salesforcecli/plugin-deploy-retrieve) plugin provides commands to deploy and retrieve metadata to and from an org.  Salesforce CLI is itself a plugin.
+We moved the information on this page to the [_Salesforce CLI Plugin Developer Guide_](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html), specifically the [Overview of Salesforce CLI Plugins](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html) section. 
 
-Why create your own plugin? The Salesforce CLI core plugins provide commands and functionality to meet common needs that customers and partners have. But your team probably has specific needs. That’s why Salesforce CLI is extensible. Even at Salesforce, different teams have different requirements. Salesforce teams create internal plug-ins, Salesforce employees create plug-ins as side projects, and Trailblazers in the Salesforce community create and share plug-ins.
-
-See [Conceptual Overview of Salesforce CLI](Conceptual-Overview-of-Salesforce-CLI) for more information.
+Please update your bookmarks and references accordingly. 
